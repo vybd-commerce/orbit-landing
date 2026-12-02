@@ -40,7 +40,7 @@
     (function walk(node){
       Array.prototype.slice.call(node.childNodes).forEach(function(n){
         if(n.nodeType===3){
-          var parts=n.textContent.split(/(\s+)/),frag=document.createDocumentFragment();
+          var parts=/[\u3040-\u30ff\u3400-\u9fff]/.test(n.textContent)?n.textContent.match(/\s+|[「『（〈《]*[\u3040-\u30ff\u3400-\u9fff\uff10-\uff5a][、。，．！？）」』〉》：；ー～]*|[^\s\u3040-\u30ff\u3400-\u9fff\uff10-\uff5a]+/g):n.textContent.split(/(\s+)/),frag=document.createDocumentFragment();
           parts.forEach(function(p){
             if(!p)return;
             if(/^\s+$/.test(p)){frag.appendChild(document.createTextNode(p));return}
@@ -103,19 +103,6 @@
     });
   }
 
-  V.start=function(){revealAll();scrolly()};
+  V.start=function(){if(V.translate)V.translate();revealAll();scrolly()};
 })();
 
-/* Language switcher: remember the pick (vybd_lang cookie, read by the
-   site's middleware) and open that language's site. */
-(function(){
-  var sel=document.querySelector('select[data-lang]');if(!sel)return;
-  sel.addEventListener('change',function(){
-    var c=sel.value;
-    try{document.cookie='vybd_lang='+c+'; path=/; max-age=31536000; samesite=lax'}catch(e){}
-    if(window.V&&V.track)V.track('Language Change',{to:c});
-    if(c==='en'){sel.value='en';return}
-    var own=/(^|\.)vybd\.ai$|vercel\.app$/.test(location.hostname);
-    location.href=(own?'':'https://www.vybd.ai')+'/'+c;
-  });
-})();

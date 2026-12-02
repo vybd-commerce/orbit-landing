@@ -296,3 +296,4 @@
 /* country flags in the origin chips and docks */
 .origin i.flag,.dock i.flag{background:none;padding:0;overflow:hidden;border-radius:50%;box-shadow:0 0 0 1px var(--line-2)}
 .origin i.flag img,.dock i.flag img{width:100%;height:100%;display:block}
+@media (min-width:900px){:is(:lang(zh),:lang(ja),:lang(ko)) .strip:not(.on) .strip-t span{transform:none;text-orientation:upright;letter-spacing:.05em}}

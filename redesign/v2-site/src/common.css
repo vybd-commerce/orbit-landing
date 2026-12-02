@@ -212,3 +212,5 @@ body .ft-word{font-weight:900}
 .gnav .lang svg{width:15px;height:15px}
 .gnav .lang select{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer;font-size:16px;border:0;appearance:none;-webkit-appearance:none}
 @media (max-width:1080px){.gnav .lang{height:44px}}
+.tag{max-width:100%}
+@media (max-width:600px){.tag{white-space:normal;line-height:1.35}}
