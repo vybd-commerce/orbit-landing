@@ -15,6 +15,9 @@
             "destination": "/outside-context",
             "permanent": true
         },
+        { "source": "/v2", "destination": "/", "permanent": false },
+        { "source": "/:locale(zh|ko|ja|fr|es)/:page(enterprise|ecosystem|signup|robots|test-drop|essay|waitlist|borderless)", "destination": "/:locale", "permanent": false },
+        { "source": "/:locale(ja|fr|es)/rainmaker", "destination": "/rainmaker", "permanent": false },
         { "source": "/fund-raise", "destination": "/fundraise", "permanent": true },
         { "source": "/:path(askinkind|ask-in-kind)", "destination": "https://askinkind.org", "permanent": false }
     ],
@@ -125,7 +128,6 @@
             "source": "/waitlist",
             "destination": "/waitlist.html"
         },
-        { "source": "/v2", "destination": "/v2/index.html" },
         { "source": "/v2/social-commerce", "destination": "/v2/social-commerce.html" },
         {
             "source": "/(.*)",

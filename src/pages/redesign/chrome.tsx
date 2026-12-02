@@ -247,7 +247,7 @@ function HeaderLanguage() {
    longer pick their own top links; the in-page anchors a page passes in
    (#services, #faq...) show as a slim "On this page" row under it. */
 const GLOBAL_NAV: NavLink[] = [
-    { label: "Where are you today?", href: "/#start" },
+    { label: "Who we help", href: "/#who" },
     { label: "How it works", href: "/#how" },
     { label: "Pricing", href: "/#pricing" },
     { label: "Enterprise", href: "/enterprise" },
@@ -256,7 +256,7 @@ const GLOBAL_NAV: NavLink[] = [
 ];
 /* Other locales' homes don't have #how or #pricing yet (the English landing,
    src/home/UsApp.tsx, isn't translated); their /us page does. */
-const LOCALE_NAV_HREF: Record<string, string> = { "/#how": "/us#how", "/#pricing": "/us#pricing" };
+const LOCALE_NAV_HREF: Record<string, string> = { "/#who": "/#start", "/#how": "/us#how", "/#pricing": "/us#pricing" };
 const BOOK_HREF = "/book";
 const BOOK_LABEL = "Book a call";
 

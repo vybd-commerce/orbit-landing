@@ -26,37 +26,13 @@
 
   V.start();
 
-  /* hero: parcel pops, country chips fly in, routes draw one by one, parcels loop into the US box */
+  /* hero graphic: scale the 980x400 grid (390x400 on phones) to its container */
   (function(){
-    var art=$('hart');if(!art)return;
-    var NS='http://www.w3.org/2000/svg',pk=$('hpkt'),ping=$('hping');
-    var routes=[0,1,2,3].map(function(i){return $('rt'+i)});
-    var chips=art.querySelectorAll('.origin'),ops=art.querySelectorAll('.ops-chip'),done=false;
-    function packets(r,i){
-      var dot=document.createElementNS(NS,'circle');dot.setAttribute('r',4);
-      var am=document.createElementNS(NS,'animateMotion');am.setAttribute('dur',(4.2+(i%3)*.5)+'s');am.setAttribute('repeatCount','indefinite');
-      var mp=document.createElementNS(NS,'mpath');mp.setAttribute('href','#'+r.id);am.appendChild(mp);dot.appendChild(am);pk.appendChild(dot);
-    }
-    function connect(r,i,instant){
-      r.classList.remove('wait');
-      var fin=function(){r.removeAttribute('pathLength');r.style.transition=r.style.strokeDasharray=r.style.strokeDashoffset='';r.classList.add('flow');if(ok)packets(r,i);
-        if(!instant){ping.classList.remove('go');void ping.offsetWidth;ping.classList.add('go')}};
-      if(instant||!ok){fin();return}
-      r.setAttribute('pathLength','1');r.style.strokeDasharray='1';r.style.strokeDashoffset='1';void r.getBoundingClientRect();
-      r.style.transition='stroke-dashoffset .7s cubic-bezier(.4,0,.2,1)';r.style.strokeDashoffset='0';setTimeout(fin,720);
-    }
-    if(!ok){art.classList.remove('pre');routes.forEach(function(r,i){connect(r,i,true)});return}
-    routes.forEach(function(r){r.classList.add('wait')});ops.forEach(function(o){o.classList.add('wait')});
-    function play(){
-      if(done)return;done=true;
-      art.classList.remove('pre');
-      [1,0,2,3].forEach(function(ci,k){chips[ci].style.transitionDelay=(.15+k*.14)+'s'});
-      [1,2,0,3].forEach(function(i,k){setTimeout(function(){connect(routes[i],i)},1100+k*380)});   /* Korea, France, China, India */
-      setTimeout(function(){ops.forEach(function(o,k){o.style.transitionDelay=(k*.12)+'s';o.classList.remove('wait')})},1100+4*380+500);
-    }
-    V.once(art,play,.3);
-    /* pause the SVG parcels while the hero is off screen */
-    if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){var s=art.querySelector('.routes');art.classList.toggle('idle',!e.isIntersecting);if(s&&s.pauseAnimations){e.isIntersecting?s.unpauseAnimations():s.pauseAnimations()}})}).observe(art)}
+    var map=document.querySelector('.vy-map');if(!map)return;
+    var stage=map.querySelector('.vy-stage');
+    var fit=function(){stage.style.transform='scale('+map.clientWidth/stage.offsetWidth+')'};
+    fit();
+    if('ResizeObserver' in window)new ResizeObserver(fit).observe(map);else window.addEventListener('resize',fit);
   })();
 
   /* partner hub: wires draw out from the core, then the six functions land */

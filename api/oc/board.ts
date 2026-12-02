@@ -4,7 +4,7 @@
    used to link the post to oc_signups for moderation; it is never returned. `website` is a honeypot.
    Rate limit: 5 posts per 10 minutes per visitor, keyed on sha256(ip + HASH_SALT), never the raw IP.
    Hide a post: update oc_board_posts set hidden = true where id = <id>;  (see db/README.md) */
-import { clean, json, oneOf, readJson, sha256, sql } from "./_lib.js";
+import { clean, json, notifyDiscord, oneOf, readJson, sha256, sql } from "./_lib.js";
 
 const SECTIONS = ["introduce", "general"] as const;
 const SECTION_LABEL = { introduce: "Introduce yourself", general: "General" } as const;
@@ -14,21 +14,6 @@ const LIMIT = 5;
 const WINDOW_MINUTES = 10;
 
 type Post = { id: string; section: string; body: string; display_name: string; created_at: string };
-
-/* Post one message to Discord. Never throws, gives up after 3s, mentions disabled. */
-async function notifyDiscord(webhook: string | undefined, username: string, content: string) {
-    if (!webhook) return;
-    try {
-        await fetch(webhook, {
-            method: "POST",
-            headers: { "content-type": "application/json" },
-            body: JSON.stringify({ username, content: content.slice(0, 1900), allowed_mentions: { parse: [] } }),
-            signal: AbortSignal.timeout(3000),
-        });
-    } catch (err) {
-        console.error("discord notify failed", err);
-    }
-}
 
 /* Keep line breaks (unlike clean()), drop control characters, cap blank lines. */
 function cleanBody(v: unknown): string {

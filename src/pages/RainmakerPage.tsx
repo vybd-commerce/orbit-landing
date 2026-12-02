@@ -5,9 +5,8 @@ import "./RainmakerPage.css";
 
 /* ── Content (edit here) ─────────────────────────────────────────────────
    English, Chinese and Korean, at /rainmaker, /zh/rainmaker and
-   /ko/rainmaker. Applications go out as a pre-filled email: no form backend
-   exists yet, and a mailto works from mainland China too. The email itself
-   stays in English for the team reading it. */
+   /ko/rainmaker. Applications post to api/site/rainmaker.ts, which saves
+   them and alerts the team on Discord. */
 const APPLY_EMAIL = "hello@vybd.ai";
 
 export type RainmakerLocale = "en" | "zh" | "ko";
@@ -57,8 +56,10 @@ const COPY = {
         networkPlaceholder: "Skincare makers in Seoul, electronics factories in Shenzhen…",
         link: "LinkedIn or website",
         submit: "Send application",
-        fine: "This opens your email app with your answers filled in. Prefer to write yourself? Email",
-        sent: "Your email app should now be open with your application filled in. Send it, and we'll reply within a few days. Nothing opened? Email us at",
+        fine: "Prefer to write yourself? Email",
+        sent: "Application sent. We'll reply within a few days. Questions? Email us at",
+        sending: "Sending…",
+        failed: "We couldn't send your application. Your answers are still here, so please try again, or email us at",
         end: ".",
     },
     zh: {
@@ -94,8 +95,10 @@ const COPY = {
         networkPlaceholder: "深圳的电子工厂、首尔的护肤品制造商……",
         link: "LinkedIn 或网站",
         submit: "发送申请",
-        fine: "点击后会打开您的邮件应用，并自动填好您的信息。也可以直接发邮件至",
-        sent: "您的邮件应用应该已经打开，申请内容已填好。发送后，我们会在几天内回复。没有打开？请直接发邮件至",
+        fine: "您也可以直接发邮件至",
+        sent: "申请已发送，我们会在几天内回复。如有问题，请发邮件至",
+        sending: "正在发送……",
+        failed: "申请未能发送。您填写的内容仍然保留，请重试，或发邮件至",
         end: "。",
     },
     ko: {
@@ -131,8 +134,10 @@ const COPY = {
         networkPlaceholder: "서울의 스킨케어 제조사, 선전의 전자제품 공장…",
         link: "LinkedIn 또는 웹사이트",
         submit: "지원서 보내기",
-        fine: "버튼을 누르면 입력한 내용이 채워진 이메일 앱이 열립니다. 직접 작성하고 싶다면 이메일로 보내 주세요:",
-        sent: "이메일 앱이 열리고 지원서가 채워졌을 거예요. 보내 주시면 며칠 안에 답변드리겠습니다. 열리지 않았나요? 이메일로 보내 주세요:",
+        fine: "이메일로 직접 보내셔도 됩니다:",
+        sent: "지원서가 전송되었습니다. 며칠 안에 답변드리겠습니다. 궁금한 점은 이메일로 보내 주세요:",
+        sending: "보내는 중…",
+        failed: "지원서를 보내지 못했습니다. 입력한 내용은 그대로 남아 있으니 다시 시도하거나 이메일로 보내 주세요:",
         end: "",
     },
 };
@@ -140,27 +145,13 @@ const COPY = {
 type Fields = { name: string; email: string; location: string; chat: string; network: string; link: string };
 const EMPTY: Fields = { name: "", email: "", location: "", chat: "", network: "", link: "" };
 
-function mailtoFor(f: Fields) {
-    const body = [
-        `Name: ${f.name}`,
-        `Email: ${f.email}`,
-        `Country and city: ${f.location}`,
-        `WeChat / KakaoTalk / WhatsApp: ${f.chat || "-"}`,
-        `LinkedIn or website: ${f.link || "-"}`,
-        "",
-        "Industries and brands I know:",
-        f.network,
-    ].join("\n");
-    const subject = `Rainmaker application: ${f.name} (${f.location})`;
-    return `mailto:${APPLY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-}
-
 /* /rainmaker: recruits local representatives outside the US. Pitch on the
    left, a short application on the right; stacked on phones. */
 export default function RainmakerPage({ locale = "en" }: { locale?: RainmakerLocale }) {
     const c = COPY[locale];
     const [fields, setFields] = useState<Fields>(EMPTY);
-    const [sent, setSent] = useState(false);
+    const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
+    const [trap, setTrap] = useState(""); // honeypot: people never see it
 
     useEffect(() => {
         const html = document.documentElement;
@@ -180,11 +171,24 @@ export default function RainmakerPage({ locale = "en" }: { locale?: RainmakerLoc
 
     const set = (k: keyof Fields) => (e: { target: { value: string } }) => setFields((f) => ({ ...f, [k]: e.target.value }));
 
-    function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    async function handleSubmit(e: FormEvent<HTMLFormElement>) {
         e.preventDefault();
-        track("rainmaker_apply", { country: fields.location, lang: locale });
-        window.location.href = mailtoFor(fields);
-        setSent(true);
+        if (status === "sending") return;
+        setStatus("sending");
+        try {
+            const res = await fetch("/api/site/rainmaker", {
+                method: "POST",
+                headers: { "Content-Type": "application/json", Accept: "application/json" },
+                body: JSON.stringify({ ...fields, lang: locale, website: trap }),
+            });
+            /* Check the body too: a missing API answers 200 with the site's HTML. */
+            if (!res.ok || (await res.json()).ok !== true) throw new Error(`Rainmaker POST failed: ${res.status}`);
+            track("rainmaker_apply", { country: fields.location, lang: locale });
+            setStatus("sent");
+        } catch (err) {
+            console.error(err);
+            setStatus("failed");
+        }
     }
 
     return (
@@ -251,16 +255,16 @@ export default function RainmakerPage({ locale = "en" }: { locale?: RainmakerLoc
                     <h2 id="rm-apply-title" className="rm-apply-title">
                         {c.applyTitle}
                     </h2>
-                    {sent ? (
+                    {status === "sent" ? (
                         <p className="rm-sent" role="status">
-                            {c.sent} <a href={mailtoFor(fields)}>{APPLY_EMAIL}</a>
+                            {c.sent} <a href={`mailto:${APPLY_EMAIL}`}>{APPLY_EMAIL}</a>
                             {c.end}
                         </p>
                     ) : (
                         <form className="rm-form" onSubmit={handleSubmit}>
                             <label>
                                 <span>{c.name}</span>
-                                <input required autoComplete="name" value={fields.name} onChange={set("name")} />
+                                <input required autoComplete="name" maxLength={120} value={fields.name} onChange={set("name")} />
                             </label>
                             <label>
                                 <span>{c.email}</span>
@@ -268,19 +272,20 @@ export default function RainmakerPage({ locale = "en" }: { locale?: RainmakerLoc
                             </label>
                             <label>
                                 <span>{c.location}</span>
-                                <input required placeholder={c.locationPlaceholder} value={fields.location} onChange={set("location")} />
+                                <input required placeholder={c.locationPlaceholder} maxLength={120} value={fields.location} onChange={set("location")} />
                             </label>
                             <label>
                                 <span>
                                     {c.chat} <em>{c.optional}</em>
                                 </span>
-                                <input value={fields.chat} onChange={set("chat")} />
+                                <input maxLength={120} value={fields.chat} onChange={set("chat")} />
                             </label>
                             <label>
                                 <span>{c.network}</span>
                                 <textarea
                                     required
                                     rows={4}
+                                    maxLength={1500}
                                     placeholder={c.networkPlaceholder}
                                     value={fields.network}
                                     onChange={set("network")}
@@ -290,12 +295,21 @@ export default function RainmakerPage({ locale = "en" }: { locale?: RainmakerLoc
                                 <span>
                                     {c.link} <em>{c.optional}</em>
                                 </span>
-                                <input type="url" placeholder="https://" value={fields.link} onChange={set("link")} />
+                                <input type="text" inputMode="url" autoCapitalize="none" maxLength={300} placeholder="linkedin.com/in/…" value={fields.link} onChange={set("link")} />
                             </label>
-                            <button type="submit" className="rm-submit">
-                                {c.submit}
+                            <div className="rm-trap" aria-hidden="true">
+                                <input name="website" tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} />
+                            </div>
+                            <button type="submit" className="rm-submit" disabled={status === "sending"}>
+                                {status === "sending" ? c.sending : c.submit}
                                 <ArrowRight aria-hidden="true" strokeWidth={2.25} />
                             </button>
+                            {status === "failed" && (
+                                <p className="rm-error" role="alert">
+                                    {c.failed} <a href={`mailto:${APPLY_EMAIL}`}>{APPLY_EMAIL}</a>
+                                    {c.end}
+                                </p>
+                            )}
                             <p className="rm-fine">
                                 {c.fine} <a href={`mailto:${APPLY_EMAIL}`}>{APPLY_EMAIL}</a>
                                 {c.end}

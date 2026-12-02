@@ -9,7 +9,6 @@ import LabPage from "./pages/LabPage";
 import WorkIndexPage from "./pages/WorkIndexPage";
 import BayangromCaseStudyPage from "./pages/BayangromCaseStudyPage";
 import MockLandingPage from "./pages/MockLandingPage";
-import V2LandingPage from "./pages/V2LandingPage";
 import V3LandingPage from "./pages/V3LandingPage";
 import ConsultingPage from "./pages/ConsultingPage";
 import RainmakerPage from "./pages/RainmakerPage";
@@ -44,7 +43,7 @@ function Rd({ locale, children }: { locale: Locale; children: ReactNode }) {
   );
 }
 
-/* In production "/" is us-en.html (src/home/UsApp.tsx, see middleware.ts), a separate page.
+/* In production "/" is home-v2.html (redesign/v2-site, see middleware.ts), a separate page.
    Client-side links to "/" land here, so reload to pick it up, keeping any
    #anchor (/#start, /#compare). Other locales and dev keep the SPA home. */
 function EnRoot({ children }: { children: ReactNode }) {
@@ -102,7 +101,6 @@ function App() {
         {/* Earlier landing page, kept here for reference */}
         <Route path="/mock" element={<LandingPage />} />
         {/* Ops cost curve rebuild, see docs/edits.md */}
-        <Route path="/v2" element={<V2LandingPage />} />
         <Route
           path="/stack"
           element={

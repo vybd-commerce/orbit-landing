@@ -351,3 +351,24 @@
         transition: none;
     }
 }
+
+.rm-trap {
+    position: absolute;
+    left: -9999px;
+}
+
+.rm-submit:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+.rm-error {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #b42318;
+}
+
+.rm-error a {
+    color: inherit;
+}

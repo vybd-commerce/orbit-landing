@@ -3,7 +3,7 @@ import { rememberLocale, type Locale } from '@/i18n/locales'
 /* Same links, same order as the SPA header (GLOBAL_NAV in
    src/pages/redesign/chrome.tsx). Keep the two in step. */
 export const NAV_LINKS = [
-  { href: '/#start', label: 'Where are you today?' },
+  { href: '/#who', label: 'Who we help' },
   { href: '/#how', label: 'How it works' },
   { href: '/#pricing', label: 'Pricing' },
   { href: '/enterprise', label: 'Enterprise' },

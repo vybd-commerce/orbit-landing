@@ -7,6 +7,7 @@
    - No personal data: labels, locations, plan names and coarse bands only. */
 (function(){
   var CFG={
+    enabled:false,                                      // turn on (and restore the banner) when /api/site/track ships
     endpoint:'/api/site/track',
     hosts:/(^|\.)vybd\.ai$/,                            // only send from production
     key:'vybd_consent_v1'                               // stored choice: 'granted' | 'denied'
@@ -26,7 +27,7 @@
   var internal=store.get('vybd_internal')==='1';
 
   function consent(){return store.get(CFG.key)}
-  function live(){return consent()==='granted'&&!internal&&CFG.hosts.test(location.hostname)}
+  function live(){return CFG.enabled&&consent()==='granted'&&!internal&&CFG.hosts.test(location.hostname)}
   function send(name,props){
     var body=JSON.stringify({event:name,page:document.body.getAttribute('data-page')||null,path:location.pathname,referrer:document.referrer||null,props:props,
       utm_source:tags.utm_source,utm_medium:tags.utm_medium,utm_campaign:tags.utm_campaign,ref:tags.ref});
@@ -40,7 +41,7 @@
     if(once){if(sent[once])return;sent[once]=1}
     props=props||{};
     try{console.debug('[vybd-analytics]',name,JSON.stringify(props),live()?'sent':'(not sent: '+(consent()!=='granted'?'no consent':internal?'internal':'preview host')+')')}catch(e){}
-    if(consent()===null&&!internal){if(pending.length<60)pending.push([name,props]);return}   /* undecided: hold in memory only; sent only if the visitor accepts */
+    if(CFG.enabled&&consent()===null&&!internal){if(pending.length<60)pending.push([name,props]);return}   /* undecided: hold in memory only; sent only if the visitor accepts */
     if(!live())return;
     send(name,props);
   };
@@ -53,7 +54,7 @@
     b.querySelector('[data-c="no"]').onclick=function(){store.set(CFG.key,'denied');b.hidden=true;pending=[]};
   }
   document.querySelectorAll('[data-consent-open]').forEach(function(x){x.addEventListener('click',function(e){e.preventDefault();banner()})});
-  if(!consent()){
+  if(CFG.enabled&&!consent()){
     if(gpc)store.set(CFG.key,'denied');            // Global Privacy Control = an existing "no"
     else setTimeout(banner,1200);
   }
@@ -71,7 +72,7 @@
     var sibling=u.origin===location.origin&&/\.html$|\/$/.test(u.pathname)&&!u.hash;
     if(!booking&&!sibling)return;
     var ch=false;Object.keys(tags).forEach(function(k){if(!u.searchParams.has(k)){u.searchParams.set(k,tags[k]);ch=true}});
-    if(ch)a.setAttribute('href',sibling&&u.origin===location.origin?u.pathname.split('/').pop()+u.search:u.toString());
+    if(ch)a.setAttribute('href',sibling&&u.origin===location.origin?u.pathname+u.search:u.toString());
   }
   if(Object.keys(tags).length)document.querySelectorAll('a[href]').forEach(carry);
 

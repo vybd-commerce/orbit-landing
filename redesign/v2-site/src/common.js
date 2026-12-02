@@ -11,6 +11,19 @@
     window.addEventListener('error',function(){root.classList.remove('m')});
   }
 
+  /* language: same cookie as src/i18n/locales.ts; opens that language's home */
+  var ls=document.querySelector('[data-lang]'),NAMES={en:'EN',zh:'中文',ko:'한국어',ja:'日本語',fr:'FR',es:'ES'};
+  if(ls){
+    var show=function(){ls.parentNode.querySelector('span').textContent=NAMES[ls.value]};
+    ls.addEventListener('change',function(){
+      document.cookie='vybd_lang='+ls.value+'; path=/; max-age=31536000; samesite=lax';
+      show();
+      if(ls.value!=='en')location.assign('/'+ls.value);
+    });
+    /* coming Back to this page: it is English again */
+    window.addEventListener('pageshow',function(){ls.value='en';show()});
+  }
+
   /* mobile nav */
   var mb=document.getElementById('mbtn'),mn=document.getElementById('mnav');
   if(mb&&mn){

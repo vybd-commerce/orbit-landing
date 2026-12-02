@@ -204,3 +204,9 @@ body .close-line{font-weight:var(--w-head)}
 body .close-line em{font-weight:var(--w-light)}
 body .ib-n,body .pc .n,body .tier .amt,body .calc .num,body .st .n,body .tw-wk b{font-weight:var(--w-display)}
 body .ft-word{font-weight:900}
+
+/* language menu: a native select over the label */
+.lang{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:44px;font:500 var(--fs-sm)/1 var(--sans);color:var(--ink-2)}
+.lang svg{width:16px;height:16px}
+.lang select{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer;font-size:16px}
+.lang:focus-within{outline:2px solid var(--mint-d);outline-offset:3px;border-radius:6px}

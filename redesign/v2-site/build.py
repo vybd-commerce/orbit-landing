@@ -1,15 +1,37 @@
-import sys,os
+import sys,os,re
 D=os.path.dirname(os.path.abspath(__file__))
 r=lambda p:open(os.path.join(D,'src',p)).read()
 LOGO='<svg viewBox="4 4 92 84" aria-hidden="true"><path d="M4 4 L36 4 L50 46 Z" fill="#5FD6BF"/><path d="M4 4 L50 46 L38 88 Z" fill="#1BB59B"/><path d="M96 4 L64 4 L50 46 Z" fill="#7E8AA3"/><path d="M96 4 L50 46 L62 88 Z" fill="#B9C2D3"/><path d="M38 88 L50 46 L62 88 Z" fill="#13987F"/></svg>'
 ARR='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>'
 LOCAL='--local' in sys.argv
 LIBS=['https://cdn.jsdelivr.net/npm/motion@12.43.0/dist/motion.js','https://cdn.jsdelivr.net/npm/animejs@4.4.1/dist/bundles/anime.umd.min.js']
+# Search, link-preview and visitor-count tags for the live home page
+def head(title,desc):
+    if '--publish' not in sys.argv: return ''
+    q=lambda s:s.replace('&','&amp;').replace('"','&quot;')
+    u='https://www.vybd.ai/';img=u+'og-us-v2.png'
+    tags='<link rel="icon" type="image/svg+xml" href="/favicon.svg">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n<link rel="canonical" href="%s">\n<link rel="alternate" type="text/markdown" href="/llms.txt" title="Vybd for AI assistants">\n'%u
+    for l,h in (('en','/'),('zh-CN','/zh'),('ko','/ko'),('ja','/ja'),('fr','/fr'),('es','/es'),('x-default','/')):
+        tags+='<link rel="alternate" hreflang="%s" href="https://www.vybd.ai%s">\n'%(l,h)
+    for k,v in (('og:title',title),('og:description',desc),('og:type','website'),('og:url',u),('og:site_name','Vybd'),('og:image',img),('og:image:width','1200'),('og:image:height','630'),('og:image:alt','Vybd. The US is ready for your brand.')):
+        tags+='<meta property="%s" content="%s">\n'%(k,q(v))
+    for k,v in (('twitter:card','summary_large_image'),('twitter:title',title),('twitter:description',desc),('twitter:image',img)):
+        tags+='<meta name="%s" content="%s">\n'%(k,q(v))
+    return tags+'<script defer data-domain="vybd.ai" src="https://plausible.io/js/script.js"></script>\n'
 def page(title,desc,body,css,js,out):
     libs=''.join('<script src="%s"></script>'%u for u in LIBS)
-    h='<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n<title>%s</title>\n<meta name="description" content="%s">\n<meta name="theme-color" content="#F3F5F1">\n<style>\n%s\n%s\n%s\n</style>\n</head>\n<body data-page="%s">\n%s\n%s\n<script>\n%s\n</script>\n<script>\n%s\n</script>\n<script>\n%s\n</script>\n</body>\n</html>\n'%(title,desc,r('font.css'),r('common.css'),r(css),('home' if out.startswith('index') else 'social'),r(body).replace('{{LOGO}}',LOGO).replace('{{MAP}}',open(os.path.join(D,'src','worldmap.txt')).read()).replace('{{ARR}}',ARR),libs,r('common.js'),r('analytics.js'),r(js))
+    h='<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n<title>%s</title>\n<meta name="description" content="%s">\n<meta name="theme-color" content="#F3F5F1">\n%s<style>\n%s\n%s\n%s\n</style>\n</head>\n<body data-page="%s">\n%s\n%s\n<script>\n%s\n</script>\n<script>\n%s\n</script>\n<script>\n%s\n</script>\n</body>\n</html>\n'%(title,desc,(head(title,desc) if out=='index.html' else ''),r('font.css'),r('common.css'),r(css),('home' if out.startswith('index') else 'social'),r(body).replace('{{LOGO}}',LOGO).replace('{{MAP}}',open(os.path.join(D,'src','worldmap.txt')).read()).replace('{{ARR}}',ARR),libs,r('common.js'),r('analytics.js'),r(js))
+    if '--publish' in sys.argv and out in ('index.html','social-commerce.html'):
+        # site paths, so links stay on the host being tested
+        p=h.replace('href="https://www.vybd.ai/','href="/').replace('<link rel="canonical" href="/">','<link rel="canonical" href="https://www.vybd.ai/">')
+        p=re.sub(r'(hreflang="[^"]+") href="/',r'\1 href="https://www.vybd.ai/',p)
+        p=re.sub(r'(?<![\w/])img/(?=[\w-]+\.webp)','/v2/img/',p)
+        p=p.replace('href="social-commerce.html','href="/v2/social-commerce').replace('href="index.html','href="/').replace('href="./"','href="/"')
+        pub=os.path.join(D,'..','..','public')
+        open(os.path.join(pub,'home-v2.html' if out=='index.html' else 'v2/social-commerce.html'),'w').write(p)
+    os.makedirs(os.path.join(D,'dist'),exist_ok=True)
     open(os.path.join(D,'dist',out),'w').write(h);print(out,len(h))
-page('Vybd US Blueprint','Vybd is your US operating partner: the team, technology and infrastructure to enter the US, run your operations and grow.','home.html','home.css','home.js','index.html')
+page('Vybd | Build your business in America','Vybd is your US operating partner: the team, technology and infrastructure to enter the US, run your operations and grow.','home.html','home.css','home.js','index.html')
 page('Vybd Social-First Ops','Vybd runs inventory, fulfillment, listings and data for brands selling on TikTok Shop, Amazon and DTC. AI agents plus senior operators.','social.html','social.css','social.js','social-commerce.html')
 
 if '--b' in sys.argv:

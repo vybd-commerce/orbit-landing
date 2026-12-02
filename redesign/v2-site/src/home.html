@@ -1,9 +1,5 @@
 <a class="skip" href="#top">Skip to content</a>
 <div class="sprog" aria-hidden="true"><i></i></div>
-<div class="consent" id="consent" role="region" aria-label="Privacy choice" hidden>
-  <p><b>Can we measure how this site is used?</b> We count visits and button clicks on our own servers. No cookies, no personal data, nothing shared or sold. <a href="https://www.vybd.ai/privacy">Privacy policy</a></p>
-  <div class="consent-b"><button type="button" class="btn out" data-c="yes">Accept</button><button type="button" class="btn out" data-c="no">Decline</button></div>
-</div>
 <div class="ribbon" data-loc="ribbon">New: test the US with one drop of up to 500 units. <a href="https://www.vybd.ai/test-drop">See the Test Drop ›</a></div>
 <header class="gnav" data-loc="nav">
   <div class="frame">
@@ -14,6 +10,7 @@
     <a class="lk" href="#enterprise">Enterprise</a>
     <a class="lk" href="#stories">Case studies</a>
     <a class="lk" href="https://www.vybd.ai/ecosystem">Partners</a>
+    <label class="lang"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2c2 2 2 10 0 12M8 2c-2 2-2 10 0 12"/></svg><span>EN</span><select aria-label="Language" data-lang autocomplete="off"><option value="en" lang="en">English</option><option value="zh" lang="zh">简体中文</option><option value="ko" lang="ko">한국어</option><option value="ja" lang="ja">日本語</option><option value="fr" lang="fr">Français</option><option value="es" lang="es">Español</option></select></label>
     <a class="btn fill" href="https://www.vybd.ai/book">Book a call</a>
     <button class="menu" type="button" id="mbtn" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
   </div>
@@ -24,7 +21,7 @@
 
 <main id="top">
 
-<!-- 1 HERO: parcels from four countries land in one US operation -->
+<!-- 1 HERO: brands from five markets ship into one US operation -->
 <section class="hero2" data-loc="hero">
   <div class="frame hero2-copy">
     <span class="tag" data-rv>Vybd · Your US operating partner</span>
@@ -33,20 +30,65 @@
     <div class="links" data-rv data-delay="500"><a class="btn fill" href="https://www.vybd.ai/book">Book a call {{ARR}}</a><a class="btn out" href="#who">Find your starting point</a></div>
   </div>
   <div class="frame">
-    <div class="us-art pre" id="hart" aria-hidden="true">
-      <svg class="map" viewBox="0 0 1000 420"><path d="{{MAP}}"/></svg>
-      <svg class="routes" viewBox="0 0 1000 420">
-        <path id="rt0" d="M92 214 Q270 268 434 207"/><path id="rt1" d="M190 150 Q330 40 440 167"/><path id="rt2" d="M800 140 Q660 40 560 167"/><path id="rt3" d="M898 250 Q740 290 566 207"/>
-        <g class="pkt" id="hpkt"></g>
-      </svg>
-      <span class="origin l" style="left:9.2%;top:51%"><i>CN</i>China</span>
-      <span class="origin l" style="left:19%;top:35.7%"><i>KR</i>South Korea</span>
-      <span class="origin r" style="left:80%;top:33.3%"><i>FR</i>France</span>
-      <span class="origin r" style="left:89.8%;top:59.5%"><i>IN</i>India</span>
-      <div class="hq" style="left:50%;top:44%"><div class="ping" id="hping"></div><div class="box"><div class="lbl">US OPERATION<b>America</b><s></s></div></div></div>
-      <span class="ops-chip" style="left:38%;top:72%"><i></i>Warehouse</span>
-      <span class="ops-chip" style="left:50%;top:79%"><i></i>Sales channels</span>
-      <span class="ops-chip" style="left:62%;top:72%"><i></i>Customers</span>
+    <div class="vy-map" role="img" aria-label="Brands from South Korea, China, India, the European Union and Brazil shipping into one US operation that covers customers, warehouse and sales channels">
+      <div class="vy-stage">
+        <div class="vy-dots"></div>
+    
+        <svg class="vy-routes" viewBox="0 0 980 400" aria-hidden="true">
+          <!-- All routes flow INTO the US box -->
+          <path d="M157 92 C 280 30, 420 52, 512 132" />        <!-- South Korea -->
+          <path d="M99 196 C 240 150, 390 128, 494 156" />     <!-- China -->
+          <path d="M180 300 C 275 220, 380 186, 492 186" />     <!-- India -->
+          <path d="M793 64 C 730 44, 670 66, 622 124" />        <!-- European Union -->
+          <path d="M830 326 C 760 300, 690 262, 628 222" />     <!-- Brazil -->
+          <!-- origin dots -->
+          <circle cx="157" cy="92" r="3"/><circle class="vy-pulse" cx="157" cy="92" r="5"/>
+          <circle cx="99" cy="196" r="3"/><circle class="vy-pulse" cx="99" cy="196" r="5" style="animation-delay:.5s"/>
+          <circle cx="180" cy="300" r="3"/><circle class="vy-pulse" cx="180" cy="300" r="5" style="animation-delay:1s"/>
+          <circle cx="793" cy="64" r="3"/><circle class="vy-pulse" cx="793" cy="64" r="5" style="animation-delay:1.5s"/>
+          <circle cx="830" cy="326" r="3"/><circle class="vy-pulse" cx="830" cy="326" r="5" style="animation-delay:2s"/>
+        </svg>
+    
+            <svg class="vy-routes vy-phone" viewBox="0 0 390 400" width="390" height="400" aria-hidden="true">
+          <path d="M70 58 C 85 100, 115 120, 148 142" />
+          <path d="M78 130 C 95 138, 110 152, 132 172" />
+          <path d="M55 246 C 75 220, 100 205, 132 206" />
+          <path d="M315 58 C 305 95, 285 115, 258 134" />
+          <path d="M345 266 C 335 240, 315 222, 280 212" />
+        </svg>
+    <!-- Left: Asia -->
+        <span class="vy-country vy-kr" style="left:24px; top:74px">
+          <svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#fff"/><path d="M5.6 9a3.4 3.4 0 0 1 6.8 0 1.7 1.7 0 0 1-3.4 0 1.7 1.7 0 0 0-3.4 0z" fill="#cd2e3a"/><path d="M12.4 9a3.4 3.4 0 0 1-6.8 0 1.7 1.7 0 0 1 3.4 0 1.7 1.7 0 0 0 3.4 0z" fill="#0047a0"/><g stroke="#000" stroke-width=".9"><path d="M2.6 5.6l1.4-1.9M3.4 6.2l1.4-1.9M14 3.7l1.4 1.9M13.2 4.3l1.4 1.9M2.6 12.4l1.4 1.9M3.4 11.8l1.4 1.9M14 14.3l1.4-1.9M13.2 13.7l1.4-1.9"/></g></svg>
+          South Korea
+        </span>
+        <span class="vy-country vy-cn" style="left:8px; top:178px">
+          <svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#de2910"/><path d="M6 3.4l.7 2.1h2.2L7.1 6.8l.7 2.1L6 7.6 4.2 8.9l.7-2.1-1.8-1.3h2.2z" fill="#ffde00"/><g fill="#ffde00"><circle cx="10" cy="3.6" r=".7"/><circle cx="11.6" cy="5.4" r=".7"/><circle cx="11.6" cy="7.8" r=".7"/><circle cx="10" cy="9.6" r=".7"/></g></svg>
+          China
+        </span>
+        <span class="vy-country vy-in" style="left:96px; top:282px">
+          <svg viewBox="0 0 18 18"><clipPath id="vy-in"><circle cx="9" cy="9" r="9"/></clipPath><g clip-path="url(#vy-in)"><rect width="18" height="6" fill="#ff9933"/><rect y="6" width="18" height="6" fill="#fff"/><rect y="12" width="18" height="6" fill="#138808"/></g><circle cx="9" cy="9" r="2.1" fill="none" stroke="#000080" stroke-width=".7"/><circle cx="9" cy="9" r=".5" fill="#000080"/></svg>
+          India
+        </span>
+    
+        <!-- Right: Europe & Latin America -->
+        <span class="vy-country vy-eu" style="left:792px; top:46px">
+          <svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#003399"/><g fill="#ffcc00"><circle cx="9" cy="3.6" r=".75"/><circle cx="11.7" cy="4.3" r=".75"/><circle cx="13.7" cy="6.3" r=".75"/><circle cx="14.4" cy="9" r=".75"/><circle cx="13.7" cy="11.7" r=".75"/><circle cx="11.7" cy="13.7" r=".75"/><circle cx="9" cy="14.4" r=".75"/><circle cx="6.3" cy="13.7" r=".75"/><circle cx="4.3" cy="11.7" r=".75"/><circle cx="3.6" cy="9" r=".75"/><circle cx="4.3" cy="6.3" r=".75"/><circle cx="6.3" cy="4.3" r=".75"/></g></svg>
+          European Union
+        </span>
+        <span class="vy-country vy-br" style="left:830px; top:308px">
+          <svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#009c3b"/><path d="M9 3l7 6-7 6-7-6z" fill="#ffdf00"/><circle cx="9" cy="9" r="3.3" fill="#002776"/><path d="M5.9 8.2c2-.6 4.3-.3 6.1.9" stroke="#fff" stroke-width=".6" fill="none"/></svg>
+          Brazil
+        </span>
+    
+        <!-- US operation -->
+        <div class="vy-box">
+          <div class="vy-label">US<br>OPERATION<b>America</b><div class="vy-barcode"></div></div>
+        </div>
+    
+        <span class="vy-tag vy-t1" style="left:310px; top:262px"><i></i>Customers</span>
+        <span class="vy-tag vy-t2" style="left:522px; top:300px"><i></i>Warehouse</span>
+        <span class="vy-tag vy-t3" style="left:678px; top:150px"><i></i>Sales channels</span>
+      </div>
     </div>
   </div>
 </section>
@@ -296,7 +338,7 @@
       <div><p class="fh">Follow us</p><a href="https://www.linkedin.com/company/vybdcommerce" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://www.instagram.com/vybd.ai/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://x.com/vybdai" target="_blank" rel="noopener noreferrer">X</a><p class="fh gap">Partnership &amp; press</p><span class="sel">hello@vybd.ai</span></div>
     </nav>
     <div class="ft-fine">1. Results shown are from named Vybd customers. Results vary by business, and Vybd does not guarantee market entry, sales or growth.<br>2. Vybd handles some work directly and coordinates other services through vetted partners; your plan shows who handles what. Vybd does not give legal, tax, immigration or financial advice.<br>3. The Control Tower, the Enterprise panel and the first-order card are illustrative. Dollar figures in the calculator are illustrative examples, not quotes.</div>
-    <div class="ft-bottom"><div><p class="ft-tag">We help you build a business in America.</p><p>© 2026 Vybd. All rights reserved.</p></div><div class="ft-legal"><a href="https://www.vybd.ai/privacy">Privacy and cookie policy</a><a href="https://www.vybd.ai/terms">Terms</a><a href="#" data-consent-open>Privacy settings</a></div></div>
+    <div class="ft-bottom"><div><p class="ft-tag">We help you build a business in America.</p><p>© 2026 Vybd. All rights reserved.</p></div><div class="ft-legal"><a href="https://www.vybd.ai/privacy">Privacy and cookie policy</a><a href="https://www.vybd.ai/terms">Terms</a></div></div>
   </div>
   <div class="ft-word" aria-hidden="true">Vybd<span class="dot"></span></div>
 </footer>

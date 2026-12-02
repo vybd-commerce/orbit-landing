@@ -2,10 +2,20 @@ import { useEffect, useState } from 'react'
 import { BOOK, LANGUAGES, NAV_LINKS, pickLanguage } from '@/home/data/nav'
 import { Lockup } from './Logo'
 
+const LANG_SHORT: Record<string, string> = { en: 'EN', zh: '中文', ko: '한국어', ja: '日本語', fr: 'FR', es: 'ES' }
+
 /** base: '' on the home page; '/' elsewhere so #anchors point back to the home page. */
 export function GlobalNav({ base = '', ribbon = true }: { base?: string; ribbon?: boolean }) {
   const to = (href: string) => (href.startsWith('#') ? base + href : href)
   const [open, setOpen] = useState(false)
+  const [lang, setLang] = useState('en')
+
+  /* Coming Back to this page: it is English again */
+  useEffect(() => {
+    const reset = () => setLang('en')
+    window.addEventListener('pageshow', reset)
+    return () => window.removeEventListener('pageshow', reset)
+  }, [])
 
   useEffect(() => {
     if (!open) return
@@ -27,8 +37,8 @@ export function GlobalNav({ base = '', ribbon = true }: { base?: string; ribbon?
           <span className="ic">
             <label className="lang" title="Language">
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6" /><path d="M2 8h12M8 2c2 2 2 10 0 12M8 2c-2 2-2 10 0 12" /></svg>
-              <span>EN</span>
-              <select aria-label="Language" value="en" onChange={(e) => pickLanguage(e.target.value)}>
+              <span>{LANG_SHORT[lang]}</span>
+              <select aria-label="Language" value={lang} onChange={(e) => { setLang(e.target.value); pickLanguage(e.target.value) }}>
                 {LANGUAGES.map(([code, name]) => <option key={code} value={code} lang={code}>{name}</option>)}
               </select>
             </label>
