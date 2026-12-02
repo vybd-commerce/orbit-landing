@@ -54,3 +54,7 @@
   .crate .lbl{width:80px;right:9px;bottom:9px;padding:6px;font-size:8px;border-radius:4px}.crate .lbl b{font-size:17px}.crate .lbl s{height:11px;margin-top:4px}
   .crate .ping{display:none}
 }
+
+/* country flags in the origin chips and docks */
+.origin i.flag,.dock i.flag{background:none;padding:0;overflow:hidden;border-radius:50%;box-shadow:0 0 0 1px var(--line-2)}
+.origin i.flag img,.dock i.flag img{width:100%;height:100%;display:block}
