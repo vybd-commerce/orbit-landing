@@ -22,6 +22,10 @@
         {
             "source": "/:path(fundraise|fund-raise|fund-raise\\.html)",
             "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+        },
+        {
+            "source": "/v2/:path*",
+            "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
         }
     ],
     "rewrites": [
@@ -121,6 +125,8 @@
             "source": "/waitlist",
             "destination": "/waitlist.html"
         },
+        { "source": "/v2", "destination": "/v2/index.html" },
+        { "source": "/v2/social-commerce", "destination": "/v2/social-commerce.html" },
         {
             "source": "/(.*)",
             "destination": "/index.html"
