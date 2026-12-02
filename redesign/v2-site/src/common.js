@@ -105,3 +105,17 @@
 
   V.start=function(){revealAll();scrolly()};
 })();
+
+/* Language switcher: remember the pick (vybd_lang cookie, read by the
+   site's middleware) and open that language's site. */
+(function(){
+  var sel=document.querySelector('select[data-lang]');if(!sel)return;
+  sel.addEventListener('change',function(){
+    var c=sel.value;
+    try{document.cookie='vybd_lang='+c+'; path=/; max-age=31536000; samesite=lax'}catch(e){}
+    if(window.V&&V.track)V.track('Language Change',{to:c});
+    if(c==='en'){sel.value='en';return}
+    var own=/(^|\.)vybd\.ai$|vercel\.app$/.test(location.hostname);
+    location.href=(own?'':'https://www.vybd.ai')+'/'+c;
+  });
+})();
