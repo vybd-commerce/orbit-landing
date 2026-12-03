@@ -7,7 +7,6 @@ import { LOCALES, NATIVE_NAMES, isLocalizedPath, type Locale } from "../../i18n/
 import { useChangeLocale } from "../../i18n/useChangeLocale";
 import { prefersReducedMotion } from "./motion";
 import { useTx } from "./i18n";
-import "./fonts.css";
 import "./base.css";
 
 /* Shared shell for the redesign pages (redesign/pages/*.dc.html): the page
