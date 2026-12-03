@@ -366,3 +366,6 @@
 .price-call{display:flex;justify-content:center;margin-top:clamp(24px,2.4vw,40px)}
 .pc-b{padding-top:clamp(24px,2.4vw,36px)}
 .hub-fns li:last-child:nth-child(odd){grid-column:1/-1}
+
+/* CJK: upright vertical labels on the closed strips */
+@media (min-width:900px){:is(:lang(zh),:lang(ja),:lang(ko)) .strip:not(.on) .strip-t span{transform:none;text-orientation:upright;letter-spacing:.05em}}
