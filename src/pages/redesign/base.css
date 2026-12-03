@@ -26,29 +26,29 @@
 /* Header language picker and folded V logo, shared by every page (from
    the prototype's app bar). */
 .rd .nav-end{display:flex;align-items:center;gap:10px}
-.rd .nls{position:relative;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 11px 0 11px;border-radius:999px;border:1px solid rgba(15,27,51,.14);color:#0f1b33;font-size:13px;font-weight:600;letter-spacing:.02em;white-space:nowrap;cursor:pointer;transition:border-color .2s,background .2s}
-.rd .nls:hover{border-color:rgba(15,27,51,.35);background:rgba(255,255,255,.7)}
-.rd .nls:focus-within{outline:2px solid var(--mint,#1BB59B);outline-offset:2px}
+.rd .nls{position:relative;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 11px 0 11px;border-radius:999px;border:1px solid rgba(11,26,51,.14);color:var(--ink);font-size:13px;font-weight:600;letter-spacing:.02em;white-space:nowrap;cursor:pointer;transition:border-color .2s,background .2s}
+.rd .nls:hover{border-color:rgba(11,26,51,.35);background:rgba(255,255,255,.7)}
+.rd .nls:focus-within{outline:2px solid var(--mint);outline-offset:2px}
 .rd .nls svg{flex:none}
 .rd .nls .nls-chev{opacity:.6}
 .rd .nls-select{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;border:0;font-size:16px;appearance:none;-webkit-appearance:none}
 @media (max-width:760px){.rd .nls{height:44px;padding:0 12px}}
 
 /* Global nav: current page in ink (every page's .nav-link is body gray). */
-.rd .nav-link[aria-current="page"]{color:#111827;font-weight:600}
+.rd .nav-link[aria-current="page"]{color:var(--ink);font-weight:600}
 .rd .mnav a[aria-current="page"]{font-weight:600}
 
 /* "On this page" sub-nav under the global header: the page's own anchors. */
-.rd .subnav{border-top:1px solid rgba(17,24,39,.06);border-bottom:1px solid rgba(17,24,39,.06)}
+.rd .subnav{border-top:1px solid rgba(11,26,51,.06);border-bottom:1px solid rgba(11,26,51,.06)}
 .rd .subnav-in{display:flex;gap:28px;height:40px;align-items:center;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
 .rd .subnav-in::-webkit-scrollbar{display:none}
-.rd .subnav a{font-size:13px;font-weight:500;color:#4B5563;transition:color .2s}
-.rd .subnav a:hover{color:#111827}
-.rd .subnav a:focus-visible,.rd .nav-link:focus-visible{outline:2px solid #0E7C68;outline-offset:3px;border-radius:4px}
+.rd .subnav a{font-size:13px;font-weight:500;color:var(--ink-2);transition:color .2s}
+.rd .subnav a:hover{color:var(--ink)}
+.rd .subnav a:focus-visible,.rd .nav-link:focus-visible{outline:2px solid var(--mint-ink);outline-offset:3px;border-radius:4px}
 @media (max-width:760px){.rd .subnav-in{gap:22px;height:44px}}
 
 /* brand: folded V logo. Static by default; JS plays the fold-in once on load and on hover (never loops) */
-.rd .lg{display:inline-flex;align-items:center;gap:9px;color:#0f1b33}
+.rd .lg{display:inline-flex;align-items:center;gap:9px;color:var(--ink)}
 .rd .lg-mark{display:block;overflow:visible;flex:none}
 .rd .lg-f{transform-box:fill-box}
 .rd .lg-f:nth-child(1){transform-origin:100% 100%}.rd .lg-f:nth-child(2){transform-origin:100% 50%}.rd .lg-f:nth-child(3){transform-origin:0 100%}.rd .lg-f:nth-child(4){transform-origin:0 50%}.rd .lg-f:nth-child(5){transform-origin:50% 0}
@@ -62,7 +62,7 @@
 /* Ledger Mint (DESIGN.md, The Mint Ink Rule): mint as text on white or light
    gray is #0E7C68 (5.1:1 on white). Bright mint stays for fills, for text on
    navy and for the decorative rubber stamps. */
-.rd{--mint-text:#0E7C68}
+.rd{--mint-text:var(--mint-ink)}
 .rd-home .sp-h em,.rd-home .co-c1 em,.rd-home .co-c2 em,.rd-home .wd-h2 em,.rd-home .hw2-h em,.rd-home .pr-h em,.rd-home .hx-w,
 .rd-home .sp-k,.rd-home .sp-more,.rd-home .lb-plus b,.rd-home .lb-calc-o b,.rd-home .lb-calc-go,.rd-home .pc2-pre,.rd-home .wh-idx,
 
@@ -84,8 +84,8 @@
 .rd-lab .lb-plate small,.rd-lab .lb-ex-top,.rd-lab .lb-months-lbl,
 .rd-product .hw-pl-lbl small,.rd-product .hw-layer .mono,.rd-product .hw-step small,.rd-product .ag-chip small,
 .rd-product .ag-count,.rd-product .ag-note,.rd-product .db-kpi small,.rd-product .db-feed span,
-.rd-ent .hw2-k,.rd-home .pl-hint,.rd-cases .cs-fbtn sup{color:#646B78!important}
-.rd-product .sk-badge,.rd-product .db-tag,.rd-home .pc2-billable span{color:#5F6672!important}
+.rd-ent .hw2-k,.rd-home .pl-hint,.rd-cases .cs-fbtn sup{color:var(--ink-3)!important}
+.rd-product .sk-badge,.rd-product .db-tag,.rd-home .pc2-billable span{color:var(--ink-3)!important}
 
 /* No functional text under 11px. */
 .rd-ent .om-src small,.rd-ent .oc-step small,.rd-ent .nx-num span,.rd-cases .cs-tag small,.rd-home .lb-k{font-size:11px!important}
@@ -98,13 +98,19 @@
 .rd.rd-home .wd-step.is-on .wd-card,.rd.rd-home .wd-step.is-done .wd-card{opacity:1}
 
 /* The same labels on navy panels: bright mint or the light navy gray. */
-.rd-home .pc2-out .pc2-k,.rd-home .pc2-out .pc2-hint,.rd-product .hw-layer.mid .mono,.rd-lab .lb-plate.core small,.rd-lab .lb-core-plate small{color:#AEB6C4!important}
+.rd-home .pc2-out .pc2-k,.rd-home .pc2-out .pc2-hint,.rd-product .hw-layer.mid .mono,.rd-lab .lb-plate.core small,.rd-lab .lb-core-plate small{color:var(--on-navy-2)!important}
 .rd-product .sk-core .sk-badge{color:#C9F2E9!important}
 
 /* The logo lockup in the header: the V as the V of "Vybd", "ybd" in
    Instrument Serif, "Borderless" under it (same as .gnav .lockup in
    src/home/styles/global.css). */
-.rd .nav-lockup{display:inline-flex;flex-direction:column;align-items:center;gap:1px;color:#0F1B33;text-decoration:none}
-.rd .nav-lockup-word{display:inline-flex;align-items:baseline;font:400 28px/1 "Instrument Serif",Georgia,serif;letter-spacing:-.01em}
+.rd .nav-lockup{display:inline-flex;flex-direction:column;align-items:center;gap:1px;color:var(--ink);text-decoration:none}
+.rd .nav-lockup-word{display:inline-flex;align-items:baseline;font:600 28px/1 var(--sans);letter-spacing:-.01em}
 .rd .nav-lockup-v{display:inline-block;width:auto;height:.7em;margin-right:-.03em;align-self:baseline;transform:translateY(.02em)}
-.rd .nav-lockup-tag{font:600 11px/1 "DM Sans",system-ui,sans-serif;letter-spacing:.2em;color:#0E7C68;padding-left:.2em}
+.rd .nav-lockup-tag{font:600 11px/1 var(--sans),sans-serif;letter-spacing:.2em;color:var(--mint-ink);padding-left:.2em}
+
+/* Home page type roles (redesign/v2-site/src/common.css): page titles are
+   Satoshi 700, section headings 600. The page stylesheets set h1 sizes with
+   class selectors, so the weight is forced here. */
+.rd h1{font-weight:700!important;letter-spacing:-.04em}
+.rd h2{letter-spacing:-.035em}

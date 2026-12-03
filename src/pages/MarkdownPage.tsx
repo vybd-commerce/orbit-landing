@@ -30,7 +30,7 @@ export default function MarkdownPage({ title, filePath }: MarkdownPageProps) {
   }, [filePath]);
 
   return (
-    <div style={{ minHeight: "100vh", backgroundColor: "#ffffff", paddingTop: "4rem" }}>
+    <div style={{ minHeight: "100vh", backgroundColor: "var(--paper)", paddingTop: "4rem" }}>
       <div style={{ maxWidth: "900px", margin: "0 auto", padding: "3rem" }}>
         <button
           onClick={() => navigate("/")}
@@ -40,18 +40,19 @@ export default function MarkdownPage({ title, filePath }: MarkdownPageProps) {
             gap: "0.5rem",
             background: "none",
             border: "none",
-            color: "#1ab394",
+            color: "var(--mint-ink)",
             cursor: "pointer",
             fontSize: "1rem",
             marginBottom: "2rem",
             fontWeight: 500,
+            fontFamily: "inherit",
           }}
         >
           <ArrowLeft size={20} />
           Back to Home
         </button>
 
-        <h1 style={{ fontSize: "2.5rem", marginBottom: "2rem", color: "#121317" }}>
+        <h1 style={{ fontSize: "2.5rem", marginBottom: "2rem", color: "var(--ink)", fontWeight: 700, letterSpacing: "-.04em" }}>
           {title}
         </h1>
 
@@ -60,7 +61,7 @@ export default function MarkdownPage({ title, filePath }: MarkdownPageProps) {
         ) : (
           <div
             style={{
-              color: "#45474d",
+              color: "var(--ink-2)",
               lineHeight: 1.8,
               fontSize: "1.05rem",
             }}

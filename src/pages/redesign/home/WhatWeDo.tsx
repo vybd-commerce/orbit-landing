@@ -205,7 +205,7 @@ export default function WhatWeDo({ tx }: { tx: Tx }) {
                     </RdLink>
                 </aside>
             </div>
-            <RdLink className="wd-link wd-more" href="/product" style={{ color: "#0f1b33" }}>
+            <RdLink className="wd-link wd-more" href="/product" style={{ color: "var(--ink)" }}>
                 {tx("See how it all connects")} <Arrow />
             </RdLink>
         </section>

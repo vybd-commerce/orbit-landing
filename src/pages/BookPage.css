@@ -4,9 +4,9 @@
 .bk-page {
     min-height: 100dvh;
     padding: clamp(16px, 2.2vw, 40px);
-    background: #fff;
-    color: #0f1b33;
-    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans), -apple-system, sans-serif;
 }
 
 .bk-panel {
@@ -18,9 +18,8 @@
     min-height: calc(100dvh - 2 * clamp(16px, 2.2vw, 40px));
     padding: clamp(32px, 4vw, 64px);
     border-radius: clamp(40px, 3.6vw, 72px);
-    background:
-        radial-gradient(120% 70% at 50% 100%, rgba(255, 255, 255, 0.9), transparent 60%),
-        linear-gradient(180deg, #eceef1 0%, #f3f4f6 55%, #f7f7f8 100%);
+    border: 1px solid var(--line);
+    background: var(--paper-2);
 }
 
 /* ── Details column ─────────────────────────────────── */
@@ -35,7 +34,7 @@
     gap: 6px;
     font-size: 15px;
     font-weight: 500;
-    color: #5b6270;
+    color: var(--ink-3);
     text-decoration: none;
 }
 
@@ -45,24 +44,23 @@
 }
 
 .bk-back:hover {
-    color: #0f1b33;
+    color: var(--ink);
 }
 
 .bk-back:focus-visible,
 .bk-status a:focus-visible {
-    outline: 2px solid #0f1b33;
+    outline: 2px solid var(--ink);
     outline-offset: 3px;
     border-radius: 4px;
 }
 
 .bk-title {
     margin: clamp(28px, 4vw, 56px) 0 0;
-    font-family: "Newsreader", Georgia, "Times New Roman", serif;
-    font-weight: 500;
-    font-optical-sizing: auto;
+    font-family: var(--sans);
+    font-weight: 700;
     font-size: clamp(36px, 3.4vw, 48px);
     line-height: 1.05;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.04em;
 }
 
 .bk-points {
@@ -79,14 +77,14 @@
     gap: 12px;
     font-size: 17px;
     line-height: 1.45;
-    color: #2b3445;
+    color: var(--ink-2);
 }
 
 .bk-points svg {
     width: 20px;
     height: 20px;
     margin-top: 2px;
-    color: #0f1b33;
+    color: var(--ink);
 }
 
 .bk-proof {
@@ -106,7 +104,7 @@
     width: 28px;
     height: 28px;
     border-radius: 50%;
-    box-shadow: 0 0 0 2px #f3f4f6;
+    box-shadow: 0 0 0 2px var(--line);
 }
 
 .bk-flags img + img {
@@ -117,7 +115,7 @@
     margin: 0;
     font-size: 14px;
     line-height: 1.45;
-    color: #5b6270;
+    color: var(--ink-3);
 }
 
 /* ── Scheduler column ───────────────────────────────── */
@@ -128,8 +126,8 @@
     border-radius: 28px;
     background: #fff;
     box-shadow:
-        0 1px 2px rgba(15, 27, 51, 0.04),
-        0 16px 40px -16px rgba(15, 27, 51, 0.16);
+        0 1px 2px rgba(11,26,51, 0.04),
+        0 16px 40px -16px rgba(11,26,51, 0.16);
 }
 
 /* Tall enough for the calendar and the day's time slots side by side,
@@ -146,7 +144,7 @@
     margin: 0;
     padding: 24px;
     font-size: 15px;
-    color: #7d838f;
+    color: var(--ink-3);
     text-align: center;
 }
 
@@ -164,20 +162,20 @@
 .bk-fallback {
     margin: 0;
     padding: 14px 24px 16px;
-    border-top: 1px solid #eef0f3;
+    border-top: 1px solid var(--line);
     font-size: 13px;
     line-height: 1.5;
-    color: #7d838f;
+    color: var(--ink-3);
     text-align: center;
 }
 
 .bk-fallback a {
-    color: #0f1b33;
+    color: var(--ink);
     text-underline-offset: 3px;
 }
 
 .bk-status a {
-    color: #0f1b33;
+    color: var(--ink);
 }
 
 /* ── Thanks ─────────────────────────────────────────── */
@@ -200,7 +198,7 @@
     margin: 20px 0 0;
     font-size: clamp(17px, 1.4vw, 20px);
     line-height: 1.5;
-    color: #5b6270;
+    color: var(--ink-3);
 }
 
 .bk-back--center {
