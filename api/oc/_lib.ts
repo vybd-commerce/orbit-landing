@@ -52,3 +52,29 @@ export async function notifyDiscord(webhook: string | undefined, username: strin
         console.error("discord notify failed", err);
     }
 }
+
+/* Constant-time string compare, so response timing doesn't leak a password. */
+export function same(a: string, b: string) {
+    const x = new TextEncoder().encode(a), y = new TextEncoder().encode(b);
+    let diff = x.length ^ y.length;
+    for (let i = 0; i < Math.max(x.length, y.length); i++) diff |= (x[i] ?? 0) ^ (y[i] ?? 0);
+    return diff === 0;
+}
+
+/* Admin session token: HMAC of a fixed label under the password. Changing the password signs everyone out. */
+export async function sessionToken(secret: string, label: string) {
+    const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+    const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(label));
+    return Array.from(new Uint8Array(sig), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/* True when the request carries cookie `name` holding the session token for this password. */
+export async function hasSession(request: Request, name: string, secret: string, label: string) {
+    if (!secret) return false;
+    const cookie = (request.headers.get("cookie") ?? "").split(/;\s*/).find((c) => c.startsWith(name + "="));
+    return !!cookie && same(cookie.slice(name.length + 1), await sessionToken(secret, label));
+}
+
+/* Escape for HTML text and attributes. */
+export const esc = (v: unknown) =>
+    String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);

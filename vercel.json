@@ -104,6 +104,10 @@
             "destination": "/api/oc/admin"
         },
         {
+            "source": "/analytics",
+            "destination": "/api/site/admin"
+        },
+        {
             "source": "/outside-context/community",
             "destination": "/outside-context-community.html"
         },
