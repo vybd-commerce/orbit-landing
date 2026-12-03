@@ -152,7 +152,8 @@
 }
 
 .bk-form input,
-.bk-form select {
+.bk-form select,
+.bk-form textarea {
     width: 100%;
     box-sizing: border-box;
     padding: 12px 14px;
@@ -163,14 +164,23 @@
     font: inherit;
     font-size: 16px;
     font-weight: 400;
+    resize: vertical;
 }
 
-.bk-form input::placeholder {
+.bk-form em {
+    font-style: normal;
+    font-weight: 400;
+    color: var(--ink-3);
+}
+
+.bk-form input::placeholder,
+.bk-form textarea::placeholder {
     color: #8a93a3;
 }
 
 .bk-form input:focus-visible,
-.bk-form select:focus-visible {
+.bk-form select:focus-visible,
+.bk-form textarea:focus-visible {
     outline: 2px solid var(--mint-d);
     outline-offset: 1px;
     border-color: transparent;

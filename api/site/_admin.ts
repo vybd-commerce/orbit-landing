@@ -104,7 +104,7 @@ function top(title: string, rows: Row[], empty = "Nothing yet.") {
 async function bookRequests(days: number) {
     try {
         return (await sql`
-            select email, site, revenue, route, lang, created_at from vybd_book_requests
+            select email, site, revenue, message, route, lang, created_at from vybd_book_requests
             where created_at > now() - make_interval(days => ${days}) order by created_at desc limit 500`) as Row[];
     } catch {
         return null;
@@ -121,7 +121,7 @@ export async function GET(request: Request) {
     const requests = await bookRequests(days);
 
     if (url.searchParams.get("format") === "csv") {
-        const cols = ["email", "site", "revenue", "route", "lang", "created_at"];
+        const cols = ["email", "site", "revenue", "message", "route", "lang", "created_at"];
         const rows = (requests ?? []).map((r) => ({ ...r, revenue: REVENUE_LABEL[r.revenue as keyof typeof REVENUE_LABEL] ?? r.revenue }));
         const body = [cols.join(","), ...rows.map((r) => cols.map((c) => csvCell((r as Row)[c])).join(","))].join("\n");
         return new Response(body, {
@@ -200,11 +200,11 @@ ${top("What people clicked and saw", clicks)}
 ${requests === null
     ? `<p class="muted">The vybd_book_requests table isn't there yet: apply db/migrations/005_vybd_book_requests.sql.</p>`
     : `<p class="bar"><a href="?days=${days}&amp;format=csv">Download CSV</a></p>
-<div class="wrap"><table><thead><tr><th>Email</th><th>Brand website</th><th>Revenue</th><th>From</th><th>Lang</th><th>When (ET)</th></tr></thead><tbody>
+<div class="wrap"><table><thead><tr><th>Email</th><th>Brand website</th><th>Revenue</th><th>Message</th><th>From</th><th>Lang</th><th>When (ET)</th></tr></thead><tbody>
 ${requests.map((r) => `<tr><td><a href="mailto:${esc(r.email)}">${esc(r.email)}</a></td><td>${esc(r.site)}</td>
-<td class="nowrap">${esc(REVENUE_LABEL[r.revenue as keyof typeof REVENUE_LABEL] ?? r.revenue)}</td><td>${esc(r.route ?? "")}</td>
+<td class="nowrap">${esc(REVENUE_LABEL[r.revenue as keyof typeof REVENUE_LABEL] ?? r.revenue)}</td><td style="min-width:240px">${esc(r.message ?? "")}</td><td>${esc(r.route ?? "")}</td>
 <td>${esc(r.lang ?? "")}</td><td class="nowrap muted">${esc(stamp(r.created_at))}</td></tr>`).join("") ||
-        `<tr><td colspan="6" class="muted">No requests in this range.</td></tr>`}
+        `<tr><td colspan="7" class="muted">No requests in this range.</td></tr>`}
 </tbody></table></div>`}`;
 
     return page("vybd.ai analytics", html);

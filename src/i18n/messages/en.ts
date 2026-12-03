@@ -304,6 +304,9 @@ export const en = {
         choose: "Choose one",
         /* Keys are what /api/site/book stores; keep them in step with REVENUE there. */
         bands: { pre: "Not selling yet", lt100k: "Under $100k", to1m: "$100k to $1M", to10m: "$1M to $10M", over10m: "Over $10M" },
+        message: "Anything we should know?",
+        optional: "(optional)",
+        messagePlaceholder: "What you sell, where you sell today, what you need help with",
         submit: "Send",
         sending: "Sending…",
         note: "We'll reach out over email with more details to book a call.",

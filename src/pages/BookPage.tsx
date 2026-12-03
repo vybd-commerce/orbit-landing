@@ -27,8 +27,8 @@ function routeFromQuery(): Route | null {
 type Band = keyof ReturnType<typeof useT>["book"]["bands"];
 const BANDS = ["pre", "lt100k", "to1m", "to10m", "over10m"] as const satisfies readonly Band[];
 
-/* /book: details on the left, a three-field form on the right (email,
-   brand website, current revenue). It posts to /api/site/book, fires
+/* /book: details on the left, a short form on the right (email,
+   brand website, current revenue, an optional message). It posts to /api/site/book, fires
    "book_request" and moves on to /book/thanks, which says we'll email
    them to set up the call. */
 export default function BookPage() {
@@ -38,7 +38,7 @@ export default function BookPage() {
     useBookShell(t.meta.bookTitle);
     const navigate = useNavigate();
     const [route] = useState(routeFromQuery);
-    const [fields, setFields] = useState({ email: "", site: "", revenue: "" });
+    const [fields, setFields] = useState({ email: "", site: "", revenue: "", message: "" });
     const [trap, setTrap] = useState(""); // honeypot: people never see it
     const [status, setStatus] = useState<"idle" | "sending" | "failed">("idle");
     const variant = route ? t.book.variants[route] : null;
@@ -129,6 +129,12 @@ export default function BookPage() {
                                     </option>
                                 ))}
                             </select>
+                        </label>
+                        <label>
+                            <span>
+                                {t.book.message} <em>{t.book.optional}</em>
+                            </span>
+                            <textarea rows={3} maxLength={1500} placeholder={t.book.messagePlaceholder} value={fields.message} onChange={set("message")} />
                         </label>
                         <div className="bk-trap" aria-hidden="true">
                             <input name="website" tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} />
