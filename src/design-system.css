@@ -1,0 +1,51 @@
+/* The site's design system, shared with the v2 home page. Tokens are copied
+   from redesign/v2-site/src/common.css (the source of truth): keep the two
+   in step. Satoshi by Indian Type Foundry (Fontshare, ITF Free Font
+   License), self-hosted. Weight carries hierarchy: 700 display and figures,
+   600 headings and buttons, 500 labels, 400 body. */
+
+@font-face {
+    font-family: "Satoshi";
+    src: url("/fonts/Satoshi-Variable.woff2") format("woff2");
+    font-weight: 300 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Satoshi Fallback";
+    src: local("Arial"), local("Liberation Sans");
+    size-adjust: 99.2%;
+    ascent-override: 96%;
+    descent-override: 24%;
+}
+
+:root {
+    --paper: #F3F5F1;
+    --paper-2: #E8EDE7;
+    --card: #FFFFFF;
+    --ink: #0B1A33;
+    --ink-2: #34425A;
+    --ink-3: #4A5567;
+    --line: rgba(11, 26, 51, .085);
+    --line-2: rgba(11, 26, 51, .16);
+    --line-3: rgba(11, 26, 51, .32);
+    --mint: #1BB59B;
+    --mint-d: #13987F;
+    --mint-ink: #0B6A59;
+    --mint-soft: #E2F3EC;
+    --mint-soft-2: #CDEBDF;
+    --navy: #0B1A33;
+    --navy-2: #122447;
+    --navy-3: #1B3160;
+    --on-navy: #EEF2F8;
+    --on-navy-2: #AEBBD0;
+    --line-n: rgba(238, 242, 248, .09);
+    --line-n2: rgba(238, 242, 248, .18);
+    --amber: #8A5A0B;
+    --red: #C2462F;
+    --sans: "Satoshi", "Satoshi Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --ease: cubic-bezier(.16, 1, .3, 1);
+    --fs-h1: clamp(2.6rem, 1.4rem + 4.4vw, 6rem);
+    --fs-h2: clamp(2rem, 1.2rem + 2.9vw, 4.4rem);
+}

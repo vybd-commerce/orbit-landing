@@ -35,7 +35,7 @@ export function ProfitCalc() {
         <div className="lab"><span>Yearly US sales</span><b>${fmt(rev)}</b></div>
         <input type="range" min={50000} max={2000000} step={10000} value={rev} aria-label="Yearly US sales" onChange={(e) => setRev(+e.target.value)} />
         <div className="res">You'd keep about</div>
-        <div className="num" style={keep < 0 ? { color: '#dc2626' } : undefined}>
+        <div className="num" style={keep < 0 ? { color: 'var(--red)' } : undefined}>
           {(keep < 0 ? '−$' : '$') + fmt(Math.abs(Math.round(keep)))}
         </div>
         <div className="split" aria-hidden="true">

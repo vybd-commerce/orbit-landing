@@ -3,22 +3,22 @@
    ======================================== */
 :root {
     --lp-surface: #ffffff;
-    --lp-surface-variant: #f8f9fc;
-    --lp-on-surface: #121317;
-    --lp-on-surface-variant: #45474d;
-    --lp-primary: #1ab394;
-    --lp-primary-dark: #158d75;
+    --lp-surface-variant: var(--paper);
+    --lp-on-surface: var(--ink);
+    --lp-on-surface-variant: var(--ink-2);
+    --lp-primary: var(--mint);
+    --lp-primary-dark: var(--mint-d);
     --lp-on-primary: #ffffff;
     --lp-outline: rgba(33, 34, 38, 0.06);
     --lp-outline-variant: rgba(33, 34, 38, 0.12);
-    --lp-tonal: #f0f1f5;
+    --lp-tonal: var(--paper);
     --lp-secondary-btn: rgba(183, 191, 217, 0.1);
-    --lp-secondary-btn-hover: #f0f1f5;
+    --lp-secondary-btn-hover: var(--paper);
     --lp-nav-hover: rgba(183, 191, 217, 0.2);
-    --lp-font: "Inter", "Google Sans Flex", system-ui, -apple-system, sans-serif;
+    --lp-font: var(--sans);
 
     --color-problem-surface: #fff5f4;
-    --color-problem-accent: #c0392b;
+    --color-problem-accent: var(--red);
     --color-problem-border: rgba(192, 57, 43, 0.2);
 
     /* OpsCostCurve chart. Colors reuse the tokens above (problem-accent for
@@ -38,20 +38,20 @@
        contrast against white. */
     --lp-comparison-hiring: #D85A30;
     --lp-comparison-hiring-text: #B0451F;
-    --lp-comparison-systems: #1D9E75;
-    --lp-comparison-systems-text: #0F6E56;
+    --lp-comparison-systems: var(--mint);
+    --lp-comparison-systems-text: var(--mint-ink);
 
     /* Surfaces and inks that used to be inline hex. Light values are the
        originals, so every page that is not themed renders unchanged. */
-    --lp-elevated: #f8f9fb;
-    --lp-elevated-hover: #f0f2f5;
-    --lp-card: #f4f5f8;
-    --lp-card-hover: #eceef3;
+    --lp-elevated: var(--paper);
+    --lp-elevated-hover: var(--paper);
+    --lp-card: var(--paper);
+    --lp-card-hover: var(--paper);
     --lp-ink-strong: #000000;
     --lp-on-surface-muted: #a0a6b5;
-    --lp-ink-soft: #2f3034;
-    --lp-btn-primary-hover: #2f3034;
-    --lp-btn-invert-hover: #e6eaf0;
+    --lp-ink-soft: var(--ink-2);
+    --lp-btn-primary-hover: var(--ink-2);
+    --lp-btn-invert-hover: var(--paper-2);
     --lp-scrollbar-thumb: rgba(18, 19, 23, 0.4);
     --lp-scrollbar-thumb-hover: rgba(18, 19, 23, 0.6);
 }
@@ -65,33 +65,33 @@
 .lp-theme-dark {
     color-scheme: dark;
 
-    --lp-surface: #0a0a0a;
-    --lp-surface-variant: #101010;
-    --lp-on-surface: #f4f5f7;
-    --lp-on-surface-variant: #9ea3ad;
-    --lp-on-surface-muted: #6e7480;
+    --lp-surface: var(--ink);
+    --lp-surface-variant: var(--ink);
+    --lp-on-surface: var(--paper);
+    --lp-on-surface-variant: var(--on-navy-2);
+    --lp-on-surface-muted: var(--on-navy-2);
 
     /* Mint lifts a step on black; the -dark slot is the hover, so in this
        theme it brightens rather than deepens. */
-    --lp-primary: #1fc8a3;
+    --lp-primary: var(--mint);
     --lp-primary-dark: #4ce0be;
     --lp-on-primary: #04231c;
 
     --lp-outline: rgba(255, 255, 255, 0.08);
     --lp-outline-variant: rgba(255, 255, 255, 0.16);
-    --lp-tonal: #15171b;
+    --lp-tonal: var(--ink);
     --lp-secondary-btn: rgba(255, 255, 255, 0.06);
     --lp-secondary-btn-hover: rgba(255, 255, 255, 0.12);
     --lp-nav-hover: rgba(255, 255, 255, 0.1);
 
-    --lp-elevated: #101216;
-    --lp-elevated-hover: #171a1f;
-    --lp-card: #1a1a1a;
-    --lp-card-hover: #202020;
-    --lp-ink-strong: #f4f5f7;
-    --lp-ink-soft: #d9dde4;
-    --lp-btn-primary-hover: #d9dde4;
-    --lp-btn-invert-hover: #2a2d33;
+    --lp-elevated: var(--ink);
+    --lp-elevated-hover: var(--ink);
+    --lp-card: var(--ink);
+    --lp-card-hover: var(--ink);
+    --lp-ink-strong: var(--paper);
+    --lp-ink-soft: var(--paper-2);
+    --lp-btn-primary-hover: var(--paper-2);
+    --lp-btn-invert-hover: var(--ink-2);
     --lp-scrollbar-thumb: rgba(255, 255, 255, 0.28);
     --lp-scrollbar-thumb-hover: rgba(255, 255, 255, 0.45);
 
@@ -102,7 +102,7 @@
 
     --lp-comparison-hiring: #EF7A4E;
     --lp-comparison-hiring-text: #FF9B73;
-    --lp-comparison-systems: #29C48F;
+    --lp-comparison-systems: var(--mint);
     --lp-comparison-systems-text: #5FE0B4;
 }
 
@@ -110,7 +110,7 @@
    it — so the document has to agree with the theme. */
 html:has(.lp-theme-dark),
 body:has(.lp-theme-dark) {
-    background: #0a0a0a;
+    background: var(--ink);
 }
 
 /* Two places read the page as light rather than reading a token, so they get
@@ -178,7 +178,7 @@ div[id] {
 }
 
 .landing-page {
-    font-family: var(--lp-font);
+    font-family: var(--sans);
     color: var(--lp-on-surface);
     background: var(--lp-surface);
     line-height: 1.5;
@@ -759,7 +759,7 @@ div[id] {
     border-radius: 50%;
 }
 
-.dash-dot.r { background: #ef4444; }
+.dash-dot.r { background: var(--red); }
 .dash-dot.y { background: #f59e0b; }
 .dash-dot.g { background: #22c55e; }
 
@@ -1104,7 +1104,7 @@ div[id] {
     left: 10%;
     right: 10%;
     height: 3px;
-    background: linear-gradient(to right, #1ab394 33%, #f7a072 66%, #ef5b5b 100%);
+    background: linear-gradient(to right, var(--mint) 33%, #f7a072 66%, var(--red) 100%);
     opacity: 0.6;
     z-index: 0;
 }
@@ -1148,8 +1148,8 @@ div[id] {
 
 /* Icon Colors */
 .lp-agent-step-icon-wrap.autonomous .lp-agent-step-icon {
-    background: #1ab394;
-    box-shadow: 0 4px 12px rgba(26, 179, 148, 0.4);
+    background: var(--mint);
+    box-shadow: 0 4px 12px rgba(27,181,155, 0.4);
 }
 
 .lp-agent-step-icon-wrap.supervised .lp-agent-step-icon {
@@ -1158,7 +1158,7 @@ div[id] {
 }
 
 .lp-agent-step-icon-wrap.approval .lp-agent-step-icon {
-    background: #ef5b5b;
+    background: var(--red);
     box-shadow: 0 4px 12px rgba(239, 91, 91, 0.4);
 }
 
@@ -1218,7 +1218,7 @@ div[id] {
    shared with). */
 .lp-agent-step-icon-wrap.doorway .lp-agent-step-icon {
     background: var(--lp-primary);
-    box-shadow: 0 4px 12px rgba(26, 179, 148, 0.4);
+    box-shadow: 0 4px 12px rgba(27,181,155, 0.4);
 }
 
 .lp-doorway-link {
@@ -1999,7 +1999,8 @@ div[id] {
     text-transform: uppercase;
     color: var(--lp-primary);
     margin-bottom: 0.75rem;
-    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    font-family: 'JetBrains Mono', 'Courier New', var(--sans);
+    font-variant-numeric: tabular-nums;
 }
 
 
@@ -2153,7 +2154,8 @@ div[id] {
 }
 
 .lp-fn-index {
-    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    font-family: 'JetBrains Mono', 'Courier New', var(--sans);
+    font-variant-numeric: tabular-nums;
     font-size: 10px;
     font-weight: 500;
     color: var(--lp-on-surface-variant);
@@ -2173,7 +2175,7 @@ div[id] {
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--lp-primary);
-    background: rgba(26, 179, 148, 0.1);
+    background: rgba(27,181,155, 0.1);
     padding: 3px 8px;
     border-radius: 4px;
     transition: background 0.3s ease, color 0.3s ease;
@@ -2235,7 +2237,8 @@ div[id] {
 }
 
 .lp-fn-result-label {
-    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    font-family: 'JetBrains Mono', 'Courier New', var(--sans);
+    font-variant-numeric: tabular-nums;
     font-size: 9px;
     font-weight: 700;
     letter-spacing: 0.1em;
@@ -2278,7 +2281,8 @@ div[id] {
 }
 
 .lp-fn-footer-label {
-    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    font-family: 'JetBrains Mono', 'Courier New', var(--sans);
+    font-variant-numeric: tabular-nums;
     font-size: 10px;
     color: var(--lp-on-surface-variant);
     opacity: 0.5;
@@ -2292,7 +2296,8 @@ div[id] {
 }
 
 .lp-fn-footer-status {
-    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    font-family: 'JetBrains Mono', 'Courier New', var(--sans);
+    font-variant-numeric: tabular-nums;
     font-size: 10px;
     font-weight: 500;
     color: var(--lp-primary);
@@ -2475,7 +2480,8 @@ div[id] {
 }
 
 .lp-process-step-tag {
-    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    font-family: 'JetBrains Mono', 'Courier New', var(--sans);
+    font-variant-numeric: tabular-nums;
     font-size: 11px;
     color: var(--lp-primary);
     letter-spacing: 0.06em;
@@ -2505,7 +2511,8 @@ div[id] {
 }
 
 .lp-process-step-time {
-    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    font-family: 'JetBrains Mono', 'Courier New', var(--sans);
+    font-variant-numeric: tabular-nums;
     font-size: 11px;
     color: var(--lp-primary);
     letter-spacing: 0.06em;
@@ -2572,7 +2579,8 @@ div[id] {
 }
 
 .lp-diff-eyebrow {
-    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    font-family: 'JetBrains Mono', 'Courier New', var(--sans);
+    font-variant-numeric: tabular-nums;
     font-size: 10px;
     font-weight: 500;
     letter-spacing: 0.12em;
@@ -2639,14 +2647,14 @@ div[id] {
 }
 
 .lp-diff-fn-row:hover {
-    background: rgba(26, 179, 148, 0.06);
+    background: rgba(27,181,155, 0.06);
 }
 
 .lp-diff-fn-check {
     width: 18px;
     height: 18px;
-    background: rgba(26, 179, 148, 0.1);
-    border: 1px solid rgba(26, 179, 148, 0.3);
+    background: rgba(27,181,155, 0.1);
+    border: 1px solid rgba(27,181,155, 0.3);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -2807,7 +2815,7 @@ div[id] {
     font-weight: 400;
     color: var(--lp-on-surface);
     line-height: 1.55;
-    font-style: italic;
+    font-style:normal;
     margin: 0 0 1.5rem;
 }
 
@@ -2835,7 +2843,8 @@ div[id] {
 }
 
 .lp-byline-metric {
-    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    font-family: 'JetBrains Mono', 'Courier New', var(--sans);
+    font-variant-numeric: tabular-nums;
     font-size: 11px;
     color: var(--lp-primary);
     letter-spacing: 0.04em;
@@ -3272,7 +3281,7 @@ div[id] {
     min-width: 220px;
     background: var(--lp-surface-variant);
     outline: none;
-    font-family: var(--lp-font);
+    font-family: var(--sans);
     color: var(--lp-on-surface);
     transition: border-color 0.2s ease, background-color 0.2s ease;
 }
@@ -3363,7 +3372,8 @@ div[id] {
 }
 
 .lp-promise-icon {
-    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    font-family: 'JetBrains Mono', 'Courier New', var(--sans);
+    font-variant-numeric: tabular-nums;
     font-size: 12px;
     color: var(--lp-primary);
     margin-top: 2px;
@@ -3399,7 +3409,8 @@ div[id] {
 
 .lp-form-label {
     display: block;
-    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    font-family: 'JetBrains Mono', 'Courier New', var(--sans);
+    font-variant-numeric: tabular-nums;
     font-size: 10px;
     font-weight: 500;
     letter-spacing: 0.12em;
@@ -3428,7 +3439,7 @@ div[id] {
 
 .lp-form-input:focus {
     border-color: var(--lp-primary);
-    background: rgba(26, 179, 148, 0.04);
+    background: rgba(27,181,155, 0.04);
 }
 
 .lp-form-submit {
@@ -3458,7 +3469,8 @@ div[id] {
     color: var(--lp-on-surface-variant);
     opacity: 0.5;
     margin-top: 0.5rem;
-    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    font-family: 'JetBrains Mono', 'Courier New', var(--sans);
+    font-variant-numeric: tabular-nums;
 }
 
 @media (max-width: 900px) {
@@ -3622,7 +3634,7 @@ div[id] {
     font-weight: 650;
     letter-spacing: 0.02em;
     color: var(--lp-primary-dark);
-    background: rgba(26, 179, 148, 0.1);
+    background: rgba(27,181,155, 0.1);
     padding: 0.25rem 0.6rem;
     border-radius: 999px;
     margin-bottom: 0.6rem;
@@ -3663,7 +3675,7 @@ div[id] {
     width: 28px;
     height: 28px;
     border-radius: 50%;
-    background: rgba(26, 179, 148, 0.1);
+    background: rgba(27,181,155, 0.1);
     color: var(--lp-primary-dark);
     display: flex;
     align-items: center;
@@ -3837,7 +3849,7 @@ div[id] {
 .tg-quote-icon-large {
     font-size: 4.5rem;
     line-height: 0.6;
-    color: rgba(26, 179, 148, 0.2); /* Deeper Translucent Orbit Green */
+    color: rgba(27,181,155, 0.2); /* Deeper Translucent Orbit Green */
     font-family: serif;
     margin-left: -0.8rem;
     user-select: none;
@@ -3886,7 +3898,7 @@ div[id] {
     font-size: 1rem;
     line-height: 1.4;
     font-weight: 400;
-    font-style: italic;
+    font-style:normal;
     color: var(--lp-on-surface);
     margin: 0;
     letter-spacing: -0.01em;
@@ -3914,12 +3926,12 @@ div[id] {
 }
 
 @keyframes orb-pulse {
-    0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(26, 179, 148, 0); }
-    50% { transform: scale(1.05); box-shadow: 0 0 20px 2px rgba(26, 179, 148, 0.15); }
+    0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(27,181,155, 0); }
+    50% { transform: scale(1.05); box-shadow: 0 0 20px 2px rgba(27,181,155, 0.15); }
 }
 
 .tg-orb-initials {
-    font-family: var(--lp-font);
+    font-family: var(--sans);
     font-size: 1rem;
     font-weight: 700;
     color: var(--lp-on-surface-variant);
@@ -4033,7 +4045,7 @@ div[id] {
     background-color: var(--lp-primary);
     transform: scale(2.4); /* Scaled up as per request */
     opacity: 1;
-    box-shadow: 0 0 35px rgba(26, 179, 148, 0.6);
+    box-shadow: 0 0 35px rgba(27,181,155, 0.6);
     border: none;
 }
 

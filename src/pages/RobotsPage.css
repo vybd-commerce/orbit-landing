@@ -3,12 +3,13 @@
    Builds on LandingPage.css tokens (--lp-*)
    ======================================== */
 .rb-page {
-    --rb-red: #c0392b;
+    background: var(--paper);
+    --rb-red: var(--red);
     --rb-red-bg: rgba(192, 57, 43, 0.1);
     --rb-amber: #a86500;
     --rb-amber-bg: rgba(230, 150, 20, 0.14);
     --rb-green: var(--lp-primary-dark);
-    --rb-green-bg: rgba(26, 179, 148, 0.12);
+    --rb-green-bg: rgba(27,181,155, 0.12);
     --rb-radius: 16px;
 }
 
