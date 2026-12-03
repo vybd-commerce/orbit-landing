@@ -15,7 +15,10 @@ export function useChangeLocale() {
         track("language_changed", { from: locale, to: next });
         const path = stripLocale(pathname);
         /* English-only pages (/enterprise, /ecosystem...) have no other version: open that language's home. */
-        if (next !== locale && next !== "en" && !isLocalizedPath(path)) navigate(localePath(next, "/"));
-        else navigate(localePath(next, path) + search + hash);
+        const target =
+            next !== locale && next !== "en" && !isLocalizedPath(path) ? localePath(next, "/") : localePath(next, path) + search + hash;
+        /* Every language's home is the static v2 page (middleware.ts), not part of this app: load it. */
+        if (stripLocale(target.split(/[?#]/)[0]) === "/") window.location.assign(target);
+        else navigate(target);
     };
 }

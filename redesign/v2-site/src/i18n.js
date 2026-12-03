@@ -5,10 +5,11 @@
 (function(){
   var LOCALES=['en','zh','ko','ja','fr','es'],HTML_LANG={en:'en',zh:'zh-CN',ko:'ko',ja:'ja',fr:'fr',es:'es'};
   var V=window.V=window.V||{};
-  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
   function cookie(n){var m=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'));return m&&m[1]}
   var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
-  var loc=[q,get('vybd_v2_lang'),cookie('vybd_lang')].filter(function(x){return LOCALES.indexOf(x)>-1})[0]||'en';
+  /* language: ?lang=xx (previews), then the URL (/fr is the French home), then the site's vybd_lang cookie */
+  var path=(location.pathname.match(/^\/(zh|ko|ja|fr|es)\/?$/)||[])[1];
+  var loc=[q,path,cookie('vybd_lang')].filter(function(x){return LOCALES.indexOf(x)>-1})[0]||'en';
   var dict=(window.VYBD_I18N||{})[loc]||null;
   if(loc!=='en'&&!dict)loc='en';
   V.lang=loc;
@@ -36,11 +37,11 @@
   document.addEventListener('change',function(e){
     var s=e.target;if(!s.matches||!s.matches('select[data-lang]'))return;
     var c=s.value;if(c===loc)return;
-    try{localStorage.setItem('vybd_v2_lang',c)}catch(err){}
     try{document.cookie='vybd_lang='+c+'; path=/; max-age=31536000; samesite=lax'}catch(err){}
     if(V.track)V.track('Language Change',{from:loc,to:c});
-    var u=location.pathname+(c==='en'?'':'?lang='+c)+location.hash;
-    try{if(q!=null||location.protocol!=='file:'&&/(^|\.)vybd\.ai$|vercel\.app$|localhost$/.test(location.hostname)){location.replace(u);return}}catch(err){}
-    location.reload();
+    /* on the site the home has one URL per language (/, /fr, ...); other pages and previews use ?lang= */
+    var site=/(^|\.)vybd\.ai$|vercel\.app$/.test(location.hostname);
+    var home=document.body.getAttribute('data-page')==='home';
+    location.assign(site&&home?(c==='en'?'/':'/'+c)+location.hash:location.pathname+(c==='en'?'':'?lang='+c)+location.hash);
   });
 })();
