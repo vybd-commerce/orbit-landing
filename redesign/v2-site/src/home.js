@@ -172,3 +172,30 @@
     document.querySelectorAll('.hub,#ctart').forEach(function(e){io.observe(e)});
   }
 })();
+
+/* hero graphic: three tags under the box take turns showing what the US operation covers.
+   Add a word to WORDS to put it in the rotation (and to src/i18n/<locale>.json). */
+(function(){
+  var V=window.V,box=document.querySelector('[data-cycle]');if(!box||V.reduce)return;
+  var WORDS=['Customers','Supply chain','Sales channels','Compliance','Finance'];
+  var tags=[].slice.call(box.querySelectorAll('.vy-tag'));
+  var label=function(t){return t.lastChild};                    /* the text node after the dot */
+  var shown=[0,1,2];                                            /* the tags start as the first three WORDS (home.html) */
+  var next=3,slot=0,timer=null;
+  function step(){
+    var t=tags[slot],w=next;
+    t.classList.add('swap');
+    setTimeout(function(){
+      label(t).nodeValue=V.t?V.t(WORDS[w]):WORDS[w];
+      shown[slot]=w;t.classList.remove('swap');
+      do{next=(next+1)%WORDS.length}while(shown.indexOf(next)>-1);
+      slot=(slot+1)%tags.length;
+    },350);
+  }
+  /* only run while the graphic is on screen */
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){
+      if(es[0].isIntersecting){if(!timer)timer=setInterval(step,2600)}else{clearInterval(timer);timer=null}
+    }).observe(box.closest('.vy-map'));
+  }else timer=setInterval(step,2600);
+})();
