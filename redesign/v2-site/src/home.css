@@ -100,6 +100,12 @@
     .vy-routes path, .vy-routes .vy-pulse, .vy-box { animation: none; }
   }
 
+  /* desktop: the tags sit on the stage grid; the wrapper only groups them for phones */
+  .vy-tags{display:contents}
+  /* cycling labels: fade out, swap the word, fade in (home.js) */
+  .vy-tag{transition:opacity .35s ease}
+  .vy-tag.swap{opacity:0}
+
   /* phones: same compass directions on a taller 390x400 grid */
   .vy-routes.vy-phone{display:none}
   .vy-map{margin-top:clamp(8px,1.5vw,28px)}
@@ -116,8 +122,10 @@
     .vy-br{left:auto!important;right:4px;top:268px!important}
     .vy-box{left:128px;top:128px}
     .vy-dots{left:30px;width:330px}
-    .vy-tag{top:340px!important;font-size:12px;padding:7px 10px}
-    .vy-t1{left:8px!important}.vy-t2{left:132px!important}.vy-t3{left:253px!important}
+    /* tags: one centred, wrapping row under the box, so longer translations fit */
+    .vy-tags{position:absolute;left:0;right:0;top:322px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 6px}
+    .vy-tag{position:static;font-size:12px;padding:7px 10px}
+    .vy-tags .vy-tag{transform:none}
   }
 
 /* problem: inbox card (IEQ terminal list) */
@@ -366,3 +374,6 @@
 .price-call{display:flex;justify-content:center;margin-top:clamp(24px,2.4vw,40px)}
 .pc-b{padding-top:clamp(24px,2.4vw,36px)}
 .hub-fns li:last-child:nth-child(odd){grid-column:1/-1}
+
+/* CJK: upright vertical labels on the closed strips */
+@media (min-width:900px){:is(:lang(zh),:lang(ja),:lang(ko)) .strip:not(.on) .strip-t span{transform:none;text-orientation:upright;letter-spacing:.05em}}

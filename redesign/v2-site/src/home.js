@@ -21,7 +21,7 @@
   CAP.forEach(function(c,i){
     fns.insertAdjacentHTML('beforeend','<li>'+c.i+c.s+tick+'</li>');
     var wh=WHERE[i].map(function(w){return '<li><b>'+w[0]+'</b><em>'+w[1]+'</em><span>'+w[2]+'</span></li>'}).join('');
-    track.insertAdjacentHTML('beforeend','<article class="cc"><p class="q">'+c.q+'</p><span class="ci">'+c.i+'</span><h3>'+c.t+'</h3><p>'+c.p+'</p><div class="tags">'+c.g.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div><details><summary>Where you get it'+plus+'</summary><ul class="wh">'+wh+'</ul></details></article>');
+    track.insertAdjacentHTML('beforeend','<article class="cc"><p class="q">'+c.q+'</p><span class="ci">'+c.i+'</span><h3>'+c.t+'</h3><p>'+c.p+'</p><div class="tags">'+c.g.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div><details><summary>'+V.t('Where you get it')+plus+'</summary><ul class="wh">'+wh+'</ul></details></article>');
   });
 
   V.start();
@@ -67,10 +67,10 @@
       caps.classList.add('pinned');
       pin.style.height='calc(100svh - var(--nav-h) + '+overflow()+'px)';
       stopScroll=M.scroll(function(p){if(p>.95&&V.track)V.track('Capabilities End',{mode:'pinned'},'caps-end');track.style.transform='translate3d('+(-p*overflow())+'px,0,0)';bar.style.transform='scaleX('+(.15+.85*p)+')'},{target:pin,offset:['start '+getNav()+'px','end end']});
-      sw.textContent='Scroll for more';
+      sw.textContent=V.t('Scroll for more');
     }else{
       caps.classList.remove('pinned');pin.style.height='';
-      sw.textContent='Swipe for more';
+      sw.textContent=V.t('Swipe for more');
     }
   }
   function getNav(){return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h'))||64}
@@ -94,11 +94,11 @@
   V.once($('ctart'),function(){
     var go=function(){
       var c4=$('ct4'),c5=$('ct5');
-      c4.querySelector('i').className='ok';c4.querySelector('em').textContent='Done';
-      c5.querySelector('i').className='now';c5.querySelector('em').textContent='In progress';
-      $('ctwk').textContent='Week 7';$('ctdone').textContent='5 of 6 done';$('ctbar').style.width='83.3%';
+      c4.querySelector('i').className='ok';c4.querySelector('em').textContent=V.t('Done');
+      c5.querySelector('i').className='now';c5.querySelector('em').textContent=V.t('In progress');
+      $('ctwk').textContent=V.t('Week 7');$('ctdone').textContent=V.t('5 of 6 done');$('ctbar').style.width='83.3%';
       [c4,c5,$('ctwk').parentNode].forEach(function(el){A.animate(el,{backgroundColor:['rgba(27,181,155,.22)','rgba(27,181,155,0)'],duration:1400,ease:'outQuad'})});
-      $('ctflag').classList.add('cleared');$('ctflag').querySelector('span').textContent='Resolved by an operator';$('ctopen').textContent='1 open';
+      $('ctflag').classList.add('cleared');$('ctflag').querySelector('span').textContent=V.t('Resolved by an operator');$('ctopen').textContent=V.t('1 open');
     };
     if(ok)setTimeout(go,1600);
   },.4);
@@ -112,7 +112,7 @@
 
   /* who: strips as tabs (C&R accordion) */
   var strips=[].slice.call(document.querySelectorAll('.strip'));
-  function pick(i,how){var t=strips[i].querySelector('[role=tab]').textContent.trim().replace(/\.$/,'');if(V.track)V.track('Who Tab',{segment:t,via:how},'who:'+t)}
+  function pick(i,how){var b0=strips[i].querySelector('[role=tab]'),t=(b0.dataset.en||b0.textContent).trim().replace(/\.$/,'');if(V.track)V.track('Who Tab',{segment:t,via:how},'who:'+t)}
   function sel(i,focus){
     strips.forEach(function(s,k){
       var on=k===i,b=s.querySelector('[role=tab]'),p=s.querySelector('[role=tabpanel]');
@@ -145,7 +145,7 @@
   function model(v){var lg=v/AOV*UL,cg=v*.15,mk=v*.1,vy=v*.12+36000,keep=v-cg-mk-lg-vy,parts=[cg,lg,mk,vy,Math.max(0,keep)],tot=parts.reduce(function(a,b){return a+b},0);return {keep:keep,sh:parts.map(function(x){return x/tot*100})}}
   function money(x){return (x<0?'−$':'$')+Math.abs(Math.round(x)).toLocaleString('en-US')}
   function render(v,instant){
-    var m=model(v),vs='$'+Math.round(v).toLocaleString('en-US');rv.textContent=vs;r.setAttribute('aria-valuetext',vs+' a year, keep about '+money(m.keep));note.hidden=m.keep>=0;
+    var m=model(v),vs='$'+Math.round(v).toLocaleString('en-US');rv.textContent=vs;r.setAttribute('aria-valuetext',V.t('{a} a year, keep about {b}').replace('{a}',vs).replace('{b}',money(m.keep)));note.hidden=m.keep>=0;
     sp.forEach(function(el,i){el.style.flexBasis=m.sh[i]+'%'});kp.classList.toggle('neg',m.keep<0);
     if(ctl){ctl.stop();ctl=null}
     if(instant||!ok){shown=m.keep;kp.textContent=money(m.keep);return}
@@ -171,4 +171,31 @@
     var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('idle',!e.isIntersecting)})});
     document.querySelectorAll('.hub,#ctart').forEach(function(e){io.observe(e)});
   }
+})();
+
+/* hero graphic: three tags under the box take turns showing what the US operation covers.
+   Add a word to WORDS to put it in the rotation (and to src/i18n/<locale>.json). */
+(function(){
+  var V=window.V,box=document.querySelector('[data-cycle]');if(!box||V.reduce)return;
+  var WORDS=['Freight','Customs & duties','Compliance','Warehousing','Fulfillment','Sales channels'];
+  var tags=[].slice.call(box.querySelectorAll('.vy-tag'));
+  var label=function(t){return t.lastChild};                    /* the text node after the dot */
+  var shown=[0,1,2];                                            /* the tags start as the first three WORDS (home.html) */
+  var next=3,slot=0,timer=null;
+  function step(){
+    var t=tags[slot],w=next;
+    t.classList.add('swap');
+    setTimeout(function(){
+      label(t).nodeValue=V.t?V.t(WORDS[w]):WORDS[w];
+      shown[slot]=w;t.classList.remove('swap');
+      do{next=(next+1)%WORDS.length}while(shown.indexOf(next)>-1);
+      slot=(slot+1)%tags.length;
+    },350);
+  }
+  /* only run while the graphic is on screen */
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){
+      if(es[0].isIntersecting){if(!timer)timer=setInterval(step,2600)}else{clearInterval(timer);timer=null}
+    }).observe(box.closest('.vy-map'));
+  }else timer=setInterval(step,2600);
 })();

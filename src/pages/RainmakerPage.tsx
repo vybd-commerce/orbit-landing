@@ -1,21 +1,27 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { ArrowLeft, ArrowRight, BadgePercent, Handshake, Languages, PieChart, Ship, TrendingUp } from "lucide-react";
+import { ArrowLeft, ArrowRight, BadgePercent, Globe, Handshake, Languages, PieChart, Ship, TrendingUp } from "lucide-react";
+import { rememberLocale } from "../i18n/locales";
 import { track } from "../lib/analytics";
 import "./RainmakerPage.css";
 
 /* ── Content (edit here) ─────────────────────────────────────────────────
-   English, Chinese and Korean, at /rainmaker, /zh/rainmaker and
-   /ko/rainmaker. Applications post to api/site/rainmaker.ts, which saves
+   English at /rainmaker; Chinese, Korean, Japanese, French and Spanish at
+   /zh/rainmaker, /ko/rainmaker, ... Applications post to api/site/rainmaker.ts, which saves
    them and alerts the team on Discord. */
 const APPLY_EMAIL = "hello@vybd.ai";
 
-export type RainmakerLocale = "en" | "zh" | "ko";
+export type RainmakerLocale = "en" | "zh" | "ko" | "ja" | "fr" | "es";
 
-const LANGS: { locale: RainmakerLocale; label: string; lang: string; path: string }[] = [
-    { locale: "en", label: "English", lang: "en", path: "/rainmaker" },
-    { locale: "zh", label: "中文", lang: "zh-CN", path: "/zh/rainmaker" },
-    { locale: "ko", label: "한국어", lang: "ko", path: "/ko/rainmaker" },
+/* Same languages, labels and cookie as the home page's language menu. */
+const LANGS: { locale: RainmakerLocale; label: string; lang: string }[] = [
+    { locale: "en", label: "English", lang: "en" },
+    { locale: "zh", label: "中文", lang: "zh-CN" },
+    { locale: "ko", label: "한국어", lang: "ko" },
+    { locale: "ja", label: "日本語", lang: "ja" },
+    { locale: "fr", label: "Français", lang: "fr" },
+    { locale: "es", label: "Español", lang: "es" },
 ];
+const rainmakerPath = (l: RainmakerLocale) => (l === "en" ? "/rainmaker" : `/${l}/rainmaker`);
 
 const FLAGS = ["cn", "kr", "in", "jp", "vn"] as const;
 
@@ -140,6 +146,123 @@ const COPY = {
         failed: "지원서를 보내지 못했습니다. 입력한 내용은 그대로 남아 있으니 다시 시도하거나 이메일로 보내 주세요:",
         end: "",
     },
+    ja: {
+        seoTitle: "Vybd 現地パートナー募集 | Rainmaker プログラム",
+        seoDescription:
+            "あなたの国で Vybd の代表になりませんか。メーカーやブランドの米国進出をつなぎ、コミッション、売上・利益の分配、またはブランドの持分を得られます。",
+        home: "/ja",
+        flags: { cn: "中国", kr: "韓国", in: "インド", jp: "日本", vn: "ベトナム" },
+        label: "Rainmaker パートナープログラム",
+        title: "あなたの国のブランドを米国へ。ブランドの成長とともに報酬を。",
+        sub: "中国、韓国、インドなどで現地の代表者を探しています。現地のメーカーやブランドをよく知り、米国での販売を後押ししたい方を歓迎します。",
+        roleHead: "あなたの役割",
+        role: [
+            "米国進出の準備ができたメーカーやブランドを私たちに紹介します。",
+            "相手の言語とタイムゾーンで、現地の窓口を担います。",
+            "米国側は私たちが担当します：進出計画、規制対応、物流、運営。",
+        ],
+        earnHead: "報酬の仕組み",
+        earn: [
+            { title: "コミッション", text: "紹介したブランドが私たちと取引を始めるたびに支払われます。" },
+            { title: "売上・利益の分配", text: "ブランドの成長に応じて、米国での売上または利益の一部を分配します。" },
+            { title: "ブランドの持分", text: "米国で一緒に育てたブランドの持分の一部を得られます。" },
+        ],
+        note: "組み合わせはブランドとあなたの役割によって異なり、開始前に書面で合意します。",
+        applyTitle: "Rainmaker に応募する",
+        name: "氏名",
+        email: "メールアドレス",
+        location: "国と都市",
+        locationPlaceholder: "日本、東京",
+        chat: "WeChat、KakaoTalk、LINE または WhatsApp",
+        optional: "（任意）",
+        network: "詳しい業界やブランドは？",
+        networkPlaceholder: "ソウルのスキンケアメーカー、深圳の電子機器工場…",
+        link: "LinkedIn またはウェブサイト",
+        submit: "応募を送信",
+        fine: "メールで直接ご連絡いただくこともできます：",
+        sent: "応募を受け付けました。数日以内にご返信します。ご質問はメールでどうぞ：",
+        sending: "送信中…",
+        failed: "応募を送信できませんでした。入力内容はそのまま残っていますので、もう一度お試しいただくか、メールでご連絡ください：",
+        end: "",
+    },
+    fr: {
+        seoTitle: "Devenez Rainmaker Vybd | Partenaires locaux",
+        seoDescription:
+            "Représentez Vybd dans votre pays. Amenez des fabricants et des marques sur le marché américain et gagnez une commission, une part du chiffre d'affaires ou des bénéfices, ou une part du capital.",
+        home: "/fr",
+        flags: { cn: "Chine", kr: "Corée du Sud", in: "Inde", jp: "Japon", vn: "Viêt Nam" },
+        label: "Programme Rainmaker",
+        title: "Amenez les marques de votre pays aux États-Unis. Gagnez à mesure qu'elles grandissent.",
+        sub: "Nous recherchons des représentants locaux en Chine, en Corée du Sud, en Inde et au-delà : des personnes qui connaissent les fabricants et les marques de leur marché et veulent les aider à vendre en Amérique.",
+        roleHead: "Votre rôle",
+        role: [
+            "Nous présenter des fabricants et des marques prêts pour les États-Unis.",
+            "Être leur interlocuteur local, dans leur langue et leur fuseau horaire.",
+            "Nous gérons le côté américain : le plan, la conformité, la logistique et les opérations.",
+        ],
+        earnHead: "Votre rémunération",
+        earn: [
+            { title: "Commission", text: "Pour chaque marque que vous amenez et qui commence à travailler avec nous." },
+            { title: "Part du chiffre d'affaires ou des bénéfices", text: "Une part du chiffre d'affaires ou des bénéfices américains de la marque, à mesure qu'elle grandit." },
+            { title: "Part du capital", text: "Une participation dans les marques que vous aidez à développer aux États-Unis." },
+        ],
+        note: "La combinaison dépend de la marque et de votre rôle. Nous la fixons par écrit avant de commencer.",
+        applyTitle: "Devenir Rainmaker",
+        name: "Nom complet",
+        email: "E-mail",
+        location: "Pays et ville",
+        locationPlaceholder: "Lyon, France",
+        chat: "WhatsApp, WeChat ou KakaoTalk",
+        optional: "(facultatif)",
+        network: "Quels secteurs ou quelles marques connaissez-vous ?",
+        networkPlaceholder: "Marques de cosmétiques à Paris, fabricants de mode à Lyon…",
+        link: "LinkedIn ou site web",
+        submit: "Envoyer ma candidature",
+        fine: "Vous préférez écrire vous-même ? Écrivez-nous à",
+        sent: "Candidature envoyée. Nous vous répondrons d'ici quelques jours. Une question ? Écrivez-nous à",
+        sending: "Envoi…",
+        failed: "Nous n'avons pas pu envoyer votre candidature. Vos réponses sont toujours là : réessayez, ou écrivez-nous à",
+        end: ".",
+    },
+    es: {
+        seoTitle: "Hazte Rainmaker de Vybd | Socios locales",
+        seoDescription:
+            "Representa a Vybd en tu país. Lleva fabricantes y marcas al mercado de EE. UU. y gana una comisión, una parte de los ingresos o beneficios, o una participación en la propiedad.",
+        home: "/es",
+        flags: { cn: "China", kr: "Corea del Sur", in: "India", jp: "Japón", vn: "Vietnam" },
+        label: "Programa Rainmaker",
+        title: "Lleva las marcas de tu país a EE. UU. Gana a medida que crecen.",
+        sub: "Buscamos representantes locales en China, Corea del Sur, India y más allá: personas que conocen a los fabricantes y marcas de su mercado y quieren ayudarles a vender en Estados Unidos.",
+        roleHead: "Qué haces",
+        role: [
+            "Nos presentas fabricantes y marcas listos para EE. UU.",
+            "Eres su contacto local, en su idioma y su zona horaria.",
+            "Nosotros nos encargamos de la parte de EE. UU.: el plan, el cumplimiento normativo, la logística y las operaciones.",
+        ],
+        earnHead: "Cómo ganas",
+        earn: [
+            { title: "Comisión", text: "Por cada marca que traes y que empieza a trabajar con nosotros." },
+            { title: "Parte de ingresos o beneficios", text: "Una parte de los ingresos o beneficios de la marca en EE. UU. a medida que crece." },
+            { title: "Participación en la propiedad", text: "Participación en las marcas que ayudas a construir en EE. UU." },
+        ],
+        note: "La combinación depende de la marca y de tu papel. La acordamos por escrito antes de empezar.",
+        applyTitle: "Solicita ser Rainmaker",
+        name: "Nombre completo",
+        email: "Correo electrónico",
+        location: "País y ciudad",
+        locationPlaceholder: "Ciudad de México, México",
+        chat: "WhatsApp, WeChat o KakaoTalk",
+        optional: "(opcional)",
+        network: "¿Qué sectores o marcas conoces?",
+        networkPlaceholder: "Marcas de cosmética en Bogotá, fábricas textiles en São Paulo…",
+        link: "LinkedIn o sitio web",
+        submit: "Enviar solicitud",
+        fine: "¿Prefieres escribirnos tú? Escríbenos a",
+        sent: "Solicitud enviada. Te responderemos en unos días. ¿Preguntas? Escríbenos a",
+        sending: "Enviando…",
+        failed: "No pudimos enviar tu solicitud. Tus respuestas siguen aquí: inténtalo de nuevo o escríbenos a",
+        end: ".",
+    },
 };
 
 type Fields = { name: string; email: string; location: string; chat: string; network: string; link: string };
@@ -200,18 +323,27 @@ export default function RainmakerPage({ locale = "en" }: { locale?: RainmakerLoc
                             <ArrowLeft aria-hidden="true" />
                             Vybd
                         </a>
-                        <nav className="rm-langs" aria-label="Language">
-                            {LANGS.map((l) => (
-                                <a
-                                    key={l.locale}
-                                    href={l.path}
-                                    lang={l.lang}
-                                    aria-current={l.locale === locale ? "page" : undefined}
-                                >
-                                    {l.label}
-                                </a>
-                            ))}
-                        </nav>
+                        {/* Same menu as the home page: the current code over a native select, so phones open their own picker. */}
+                        <label className="rm-lang" title="Language">
+                            <Globe aria-hidden="true" />
+                            <span>{locale.toUpperCase()}</span>
+                            <select
+                                aria-label="Language"
+                                value={locale}
+                                onChange={(e) => {
+                                    const next = e.target.value as RainmakerLocale;
+                                    rememberLocale(next);
+                                    track("language_changed", { from: locale, to: next });
+                                    window.location.assign(rainmakerPath(next));
+                                }}
+                            >
+                                {LANGS.map((l) => (
+                                    <option key={l.locale} value={l.locale} lang={l.lang}>
+                                        {l.label}
+                                    </option>
+                                ))}
+                            </select>
+                        </label>
                     </div>
                     <p className="rm-label">{c.label}</p>
                     <h1 className="rm-title">{c.title}</h1>

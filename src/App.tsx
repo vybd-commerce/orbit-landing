@@ -92,6 +92,9 @@ function App() {
         <Route path="/rainmaker" element={<RainmakerPage />} />
         <Route path="/zh/rainmaker" element={<RainmakerPage locale="zh" />} />
         <Route path="/ko/rainmaker" element={<RainmakerPage locale="ko" />} />
+        <Route path="/ja/rainmaker" element={<RainmakerPage locale="ja" />} />
+        <Route path="/fr/rainmaker" element={<RainmakerPage locale="fr" />} />
+        <Route path="/es/rainmaker" element={<RainmakerPage locale="es" />} />
         {/* Previous root, kept reachable at its own address */}
         <Route path="/v4" element={<V3LandingPage />} />
         {/* Earlier roots, kept reachable while the new one settles */}

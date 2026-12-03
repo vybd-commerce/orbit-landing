@@ -51,7 +51,7 @@ const COUNTRY_LOCALE: Record<string, string> = {
 const BOT = /bot|crawl|spider|slurp|facebookexternalhit|embedly|preview|lighthouse|headless/i;
 
 export const config = {
-    matcher: ["/", "/us", "/book"],
+    matcher: ["/", "/us", "/book", "/zh", "/ko", "/ja", "/fr", "/es"],
 };
 
 /* First language in Accept-Language (by q-value) that we speak. */
@@ -76,29 +76,20 @@ function cookie(header: string | null, name: string) {
         .find(([k]) => k === name)?.[1];
 }
 
-/* English "/" is a standalone static page (public/home-v2.html, built from
-   redesign/v2-site). The previous landing page is at /us.
+/* The home page, in every language, is one standalone static page
+   (public/home-v2.html, built from redesign/v2-site) that translates itself
+   from the URL (/fr, /zh, ...). The previous landing page is at /us.
    A vercel.json rewrite can't do this: dist/index.html exists, and Vercel
    serves files before rewrites. Same mechanism as rewrite() in @vercel/functions. */
+const HOME = /^\/(zh|ko|ja|fr|es)?\/?$/;
 function serveAsIs(request: Request) {
-    if (new URL(request.url).pathname !== "/") return;
+    if (!HOME.test(new URL(request.url).pathname)) return;
     return new Response(null, {
         headers: { "x-middleware-rewrite": new URL("/home-v2.html", request.url).toString() },
     });
 }
 
-export default function middleware(request: Request) {
-    const headers = request.headers;
-    if (cookie(headers.get("cookie"), LANG_COOKIE)) return serveAsIs(request);
-    if (BOT.test(headers.get("user-agent") ?? "")) return serveAsIs(request);
-
-    const browser = fromAcceptLanguage(headers.get("accept-language"));
-    const locale =
-        browser && browser !== "en" ? browser : COUNTRY_LOCALE[headers.get("x-vercel-ip-country") ?? ""] ?? "en";
-    if (locale === "en") return serveAsIs(request);
-
-    const url = new URL(request.url);
-    url.pathname = url.pathname === "/" ? `/${locale}` : `/${locale}${url.pathname}`;
+function redirect(url: URL) {
     return new Response(null, {
         status: 307,
         headers: {
@@ -107,4 +98,30 @@ export default function middleware(request: Request) {
             Vary: "Accept-Language, Cookie",
         },
     });
+}
+
+export default function middleware(request: Request) {
+    const headers = request.headers;
+    const url = new URL(request.url);
+    /* A language URL is always served as asked. */
+    if (url.pathname !== "/" && HOME.test(url.pathname)) return serveAsIs(request);
+
+    const chosen = cookie(headers.get("cookie"), LANG_COOKIE);
+    if (chosen) {
+        /* Someone who picked a language gets that language's home from "/". */
+        if (url.pathname === "/" && chosen !== "en" && LOCALES.includes(chosen)) {
+            url.pathname = `/${chosen}`;
+            return redirect(url);
+        }
+        return serveAsIs(request);
+    }
+    if (BOT.test(headers.get("user-agent") ?? "")) return serveAsIs(request);
+
+    const browser = fromAcceptLanguage(headers.get("accept-language"));
+    const locale =
+        browser && browser !== "en" ? browser : COUNTRY_LOCALE[headers.get("x-vercel-ip-country") ?? ""] ?? "en";
+    if (locale === "en") return serveAsIs(request);
+
+    url.pathname = url.pathname === "/" ? `/${locale}` : `/${locale}${url.pathname}`;
+    return redirect(url);
 }

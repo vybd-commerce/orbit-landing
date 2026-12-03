@@ -5,7 +5,7 @@
 import { clean, json, notifyDiscord, oneOf, readJson, sql } from "../oc/_lib.js";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const LANGS = ["en", "zh", "ko"] as const;
+const LANGS = ["en", "zh", "ko", "ja", "fr", "es"] as const;
 
 export async function POST(request: Request) {
     const body = await readJson(request);

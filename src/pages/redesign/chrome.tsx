@@ -50,7 +50,9 @@ export function RdLink({
     const lp = useLocalePath();
     const locale = useLocale();
     const aria = current ? ("page" as const) : undefined;
-    if (href.startsWith("/") && !isStandalone(href) && !(import.meta.env.PROD && isEnglishUs(href, locale))) {
+    /* Home, in every language, is the static v2 page (middleware.ts): a full page load, not an in-app route. */
+    if (/^\/($|[#?])/.test(href)) href = lp("/") + href.slice(1);
+    else if (href.startsWith("/") && !isStandalone(href) && !(import.meta.env.PROD && isEnglishUs(href, locale))) {
         const [pathAndQuery, hash] = href.split("#");
         const [path, query] = pathAndQuery.split("?");
         const to = (isLocalizedPath(path) ? lp(path) : path) + (query ? `?${query}` : "");
