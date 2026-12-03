@@ -105,12 +105,15 @@
    Instrument Serif, "Borderless" under it (same as .gnav .lockup in
    src/home/styles/global.css). */
 .rd .nav-lockup{display:inline-flex;flex-direction:column;align-items:center;gap:1px;color:var(--ink);text-decoration:none}
-.rd .nav-lockup-word{display:inline-flex;align-items:baseline;font:600 28px/1 var(--sans);letter-spacing:-.01em}
+.rd .nav-lockup-word{display:inline-flex;align-items:baseline;font:600 22.4px/1 var(--sans);letter-spacing:-.01em}
 .rd .nav-lockup-v{display:inline-block;width:auto;height:.7em;margin-right:-.03em;align-self:baseline;transform:translateY(.02em)}
 .rd .nav-lockup-tag{font:600 11px/1 var(--sans),sans-serif;letter-spacing:.2em;color:var(--mint-ink);padding-left:.2em}
 
 /* Home page type roles (redesign/v2-site/src/common.css): page titles are
    Satoshi 700, section headings 600. The page stylesheets set h1 sizes with
-   class selectors, so the weight is forced here. */
-.rd h1{font-weight:700!important;letter-spacing:-.04em}
-.rd h2{letter-spacing:-.035em}
+   class selectors, so the weight is forced here.
+   Sizes follow the home page's scale too: Satoshi runs much wider than the
+   condensed serif these sizes were drawn for. Footer column titles are
+   h2s too, so they keep their own size. */
+.rd h1{font-size:var(--fs-h1)!important;font-weight:700!important;letter-spacing:-.04em}
+.rd h2:not(.hf-head){font-size:var(--fs-h2)!important;letter-spacing:-.035em}

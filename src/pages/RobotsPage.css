@@ -3,6 +3,7 @@
    Builds on LandingPage.css tokens (--lp-*)
    ======================================== */
 .rb-page {
+    background: var(--paper);
     --rb-red: var(--red);
     --rb-red-bg: rgba(192, 57, 43, 0.1);
     --rb-amber: #a86500;

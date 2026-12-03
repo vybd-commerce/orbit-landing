@@ -19,8 +19,8 @@
 .rd-eco .btn-ghost{color:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}.rd-eco .btn-ghost:hover{color:#FFFFFF;box-shadow:inset 0 0 0 1px #FFFFFF}
 .rd-eco .nav-link{padding:14px 0;font-size:14px;color:var(--ink-2);transition:color .2s}.rd-eco .nav-link:hover{color:#000000}
 .rd-eco .nav-link[aria-current]{color:var(--ink);font-weight:600}
-.rd-eco .menu-btn{display:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--paper-2);color:var(--ink);place-items:center;cursor:pointer}
-.rd-eco .mnav{display:flex;flex-direction:column;gap:4px;padding:8px 16px 16px;border-top:1px solid var(--line);background:#FFFFFF;animation:rd-eco-fadeUp .25s ease}
+.rd-eco .menu-btn{display:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--paper);color:var(--ink);place-items:center;cursor:pointer}
+.rd-eco .mnav{display:flex;flex-direction:column;gap:4px;padding:8px 16px 16px;border-top:1px solid var(--line);background:var(--paper);animation:rd-eco-fadeUp .25s ease}
 .rd-eco .mnav a{display:flex;align-items:center;min-height:48px;padding:0 4px;font-size:17px;font-weight:500;border-bottom:1px solid var(--line)}
 .rd-eco .mnav .btn{margin-top:12px;border-bottom:0;justify-content:center}
 @media (max-width:760px){.rd-eco .nav-links{display:none!important}.rd-eco .nav-cta{display:none!important}.rd-eco .menu-btn{display:grid}}
@@ -30,7 +30,7 @@
 .rd-eco .mono{font-family:var(--sans);font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 
 /* footer (from vybd.ai) */
-.rd-eco .hf-band{--hf-ink:var(--ink);--hf-muted:var(--ink-3);--hf-dim:var(--ink-3);--hf-ring:rgba(11,26,51,.14);--o:min(1120px,82vw);margin:var(--sec,72px) 0 0;padding:0 clamp(20px,5vw,48px) 24px;background:#FFFFFF;color:var(--hf-ink);font-family:var(--sans),-apple-system,sans-serif;overflow:hidden}
+.rd-eco .hf-band{--hf-ink:var(--ink);--hf-muted:var(--ink-3);--hf-dim:var(--ink-3);--hf-ring:rgba(11,26,51,.14);--o:min(1120px,82vw);margin:var(--sec,72px) 0 0;padding:0 clamp(20px,5vw,48px) 24px;background:var(--paper);color:var(--hf-ink);font-family:var(--sans),-apple-system,sans-serif;overflow:hidden}
 .rd-eco .hf-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 32px;max-width:1120px;margin:0 auto}
 .rd-eco .hf-head{margin:0 0 18px;font-family:var(--sans);font-variant-numeric:tabular-nums;font-size:12px;font-weight:400;letter-spacing:.06em!important;text-transform:uppercase;color:var(--hf-dim)}
 .rd-eco .hf-head--gap{margin-top:40px}
@@ -93,14 +93,14 @@
 .rd-eco .eco-chips li:hover{border-color:var(--mint);transform:translateY(-2px)}
 
 /* how it works */
-.rd-eco .eco-how{background:var(--paper-2);border-radius:36px;margin:0 clamp(12px,2vw,24px)}
+.rd-eco .eco-how{background:var(--paper);border-radius:36px;margin:0 clamp(12px,2vw,24px)}
 .rd-eco .eco-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:48px}
 @media (max-width:860px){.rd-eco .eco-cards{grid-template-columns:minmax(0,1fr)}}
 .rd-eco .eco-card{padding:28px;border-radius:22px;border:1px solid var(--line);background:#FFFFFF;transition:border-color .3s,box-shadow .4s,transform .4s cubic-bezier(.2,.8,.2,1)}
 .rd-eco .eco-card:hover{border-color:var(--mint);box-shadow:0 24px 48px -28px rgba(11,26,51,.35);transform:translateY(-4px)}
-.rd-eco .eco-num{display:block;font-family:var(--sans);letter-spacing:-.025em;font-weight:700;font-size:44px;line-height:.9;color:var(--on-navy-2);transition:color .3s}
+.rd-eco .eco-num{display:block;font-family:var(--sans);letter-spacing:-.025em;font-weight:700;font-size:35.2px;line-height:.9;color:var(--on-navy-2);transition:color .3s}
 .rd-eco .eco-card:hover .eco-num{color:var(--mint)}
-.rd-eco .eco-card h3{margin:20px 0 0;font-family:var(--sans);letter-spacing:-.025em;font-weight:600;font-size:32px;line-height:1.05;color:var(--ink)}
+.rd-eco .eco-card h3{margin:20px 0 0;font-family:var(--sans);letter-spacing:-.025em;font-weight:600;font-size:25.6px;line-height:1.05;color:var(--ink)}
 .rd-eco .eco-card p{margin:10px 0 0;font-size:16px;line-height:1.5;color:var(--ink-3)}
 .rd-eco .eco-agents{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;padding:0;list-style:none}
 .rd-eco .eco-agents li{padding:6px 10px;border-radius:999px;background:var(--mint-soft);font-size:13px;color:var(--ink)}
