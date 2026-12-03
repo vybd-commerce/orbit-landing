@@ -45,5 +45,3 @@ def page(title,desc,body,css,js,out):
 page('Vybd | Build your business in America','Vybd is your US operating partner: the team, technology and infrastructure to enter the US, run your operations and grow.','home.html','home.css','home.js','index.html')
 page('Vybd Social-First Ops','Vybd runs inventory, fulfillment, listings and data for brands selling on TikTok Shop, Amazon and DTC. AI agents plus senior operators.','social.html','social.css','social.js','social-commerce.html')
 
-if '--b' in sys.argv:
-    page('Vybd Hero B','Vybd home page with design B of the parcel hero: lanes from four countries into one US operation.','homeB.html','homeB.css','homeB.js','index-b.html')

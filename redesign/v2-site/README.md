@@ -7,7 +7,7 @@ Static rebuild of the home page and the social-commerce page. Satoshi only, ligh
 
 ## Edit and rebuild
 
-Edit `src/`, then run `python3 redesign/v2-site/build.py --publish`. It writes both pages into `public/` with site paths. Images live in `public/v2/img/`. The `homeB` / `heroB` files are an unpublished alternative.
+Edit `src/`, then run `python3 redesign/v2-site/build.py --publish`. It writes both pages into `public/` with site paths. Images live in `public/v2/img/`.
 
 ## Notes
 
