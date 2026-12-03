@@ -177,7 +177,7 @@
    Add a word to WORDS to put it in the rotation (and to src/i18n/<locale>.json). */
 (function(){
   var V=window.V,box=document.querySelector('[data-cycle]');if(!box||V.reduce)return;
-  var WORDS=['Customers','Supply chain','Sales channels','Compliance','Finance'];
+  var WORDS=['Freight','Customs & duties','Compliance','Warehousing','Fulfillment','Sales channels'];
   var tags=[].slice.call(box.querySelectorAll('.vy-tag'));
   var label=function(t){return t.lastChild};                    /* the text node after the dot */
   var shown=[0,1,2];                                            /* the tags start as the first three WORDS (home.html) */
