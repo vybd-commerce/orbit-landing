@@ -8,7 +8,7 @@ export const fr: Messages = {
         homeDescription:
             "Nous accompagnons les marques et fabricants internationaux sur le marché américain, puis nous gérons leurs opérations sur place.",
         bookTitle: "Réservez un appel | Vybd",
-        thanksTitle: "C'est réservé | Vybd",
+        thanksTitle: "Merci | Vybd",
     },
 
     header: {
@@ -287,18 +287,23 @@ export const fr: Messages = {
             enterprise: { title: "Parlez à un opérateur senior", operator: "Avec un opérateur senior de Vybd, sur vos systèmes et vos flux", flags: false },
             partner: { title: "Réservez un appel partenaire", operator: "Avec l'équipe qui construit le réseau Vybd", flags: false },
         },
-        pickTime: "Choisir un créneau",
-        loading: "Chargement des créneaux disponibles…",
-        failed: "Le calendrier ne s'est pas chargé.",
-        openTab: "Ouvrir dans un nouvel onglet",
-        notConfigured: "Scheduler not configured yet: set BOOKING_URL in src/pages/BookPage.tsx.",
-        emailFallback: "Le calendrier ne s'affiche pas\u00a0? Écrivez-nous à",
-        emailFallbackAfter: " et nous trouverons un créneau.",
+        formTitle: "Parlez-nous de votre marque",
+        email: "E-mail",
+        site: "Site web de la marque",
+        sitePlaceholder: "votremarque.com",
+        revenue: "Chiffre d'affaires annuel actuel (USD)",
+        choose: "Choisir",
+        bands: { pre: "Pas encore de ventes", lt100k: "Moins de 100 k$", to1m: "De 100 k$ à 1 M$", to10m: "De 1 M$ à 10 M$", over10m: "Plus de 10 M$" },
+        submit: "Envoyer",
+        sending: "Envoi…",
+        note: "Nous vous écrirons par e-mail avec les détails pour réserver un appel.",
+        failed: "L'envoi n'a pas abouti. Réessayez ou écrivez-nous à",
+        failedAfter: ".",
     },
 
     thanks: {
-        title: "C'est réservé.",
-        body: "Une invitation d'agenda est en route. Répondez-y avec tout ce que vous voulez nous montrer avant l'appel (photos produit, liste de prix, vos canaux actuels aux États-Unis).",
+        title: "Merci, c'est bien reçu.",
+        body: "Nous vous écrirons par e-mail avec les détails pour réserver un appel.",
         back: "Retour à Vybd",
     },
 };

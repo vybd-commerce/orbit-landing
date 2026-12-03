@@ -1,73 +1,22 @@
-import { useEffect, useRef, useState } from "react";
+import { useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, CircleCheck, UserRound, Video } from "lucide-react";
+import { ArrowLeft, ArrowRight, CircleCheck, UserRound, Video } from "lucide-react";
 import { track } from "../lib/analytics";
 import { useBookShell } from "../hooks/useBookShell";
 import { localePath } from "../i18n/locales";
 import { useLocale, useLocalePath, useT } from "../i18n/context";
 import "./BookPage.css";
 
-/* ── Booking config (edit here) ──────────────────────────────────────────
-   The Calendly event for every booking (US entry, Test Drop, Scale,
-   Enterprise, partners; ?for= says which). Its booking form should carry
-   the questions in docs/booking-questions.md, in that order, for the
-   prefill keys below to line up. While empty, /book shows a placeholder
-   instead of the scheduler. */
-const BOOKING_URL: string = "https://calendly.com/hello-vybd/vybd-discovery-call";
-
-/* Brand colours passed to the embed (hex without #). */
-const EMBED_COLORS = { primary_color: "0f1b33", text_color: "0f1b33", background_color: "ffffff" };
-
-/* Calendly prefill keys for the custom questions, in the order they are
-   set up on the event (Name and Email are Calendly's built-in fields).
-   Any of these present on /book's own URL are passed through, e.g.
-   /book?email=jo@brand.com&a1=Brand%20Co. */
-const PREFILL_KEYS = ["name", "email", "a1", "a2", "a3", "a4", "a5", "a6"] as const;
-
-/* Shown under the scheduler for anyone it fails for: Calendly is slow or
-   blocked in some countries, mainland China among them. */
+/* Shown if the form fails to send. */
 const BOOKING_EMAIL = "hello@vybd.ai";
-
-const CALENDLY_SCRIPT = "https://assets.calendly.com/assets/external/widget.js";
 
 /* Text for each, in order, is the copy's book.points. */
 const POINT_ICONS = [Video, UserRound, CircleCheck];
 
 const FLAGS = ["in", "kr", "cn"] as const;
 
-declare global {
-    interface Window {
-        Calendly?: {
-            initInlineWidget: (opts: {
-                url: string;
-                parentElement: HTMLElement;
-                prefill?: { name?: string; email?: string; customAnswers?: Record<string, string> };
-            }) => void;
-        };
-    }
-}
-
-/* One script tag for the whole app, however often /book mounts. */
-let calendlyLoad: Promise<void> | null = null;
-function loadCalendly() {
-    if (window.Calendly) return Promise.resolve();
-    calendlyLoad ??= new Promise<void>((resolve, reject) => {
-        const s = document.createElement("script");
-        s.src = CALENDLY_SCRIPT;
-        s.async = true;
-        s.onload = () => resolve();
-        s.onerror = () => {
-            calendlyLoad = null;
-            reject(new Error("Calendly failed to load"));
-        };
-        document.head.appendChild(s);
-    });
-    return calendlyLoad;
-}
-
 /* Which CTA sent them: /book?for=drop|launch|scale|enterprise|partner.
-   Picks the copy variant and rides along to Calendly as utm_content, so
-   each booking shows the route it came from. */
+   Picks the copy variant and is stored with the request. */
 type Route = keyof ReturnType<typeof useT>["book"]["variants"];
 const ROUTES = ["launch", "drop", "scale", "enterprise", "partner"] as const satisfies readonly Route[];
 function routeFromQuery(): Route | null {
@@ -75,77 +24,50 @@ function routeFromQuery(): Route | null {
     return (ROUTES as readonly string[]).includes(v ?? "") ? (v as Route) : null;
 }
 
-function embedUrl(route: Route | null) {
-    const u = new URL(BOOKING_URL);
-    if (route) u.searchParams.set("utm_content", route);
-    /* Our left column carries the details, so hide Calendly's own pane. */
-    u.searchParams.set("hide_landing_page_details", "1");
-    u.searchParams.set("hide_event_type_details", "1");
-    Object.entries(EMBED_COLORS).forEach(([k, v]) => u.searchParams.set(k, v));
-    return u.toString();
-}
+type Band = keyof ReturnType<typeof useT>["book"]["bands"];
+const BANDS = ["pre", "lt100k", "to1m", "to10m", "over10m"] as const satisfies readonly Band[];
 
-function prefillFromQuery() {
-    const q = new URLSearchParams(window.location.search);
-    const customAnswers: Record<string, string> = {};
-    let name: string | undefined;
-    let email: string | undefined;
-    PREFILL_KEYS.forEach((k) => {
-        const v = q.get(k);
-        if (!v) return;
-        if (k === "name") name = v;
-        else if (k === "email") email = v;
-        else customAnswers[k] = v;
-    });
-    return { name, email, customAnswers };
-}
-
-/* /book: details on the left, Calendly's inline scheduler on the right.
-   Calendly detects the visitor's time zone and shows it with a picker. A
-   booking fires "booking_completed" and moves on to /book/thanks. */
+/* /book: details on the left, a three-field form on the right (email,
+   brand website, current revenue). It posts to /api/site/book, fires
+   "book_request" and moves on to /book/thanks, which says we'll email
+   them to set up the call. */
 export default function BookPage() {
     const t = useT();
     const locale = useLocale();
     const to = useLocalePath();
     useBookShell(t.meta.bookTitle);
     const navigate = useNavigate();
-    const embedRef = useRef<HTMLDivElement>(null);
-    const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
     const [route] = useState(routeFromQuery);
+    const [fields, setFields] = useState({ email: "", site: "", revenue: "" });
+    const [trap, setTrap] = useState(""); // honeypot: people never see it
+    const [status, setStatus] = useState<"idle" | "sending" | "failed">("idle");
     const variant = route ? t.book.variants[route] : null;
     const points = variant ? [t.book.points[0], variant.operator, t.book.points[2]] : t.book.points;
     const showFlags = variant ? variant.flags : true;
     /* Back to the page that sent them when it is one of ours; home otherwise. */
     const cameFromSite = typeof document !== "undefined" && document.referrer.startsWith(window.location.origin);
 
-    useEffect(() => {
-        if (!BOOKING_URL) return;
-        let alive = true;
-        loadCalendly()
-            .then(() => {
-                const el = embedRef.current;
-                if (!alive || !el || !window.Calendly) return;
-                el.innerHTML = "";
-                window.Calendly.initInlineWidget({ url: embedUrl(route), parentElement: el, prefill: prefillFromQuery() });
-                setStatus("ready");
-            })
-            .catch(() => alive && setStatus("error"));
-        return () => {
-            alive = false;
-        };
-    }, [route]);
+    const set = (k: keyof typeof fields) => (e: { target: { value: string } }) => setFields((f) => ({ ...f, [k]: e.target.value }));
 
-    useEffect(() => {
-        const onMessage = (e: MessageEvent) => {
-            if (e.origin !== "https://calendly.com") return;
-            if (e.data?.event === "calendly.event_scheduled") {
-                track("booking_completed", { lang: locale, route: route ?? "none" });
-                navigate(localePath(locale, "/book/thanks"));
-            }
-        };
-        window.addEventListener("message", onMessage);
-        return () => window.removeEventListener("message", onMessage);
-    }, [navigate, locale, route]);
+    async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+        e.preventDefault();
+        if (status === "sending") return;
+        setStatus("sending");
+        try {
+            const res = await fetch("/api/site/book", {
+                method: "POST",
+                headers: { "Content-Type": "application/json", Accept: "application/json" },
+                body: JSON.stringify({ ...fields, route, lang: locale, website: trap }),
+            });
+            /* Check the body too: a missing API answers 200 with the site's HTML. */
+            if (!res.ok || (await res.json()).ok !== true) throw new Error(`Book POST failed: ${res.status}`);
+            track("book_request", { lang: locale, route: route ?? "none", revenue: fields.revenue });
+            navigate(localePath(locale, "/book/thanks"));
+        } catch (err) {
+            console.error(err);
+            setStatus("failed");
+        }
+    }
 
     return (
         <main className="bk-page">
@@ -184,32 +106,45 @@ export default function BookPage() {
                     )}
                 </section>
 
-                <section className="bk-scheduler" aria-label={t.book.pickTime}>
-                    {BOOKING_URL ? (
-                        <div className="bk-embed-wrap">
-                            {status !== "ready" && (
-                                <p className="bk-status" role="status">
-                                    {status === "error" ? (
-                                        <>
-                                            {t.book.failed}{" "}
-                                            <a href={BOOKING_URL} target="_blank" rel="noreferrer">
-                                                {t.book.openTab}
-                                            </a>
-                                        </>
-                                    ) : (
-                                        t.book.loading
-                                    )}
-                                </p>
-                            )}
-                            <div ref={embedRef} className="bk-embed" />
+                <section className="bk-form-card" aria-labelledby="bk-form-title">
+                    <h2 id="bk-form-title" className="bk-form-title">{t.book.formTitle}</h2>
+                    <form className="bk-form" onSubmit={handleSubmit}>
+                        <label>
+                            {t.book.email}
+                            <input required type="email" autoComplete="email" maxLength={254} value={fields.email} onChange={set("email")} />
+                        </label>
+                        <label>
+                            {t.book.site}
+                            <input required type="text" inputMode="url" autoCapitalize="none" autoComplete="url" maxLength={300} placeholder={t.book.sitePlaceholder} value={fields.site} onChange={set("site")} />
+                        </label>
+                        <label>
+                            {t.book.revenue}
+                            <select required value={fields.revenue} onChange={set("revenue")}>
+                                <option value="" disabled>
+                                    {t.book.choose}
+                                </option>
+                                {BANDS.map((b) => (
+                                    <option key={b} value={b}>
+                                        {t.book.bands[b]}
+                                    </option>
+                                ))}
+                            </select>
+                        </label>
+                        <div className="bk-trap" aria-hidden="true">
+                            <input name="website" tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} />
                         </div>
-                    ) : (
-                        <p className="bk-status bk-status--solo">{t.book.notConfigured}</p>
-                    )}
-                    <p className="bk-fallback">
-                        {t.book.emailFallback} <a href={`mailto:${BOOKING_EMAIL}`}>{BOOKING_EMAIL}</a>
-                        {t.book.emailFallbackAfter}
-                    </p>
+                        <button type="submit" className="bk-submit" disabled={status === "sending"}>
+                            {status === "sending" ? t.book.sending : t.book.submit}
+                            <ArrowRight aria-hidden="true" strokeWidth={2.25} />
+                        </button>
+                        {status === "failed" && (
+                            <p className="bk-error" role="alert">
+                                {t.book.failed} <a href={`mailto:${BOOKING_EMAIL}`}>{BOOKING_EMAIL}</a>
+                                {t.book.failedAfter}
+                            </p>
+                        )}
+                        <p className="bk-note">{t.book.note}</p>
+                    </form>
                 </section>
             </div>
         </main>

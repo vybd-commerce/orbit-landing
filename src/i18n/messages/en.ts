@@ -9,7 +9,7 @@ export const en = {
         homeDescription:
             "We take international brands and manufacturers into the US, and run the operations once they're here.",
         bookTitle: "Book a call | Vybd",
-        thanksTitle: "You're booked | Vybd",
+        thanksTitle: "Thanks | Vybd",
     },
 
     header: {
@@ -296,21 +296,25 @@ export const en = {
             enterprise: { title: "Talk to a senior operator", operator: "With a senior Vybd operator, about your systems and lanes", flags: false },
             partner: { title: "Book a partner call", operator: "With the team that builds the Vybd network", flags: false },
         },
-        pickTime: "Pick a time",
-        loading: "Loading available times…",
-        failed: "The calendar didn't load.",
-        openTab: "Open it in a new tab",
-        notConfigured: "Scheduler not configured yet: set BOOKING_URL in src/pages/BookPage.tsx.",
-        /* Shown under the scheduler: Calendly can be slow or blocked in some
-           countries, mainland China among them. */
-        emailFallback: "Calendar not loading? Email us at",
-        /* Follows the address directly, so it carries its own leading space. */
-        emailFallbackAfter: " and we'll find a time.",
+        formTitle: "Tell us about your brand",
+        email: "Email",
+        site: "Brand website",
+        sitePlaceholder: "yourbrand.com",
+        revenue: "Current annual revenue (USD)",
+        choose: "Choose one",
+        /* Keys are what /api/site/book stores; keep them in step with REVENUE there. */
+        bands: { pre: "Not selling yet", lt100k: "Under $100k", to1m: "$100k to $1M", to10m: "$1M to $10M", over10m: "Over $10M" },
+        submit: "Send",
+        sending: "Sending…",
+        note: "We'll reach out over email with more details to book a call.",
+        failed: "That didn't go through. Try again, or email us at",
+        /* Follows the address directly. */
+        failedAfter: ".",
     },
 
     thanks: {
-        title: "You're booked.",
-        body: "A calendar invite is on its way. Reply to it with anything you want us to look at before the call (product photos, a price list, your current US channels).",
+        title: "Thanks, we've got it.",
+        body: "We'll reach out over email with more details to book a call.",
         back: "Back to Vybd",
     },
 };
