@@ -144,19 +144,15 @@ function Panel({ config, revealed }: { config: PanelConfig; revealed: boolean })
 }
 
 export default function OpsComparisonSection() {
-  const [revealed, setRevealed] = useState(false);
+  /* Reduced motion: shown from the start, no reveal. */
+  const [revealed, setRevealed] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [assumptionsOpen, setAssumptionsOpen] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
-  const hasRevealedRef = useRef(false);
+  const hasRevealedRef = useRef(revealed);
   const assumptionsTrackedRef = useRef(false);
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReducedMotion) {
-      setRevealed(true);
-      hasRevealedRef.current = true;
-      return;
-    }
+    if (hasRevealedRef.current) return;
 
     const el = sectionRef.current;
     if (!el) return;

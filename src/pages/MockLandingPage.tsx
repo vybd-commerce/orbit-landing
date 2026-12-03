@@ -1,3 +1,7 @@
+/* Retired landing page, kept at /old. useReveal returns { ref, revealed }, and the
+   React Compiler lint reads every field of that object as a ref, so it flags
+   `x.revealed` in render although `revealed` is state. */
+/* eslint-disable react-hooks/refs */
 import { useEffect, useState, type CSSProperties } from "react";
 import FinalCtaSection from "../components/FinalCtaSection";
 import OpsComparisonSection from "../components/OpsComparisonSection";

@@ -20,7 +20,8 @@ function cleanBody(v: unknown): string {
     if (typeof v !== "string") return "";
     return v
         .replace(/\r\n?/g, "\n")
-        .replace(/[\u0000-\u0008\u000B-\u001F\u007F​-‏‪-‮⁦-⁩]/g, "")
+        // eslint-disable-next-line no-control-regex -- strips control, zero-width and bidi characters on purpose
+        .replace(/[\u0000-\u0008\u000B-\u001F\u007F\u200B-\u200F\u202A-\u202E\u2066-\u2069]/g, "")
         .replace(/[ \t]+$/gm, "")
         .replace(/\n{3,}/g, "\n\n")
         .trim();
