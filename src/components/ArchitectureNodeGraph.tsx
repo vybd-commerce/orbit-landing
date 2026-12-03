@@ -156,6 +156,8 @@ export default function ArchitectureNodeGraph() {
 
     // Update positions on mount and resize
     useEffect(() => {
+        // Measures the laid-out DOM, so it has to run after render.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         updatePositions();
         window.addEventListener('resize', updatePositions);
         // Initial delay to ensure DOM is painted
@@ -236,7 +238,7 @@ export default function ArchitectureNodeGraph() {
                                 className="ang-connection-pulse"
                                 style={{
                                     strokeDasharray: '10, 100',
-                                    animationDelay: `${Math.random() * 2}s`
+                                    animationDelay: `${(index * 0.7) % 2}s`
                                 }}
                             />
                             {/* Connection Dots */}

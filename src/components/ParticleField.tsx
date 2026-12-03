@@ -49,7 +49,7 @@ export default function ParticleField({
         canvas.height = height;
 
         let particles: Particle[] = [];
-        let mouse = { x: -1000, y: -1000 };
+        const mouse = { x: -1000, y: -1000 };
         let frame = 0;
         /* The field is static until something disturbs it, so the loop parks
            itself once every particle is home. A pointer move wakes it. */
