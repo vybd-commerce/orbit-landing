@@ -4,7 +4,7 @@
    Sign-in form; password = SITE_ADMIN_PASSWORD (Vercel env var), kept as an HttpOnly cookie for 14 days.
    ?days=7|30|90 picks the range (default 30). ?format=csv downloads the book requests. */
 import { esc, hasSession, same, sessionToken, sql } from "../oc/_lib.js";
-import { REVENUE_LABEL } from "./book.js";
+import { REVENUE_LABEL } from "./_book.js";
 
 type Row = Record<string, unknown>;
 

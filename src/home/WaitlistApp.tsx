@@ -6,7 +6,7 @@ import { track } from '@/lib/analytics'
 import { WAITLIST_ENDPOINT } from '@/lib/links'
 
 /* /waitlist: email early-access sign-up for Vybd Plan, the self-serve app. Posts to WAITLIST_ENDPOINT
-   (api/site/waitlist.ts, vybd_waitlist table). `website` is a honeypot.
+   (api/site/_waitlist.ts, vybd_waitlist table). `website` is a honeypot.
    ?from= says which link brought them (the home hero sends from=home). */
 
 type Status = 'idle' | 'sending' | 'done' | 'error'
