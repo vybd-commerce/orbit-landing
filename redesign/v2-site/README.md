@@ -11,6 +11,7 @@ Edit `src/`, then run `python3 redesign/v2-site/build.py --publish`. It writes b
 
 ## Notes
 
+- `src/analytics.js` sends events to `api/site/track.ts` (table `vybd_site_events`, `db/migrations/004`) only after the visitor accepts the privacy banner, and only from vybd.ai. Global Privacy Control and Do Not Track count as declined. Add `?internal=1` once to stop counting your own browser. The home page also loads Plausible.
 - Keep full `https://www.vybd.ai/...` links in `src/`; `--publish` makes them relative.
 - Booking links point to `https://www.vybd.ai/book`.
 

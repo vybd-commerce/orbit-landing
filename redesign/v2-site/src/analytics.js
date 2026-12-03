@@ -7,7 +7,7 @@
    - No personal data: labels, locations, plan names and coarse bands only. */
 (function(){
   var CFG={
-    enabled:false,                                      // turn on (and restore the banner) when /api/site/track ships
+    enabled:true,                                       // api/site/track.ts stores events in vybd_site_events
     endpoint:'/api/site/track',
     hosts:/(^|\.)vybd\.ai$/,                            // only send from production
     key:'vybd_consent_v1'                               // stored choice: 'granted' | 'denied'
@@ -15,7 +15,7 @@
   var V=window.V||(window.V={});
   var sent={},pending=[];
   var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-  var gpc=!!navigator.globalPrivacyControl;
+  var gpc=!!navigator.globalPrivacyControl||navigator.doNotTrack==='1'||window.doNotTrack==='1';   // Global Privacy Control or Do Not Track = an existing "no"
   var tags={};                                         // utm_* and ref for this visit, filled below
 
   /* ---------- internal traffic: ?internal=1 marks this browser, ?internal=0 clears it ---------- */
@@ -55,7 +55,7 @@
   }
   document.querySelectorAll('[data-consent-open]').forEach(function(x){x.addEventListener('click',function(e){e.preventDefault();banner()})});
   if(CFG.enabled&&!consent()){
-    if(gpc)store.set(CFG.key,'denied');            // Global Privacy Control = an existing "no"
+    if(gpc)store.set(CFG.key,'denied');
     else setTimeout(banner,1200);
   }
 
