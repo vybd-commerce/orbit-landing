@@ -105,7 +105,7 @@
         },
         {
             "source": "/analytics",
-            "destination": "/api/site/admin"
+            "destination": "/api/site/forms?fn=admin"
         },
         {
             "source": "/outside-context/community",
@@ -132,6 +132,7 @@
             "destination": "/waitlist.html"
         },
         { "source": "/v2/social-commerce", "destination": "/v2/social-commerce.html" },
+        { "source": "/api/site/:fn(rainmaker|waitlist|book|admin)", "destination": "/api/site/forms?fn=:fn" },
         {
             "source": "/(.*)",
             "destination": "/index.html"
