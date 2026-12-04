@@ -6,7 +6,7 @@ import "./RainmakerPage.css";
 
 /* ── Content (edit here) ─────────────────────────────────────────────────
    English at /rainmaker; Chinese, Korean, Japanese, French and Spanish at
-   /zh/rainmaker, /ko/rainmaker, ... Applications post to api/site/rainmaker.ts, which saves
+   /zh/rainmaker, /ko/rainmaker, ... Applications post to api/site/_rainmaker.ts, which saves
    them and alerts the team on Discord. */
 const APPLY_EMAIL = "hello@vybd.ai";
 

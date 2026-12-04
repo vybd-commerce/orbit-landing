@@ -2,7 +2,7 @@
    Password-protected view of Outside Context registrations, onboarding answers and volunteer/topic
    requests. Sign-in form; password = OC_ADMIN_PASSWORD (Vercel env var), kept as an HttpOnly session cookie for 14 days.
    ?format=csv downloads all signups as CSV. */
-import { sql } from "./_lib.js";
+import { esc, hasSession, same, sessionToken, sql } from "./_lib.js";
 
 type Row = Record<string, unknown>;
 
@@ -54,29 +54,10 @@ document.getElementById("eye").addEventListener("click", function () {
 });
 </script>`, status);
 
-/* Constant-time string compare, so response timing doesn't leak the password. */
-function same(a: string, b: string) {
-    const x = new TextEncoder().encode(a), y = new TextEncoder().encode(b);
-    let diff = x.length ^ y.length;
-    for (let i = 0; i < Math.max(x.length, y.length); i++) diff |= (x[i] ?? 0) ^ (y[i] ?? 0);
-    return diff === 0;
-}
-
-/* Session token: HMAC of a fixed label under the password. Changing the password signs everyone out. */
-async function token(secret: string) {
-    const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-    const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode("oc-admin-session-v1"));
-    return Array.from(new Uint8Array(sig), (b) => b.toString(16).padStart(2, "0")).join("");
-}
-
+const LABEL = "oc-admin-session-v1";
 const secret = () => (process.env.OC_ADMIN_PASSWORD ?? "").trim();
 
-async function signedIn(request: Request) {
-    const expected = secret();
-    if (!expected) return false;
-    const cookie = (request.headers.get("cookie") ?? "").split(/;\s*/).find((c) => c.startsWith(COOKIE + "="));
-    return !!cookie && same(cookie.slice(COOKIE.length + 1), await token(expected));
-}
+const signedIn = (request: Request) => hasSession(request, COOKIE, secret(), LABEL);
 
 /* POST: check the password from the sign-in form, set a session cookie, go back to the page. */
 export async function POST(request: Request) {
@@ -89,14 +70,11 @@ export async function POST(request: Request) {
         status: 303,
         headers: {
             location: "/outside-context/admin",
-            "set-cookie": `${COOKIE}=${await token(expected)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${60 * 60 * 24 * 14}`,
+            "set-cookie": `${COOKIE}=${await sessionToken(expected, LABEL)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${60 * 60 * 24 * 14}`,
             "cache-control": "no-store",
         },
     });
 }
-
-const esc = (v: unknown) =>
-    String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 const csvCell = (v: unknown) => {
     let s = String(v ?? "");

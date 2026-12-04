@@ -4,6 +4,6 @@
 export const CALENDLY_URL = "https://calendly.com/hello-vybd/vybd-discovery-call";
 
 // Where waitlist and /signup forms POST, as JSON { email, source, name?, idea? }.
-// api/site/waitlist.ts stores them in the vybd_waitlist table (Neon). Set to
+// api/site/_waitlist.ts stores them in the vybd_waitlist table (Neon). Set to
 // null to make /signup fall back to a prefilled email.
 export const WAITLIST_ENDPOINT: string | null = "/api/site/waitlist";
