@@ -314,3 +314,13 @@
         border-radius: 20px;
     }
 }
+
+.bk-form input[aria-invalid="true"] {
+    border-color: #c2410c;
+}
+
+.bk-field-error {
+    font-size: 13px;
+    font-weight: 500;
+    color: #b3390a;
+}

@@ -289,6 +289,8 @@ export const zh: Messages = {
         email: "邮箱",
         site: "品牌网站",
         sitePlaceholder: "yourbrand.com",
+        siteInvalid: "请输入品牌网站，例如 yourbrand.com。",
+        required: "必填",
         revenue: "目前年收入（美元）",
         choose: "请选择",
         bands: { pre: "尚未开始销售", lt100k: "10 万美元以下", to1m: "10 万至 100 万美元", to10m: "100 万至 1000 万美元", over10m: "1000 万美元以上" },

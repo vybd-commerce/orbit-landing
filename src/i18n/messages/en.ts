@@ -300,6 +300,8 @@ export const en = {
         email: "Email",
         site: "Brand website",
         sitePlaceholder: "yourbrand.com",
+        siteInvalid: "Enter your brand's website, like yourbrand.com.",
+        required: "Required",
         revenue: "Current annual revenue (USD)",
         choose: "Choose one",
         /* Keys are what /api/site/book stores; keep them in step with REVENUE there. */

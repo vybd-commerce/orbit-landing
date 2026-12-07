@@ -1,3 +1,5 @@
+import { Req, RequiredNote } from "@/components/Req";
+import { normalizeWebsite } from "@/lib/website";
 import { useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft, ArrowRight, CircleCheck, UserRound, Video } from "lucide-react";
@@ -41,6 +43,7 @@ export default function BookPage() {
     const [fields, setFields] = useState({ email: "", site: "", revenue: "", message: "" });
     const [trap, setTrap] = useState(""); // honeypot: people never see it
     const [status, setStatus] = useState<"idle" | "sending" | "failed">("idle");
+    const [siteError, setSiteError] = useState(false);
     const variant = route ? t.book.variants[route] : null;
     const points = variant ? [t.book.points[0], variant.operator, t.book.points[2]] : t.book.points;
     const showFlags = variant ? variant.flags : true;
@@ -52,12 +55,19 @@ export default function BookPage() {
     async function handleSubmit(e: FormEvent<HTMLFormElement>) {
         e.preventDefault();
         if (status === "sending") return;
+        /* "none" or "n/a" is not a website: ask for a real link before sending */
+        const site = normalizeWebsite(fields.site);
+        if (!site) {
+            setSiteError(true);
+            document.getElementById("bk-site")?.focus();
+            return;
+        }
         setStatus("sending");
         try {
             const res = await fetch("/api/site/book", {
                 method: "POST",
                 headers: { "Content-Type": "application/json", Accept: "application/json" },
-                body: JSON.stringify({ ...fields, route, lang: locale, website: trap }),
+                body: JSON.stringify({ ...fields, site, route, lang: locale, website: trap }),
             });
             /* Check the body too: a missing API answers 200 with the site's HTML. */
             if (!res.ok || (await res.json()).ok !== true) throw new Error(`Book POST failed: ${res.status}`);
@@ -109,16 +119,48 @@ export default function BookPage() {
                 <section className="bk-form-card" aria-labelledby="bk-form-title">
                     <h2 id="bk-form-title" className="bk-form-title">{t.book.formTitle}</h2>
                     <form className="bk-form" onSubmit={handleSubmit}>
+                        <RequiredNote label={t.book.required} />
                         <label>
-                            {t.book.email}
+                            <span>
+                                {t.book.email}
+                                <Req />
+                            </span>
                             <input required type="email" autoComplete="email" maxLength={254} value={fields.email} onChange={set("email")} />
                         </label>
                         <label>
-                            {t.book.site}
-                            <input required type="text" inputMode="url" autoCapitalize="none" autoComplete="url" maxLength={300} placeholder={t.book.sitePlaceholder} value={fields.site} onChange={set("site")} />
+                            <span>
+                                {t.book.site}
+                                <Req />
+                            </span>
+                            <input
+                                id="bk-site"
+                                required
+                                type="text"
+                                inputMode="url"
+                                autoCapitalize="none"
+                                autoComplete="url"
+                                maxLength={300}
+                                placeholder={t.book.sitePlaceholder}
+                                value={fields.site}
+                                aria-invalid={siteError || undefined}
+                                aria-describedby={siteError ? "bk-site-err" : undefined}
+                                onChange={(e) => {
+                                    set("site")(e);
+                                    if (siteError && normalizeWebsite(e.target.value)) setSiteError(false);
+                                }}
+                                onBlur={(e) => setSiteError(e.target.value.trim() !== "" && !normalizeWebsite(e.target.value))}
+                            />
+                            {siteError && (
+                                <small id="bk-site-err" className="bk-field-error" role="alert">
+                                    {t.book.siteInvalid}
+                                </small>
+                            )}
                         </label>
                         <label>
-                            {t.book.revenue}
+                            <span>
+                                {t.book.revenue}
+                                <Req />
+                            </span>
                             <select required value={fields.revenue} onChange={set("revenue")}>
                                 <option value="" disabled>
                                     {t.book.choose}

@@ -174,7 +174,7 @@ export default function CaseStudyPage() {
                         </RdLink>
                         <div className="ch-cat mono">
                             <i></i>
-                            {tx(c.category)}
+                            {tx("CASE")} {num} · {tx(c.category)}
                         </div>
                         <h1 id="ch-h1">
                             <span>
@@ -216,14 +216,19 @@ export default function CaseStudyPage() {
                 </div>
             </section>
 
-            <section className="cm" aria-label={tx("Results")}>
-                <div className="wrap cm-grid" ref={cmRef} key={slug}>
-                    {c.metrics.map(([v, l]) => (
-                        <div key={l} className="cm-item rv">
-                            <b data-count={tx(v)}>{tx(v)}</b>
-                            <span>{tx(l)}</span>
+            <section className="cm-sec" aria-label={tx("Results")}>
+                <div className="wrap">
+                    <div className="cm">
+                        <p className="cm-k mono">{tx("Results")}</p>
+                        <div className="cm-grid" ref={cmRef} key={slug}>
+                            {c.metrics.map(([v, l]) => (
+                                <div key={l} className="cm-item rv">
+                                    <b data-count={tx(v)}>{tx(v)}</b>
+                                    <span>{tx(l)}</span>
+                                </div>
+                            ))}
                         </div>
-                    ))}
+                    </div>
                 </div>
             </section>
 
@@ -254,9 +259,9 @@ export default function CaseStudyPage() {
                         <div className="blk" id="challenges">
                             <h2 className="rv">{tx("Challenges")}</h2>
                             <ul className="chal">
-                                {d.challenges.map((x) => (
+                                {d.challenges.map((x, i) => (
                                     <li key={x}>
-                                        <i aria-hidden="true">!</i>
+                                        <i aria-hidden="true">{String(i + 1).padStart(2, "0")}</i>
                                         <span>{tx(x)}</span>
                                     </li>
                                 ))}

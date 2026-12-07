@@ -289,6 +289,8 @@ export const ja: Messages = {
         email: "メールアドレス",
         site: "ブランドのウェブサイト",
         sitePlaceholder: "yourbrand.com",
+        siteInvalid: "ブランドのウェブサイトを入力してください（例：yourbrand.com）。",
+        required: "必須",
         revenue: "現在の年間売上（米ドル）",
         choose: "選択してください",
         bands: { pre: "まだ販売していない", lt100k: "10万ドル未満", to1m: "10万〜100万ドル", to10m: "100万〜1,000万ドル", over10m: "1,000万ドル以上" },

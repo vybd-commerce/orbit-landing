@@ -852,5 +852,10 @@
 "Results": "Résultats",
 "CASE": "CAS",
 "$10K+": "10 000 $ et plus",
-"$12K": "12 000 $"
+"$12K": "12 000 $",
+"Required": "Obligatoire",
+"Enter a link, like yourcompany.com, or leave it empty.": "Saisissez un lien, par exemple votresociete.com, ou laissez vide.",
+"Copy": "Copier",
+"Copied": "Copié",
+"Select and copy": "Sélectionnez et copiez"
 }

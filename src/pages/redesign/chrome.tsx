@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import LanguageSwitcher from "../../components/LanguageSwitcher";
 import TrustpilotWidget from "../../components/TrustpilotWidget";
@@ -365,6 +365,48 @@ const FOLLOW: [string, string][] = [
     ["X", "https://x.com/vybdai"],
 ];
 
+/* The footer's email copies itself on click, so people can paste it into their
+   own mail app (a mailto: link does nothing for people without one set up). */
+function CopyEmail({ tx }: { tx: (s: string) => string }) {
+    const [state, setState] = useState<"idle" | "ok" | "fail">("idle");
+    const timer = useRef<number | undefined>(undefined);
+    function copy(e: MouseEvent<HTMLButtonElement>) {
+        const btn = e.currentTarget;
+        const done = (ok: boolean) => {
+            setState(ok ? "ok" : "fail");
+            window.clearTimeout(timer.current);
+            timer.current = window.setTimeout(() => setState("idle"), 2200);
+        };
+        const fallback = () => {
+            const span = btn.querySelector("span");
+            if (!span) return done(false);
+            const r = document.createRange();
+            r.selectNodeContents(span);
+            const sel = window.getSelection();
+            sel?.removeAllRanges();
+            sel?.addRange(r);
+            let ok = false;
+            try {
+                ok = document.execCommand("copy");
+            } catch {
+                ok = false;
+            }
+            done(ok);
+        };
+        try {
+            navigator.clipboard.writeText(EMAIL).then(() => done(true), fallback);
+        } catch {
+            fallback();
+        }
+    }
+    return (
+        <button type="button" className={`hf-copy-mail${state === "ok" ? " is-ok" : ""}`} onClick={copy}>
+            <span>{EMAIL}</span>
+            <em aria-live="polite">{tx(state === "ok" ? "Copied" : state === "fail" ? "Select and copy" : "Copy")}</em>
+        </button>
+    );
+}
+
 export function RdFooter({ current }: { current?: "product" | "cases" | "lab" }) {
     const tx = useTx();
     const explore: [string, string, boolean][] = [
@@ -426,13 +468,13 @@ export function RdFooter({ current }: { current?: "product" | "cases" | "lab" })
                     <h2 className="hf-head">{tx("Partnership inquiries")}</h2>
                     <ul>
                         <li>
-                            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+                            <CopyEmail tx={tx} />
                         </li>
                     </ul>
                     <h2 className="hf-head hf-head--gap">{tx("Press inquiries")}</h2>
                     <ul>
                         <li>
-                            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+                            <CopyEmail tx={tx} />
                         </li>
                     </ul>
                 </div>

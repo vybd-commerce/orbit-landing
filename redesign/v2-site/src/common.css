@@ -45,8 +45,8 @@ html{scrollbar-color:var(--line-3) var(--paper)}
 .frame{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--g)}
 
 /* ---- headings ---- */
-.h1{font:700 var(--fs-h1)/.98 var(--sans);letter-spacing:-.04em;text-wrap:balance}
-.h2{font:600 var(--fs-h2)/1.02 var(--sans);letter-spacing:-.035em;text-wrap:balance}
+.h1{font:700 var(--fs-h1)/1.04 var(--sans);letter-spacing:-.04em;text-wrap:balance}
+.h2{font:600 var(--fs-h2)/1.08 var(--sans);letter-spacing:-.035em;text-wrap:balance}
 .h3{font:600 var(--fs-h3)/1.18 var(--sans);letter-spacing:-.02em;text-wrap:balance}
 .h1 em,.h2 em{color:var(--ink-3);font-weight:500}
 .navy .h1 em,.navy .h2 em{color:var(--on-navy-2)}
@@ -58,7 +58,7 @@ html{scrollbar-color:var(--line-3) var(--paper)}
 .close-line{font:600 clamp(1.4rem,1rem + 1.6vw,2.6rem)/1.12 var(--sans);letter-spacing:-.03em;text-wrap:balance;max-width:24ch}
 body .close-line em{color:var(--mint-ink)}
 .navy .close-line em{color:var(--mint)}
-.split-w{display:inline-block;overflow:clip;overflow-clip-margin:.12em;vertical-align:top;padding-bottom:.04em}
+.split-w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-block:.06em;margin-block:-.06em}
 .split-w>span{display:inline-block}
 
 /* ---- tags (IEQ chip) / labels ---- */
@@ -69,7 +69,7 @@ body .close-line em{color:var(--mint-ink)}
 .navy .chip{background:rgba(255,255,255,.04);border-color:var(--line-n2);color:var(--on-navy-2)}
 
 /* ---- section head row (C&R crosshair rule) ---- */
-.sec{position:relative;padding-block:clamp(72px,9vw,168px)}
+.sec{position:relative;padding-block:clamp(56px,6vw,112px)}
 .sec-head{display:flex;align-items:center;gap:14px;margin-bottom:clamp(28px,4vw,64px)}
 .sec-head .rule{flex:1;height:1px;background:var(--line-2);transform-origin:left}
 .sec-head .x{width:11px;height:11px;flex:none;position:relative;color:var(--ink-3)}
@@ -214,3 +214,23 @@ body .ft-word{font-weight:900}
 @media (max-width:1080px){.gnav .lang{height:44px}}
 .tag{max-width:100%}
 @media (max-width:600px){.tag{white-space:normal;line-height:1.35}}
+
+/* footer mark: the Vybd wordmark under a slowly orbiting ring (from the earlier site's footer) */
+.ft-brand{--o:min(1120px,calc(100vw - 32px));display:flex;justify-content:center;margin-top:clamp(8px,2vw,32px)}
+.ft-orbit{position:relative;display:flex;align-items:flex-end;justify-content:center;width:var(--o);height:calc(var(--o)*.5625);overflow:hidden}
+.ft-ring{position:absolute;border-style:solid;border-radius:50%;pointer-events:none}
+.ft-ring.thin{top:calc(var(--o)*.0625);left:0;width:var(--o);height:var(--o);border-width:1px;border-color:rgba(255,255,255,.16);animation:ft-orbit 20s linear infinite}
+.ft-ring.thick{top:calc(var(--o)*.075);left:calc(var(--o)*.0125);width:calc(var(--o)*.975);height:calc(var(--o)*.975);border-width:2px;border-color:var(--on-navy) transparent;opacity:.22;transform:rotate(-45deg);animation:ft-rock 15s ease-in-out infinite alternate}
+.ft-planet{position:absolute;top:10%;left:20%;width:clamp(12px,1.6vw,20px);height:clamp(12px,1.6vw,20px);border:2px solid var(--navy);border-radius:50%;background:var(--mint);box-shadow:0 0 0 1px var(--mint);transform:translate(-50%,-50%)}
+.ft-mark{position:relative;z-index:1;margin-bottom:.27em;font:900 calc(var(--o)*.27)/.7 var(--sans);letter-spacing:-.07em;color:var(--on-navy);user-select:none}
+@keyframes ft-orbit{to{transform:rotate(360deg)}}
+@keyframes ft-rock{from{transform:rotate(-45deg)}to{transform:rotate(-135deg)}}
+@media (prefers-reduced-motion:reduce){.ft-ring{animation:none}}
+/* partnership & press email: one click copies it */
+.ft-cols .copy-mail{display:inline-flex;align-items:center;gap:10px;margin:0;padding:5px 0;border:0;background:none;font:inherit;font-size:var(--fs-sm);color:var(--on-navy);cursor:pointer;text-align:left}
+.ft-cols .copy-mail span{text-decoration:underline;text-decoration-color:var(--line-n2);text-underline-offset:4px}
+.ft-cols .copy-mail em{font:500 var(--fs-xs)/1 var(--sans);font-style:normal;letter-spacing:.04em;padding:5px 8px;border-radius:999px;border:1px solid var(--line-n2);color:var(--on-navy-2);transition:background .2s,color .2s}
+.ft-cols .copy-mail:hover span{text-decoration-color:var(--mint)}
+.ft-cols .copy-mail:hover em{color:var(--on-navy);border-color:var(--on-navy-2)}
+.ft-cols .copy-mail.ok em{background:var(--mint);border-color:var(--mint);color:var(--navy)}
+.ft-cols .copy-mail:focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:6px}

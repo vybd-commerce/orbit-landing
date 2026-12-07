@@ -291,6 +291,8 @@ export const es: Messages = {
         email: "Correo electrónico",
         site: "Sitio web de la marca",
         sitePlaceholder: "sumarca.com",
+        siteInvalid: "Escribe la web de tu marca, por ejemplo sumarca.com.",
+        required: "Obligatorio",
         revenue: "Facturación anual actual (USD)",
         choose: "Elija una opción",
         bands: { pre: "Aún no vende", lt100k: "Menos de 100 mil USD", to1m: "De 100 mil a 1 M USD", to10m: "De 1 M a 10 M USD", over10m: "Más de 10 M USD" },

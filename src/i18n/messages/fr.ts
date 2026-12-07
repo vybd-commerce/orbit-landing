@@ -291,6 +291,8 @@ export const fr: Messages = {
         email: "E-mail",
         site: "Site web de la marque",
         sitePlaceholder: "votremarque.com",
+        siteInvalid: "Saisissez le site web de votre marque, par exemple votremarque.com.",
+        required: "Obligatoire",
         revenue: "Chiffre d'affaires annuel actuel (USD)",
         choose: "Choisir",
         bands: { pre: "Pas encore de ventes", lt100k: "Moins de 100 k$", to1m: "De 100 k$ à 1 M$", to10m: "De 1 M$ à 10 M$", over10m: "Plus de 10 M$" },

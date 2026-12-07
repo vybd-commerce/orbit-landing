@@ -3,6 +3,7 @@
    The /rainmaker form: stores the application in vybd_rainmaker_applications (Neon), then posts it to
    SITE_DISCORD_WEBHOOK_URL. Saving comes first, so a Discord outage loses nothing. `website` is a honeypot. */
 import { clean, json, notifyDiscord, oneOf, readJson, sql } from "../oc/_lib.js";
+import { normalizeWebsite } from "./_url.js";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const LANGS = ["en", "zh", "ko", "ja", "fr", "es"] as const;
@@ -19,7 +20,9 @@ export async function POST(request: Request) {
     if (!email || !EMAIL.test(email)) return json({ ok: false, field: "email", error: "Enter a valid email address." }, 400);
     if (!name || !location || !network) return json({ ok: false, error: "Please fill in every required field." }, 400);
     const chat = clean(body.chat, 120);
-    const link = clean(body.link, 300);
+    const rawLink = clean(body.link, 300);
+    const link = rawLink ? normalizeWebsite(rawLink) : null;
+    if (rawLink && !link) return json({ ok: false, field: "link", error: "Enter a link, like linkedin.com/in/yourname, or leave it empty." }, 400);
     const lang = oneOf(body.lang, LANGS);
 
     try {

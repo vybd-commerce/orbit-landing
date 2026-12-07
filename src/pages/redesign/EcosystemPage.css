@@ -135,3 +135,13 @@
 .rd-eco .eco-ask .btn-line{background:transparent}
 .rd-eco .eco-prompt{margin:20px 0 0;padding:16px 18px;border-radius:14px;background:var(--ink);color:var(--on-navy);font-size:13px;line-height:1.6;letter-spacing:.02em;text-transform:none;overflow-wrap:anywhere}
 .rd-eco .eco-fine a{overflow-wrap:anywhere}
+
+.eco-form input[aria-invalid="true"] {
+    border-color: #c2410c;
+}
+
+.eco-field-error {
+    font-size: 13px;
+    font-weight: 500;
+    color: #b3390a;
+}

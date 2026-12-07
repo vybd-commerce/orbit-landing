@@ -808,5 +808,10 @@
 "Partners": "파트너",
 "Join the network": "네트워크 참여",
 "Rainmaker program": "Rainmaker 프로그램",
-"Where are you today?": "지금 어디쯤인가요?"
+"Where are you today?": "지금 어디쯤인가요?",
+"Required": "필수",
+"Enter a link, like yourcompany.com, or leave it empty.": "yourcompany.com 같은 링크를 입력하거나 비워 두세요.",
+"Copy": "복사",
+"Copied": "복사됨",
+"Select and copy": "선택해서 복사"
 }

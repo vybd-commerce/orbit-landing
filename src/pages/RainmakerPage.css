@@ -421,3 +421,13 @@
 .rm-error a {
     color: inherit;
 }
+
+.rm-form input[aria-invalid="true"] {
+    border-color: #c2410c;
+}
+
+.rm-field-error {
+    font-size: 13px;
+    font-weight: 500;
+    color: #b3390a;
+}

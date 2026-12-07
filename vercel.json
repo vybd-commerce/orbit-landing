@@ -18,7 +18,7 @@
         { "source": "/v2", "destination": "/", "permanent": false },
         { "source": "/:locale(zh|ko|ja|fr|es)/:page(enterprise|ecosystem|signup|robots|test-drop|essay|waitlist|borderless)", "destination": "/:locale", "permanent": false },
         { "source": "/fund-raise", "destination": "/fundraise", "permanent": true },
-        { "source": "/:path(askinkind|ask-in-kind)", "destination": "https://askinkind.org", "permanent": false }
+        { "source": "/ask-in-kind", "destination": "/askinkind", "permanent": false }
     ],
     "headers": [
         {
@@ -31,6 +31,10 @@
         }
     ],
     "rewrites": [
+        {
+            "source": "/askinkind",
+            "destination": "/v2/askinkind.html"
+        },
         {
             "source": "/us",
             "destination": "/us-en.html"

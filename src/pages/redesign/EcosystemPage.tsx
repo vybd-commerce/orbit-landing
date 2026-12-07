@@ -1,3 +1,5 @@
+import { Req, RequiredNote } from "@/components/Req";
+import { normalizeWebsite } from "@/lib/website";
 import { useEffect, useState, type FormEvent } from "react";
 import { track } from "../../lib/analytics";
 import { RdFooter, RdHeader, RdPage } from "./chrome";
@@ -271,10 +273,17 @@ function Join({ tx }: { tx: Tx }) {
 
     const set = (k: keyof Fields) => (e: { target: { value: string } }) => setFields((f) => ({ ...f, [k]: e.target.value }));
 
+    const [siteError, setSiteError] = useState(false);
+
     function handleSubmit(e: FormEvent<HTMLFormElement>) {
         e.preventDefault();
+        if (fields.website.trim() && !normalizeWebsite(fields.website)) {
+            setSiteError(true);
+            document.getElementById("eco-site")?.focus();
+            return;
+        }
         track("ecosystem_apply", { category: fields.category, agent: fields.agent, own_agent: fields.ownAgent || undefined });
-        window.location.href = mailtoFor(fields);
+        window.location.href = mailtoFor({ ...fields, website: fields.website.trim() ? normalizeWebsite(fields.website)! : "" });
         setSent(true);
     }
 
@@ -299,26 +308,59 @@ function Join({ tx }: { tx: Tx }) {
                     </p>
                 ) : (
                     <form className="eco-form" onSubmit={handleSubmit}>
+                        <RequiredNote className="full" locale={tx.locale} label={tx("Required")} />
                         <label>
-                            <span>{tx("Company")}</span>
+                            <span>
+                                {tx("Company")}
+                                <Req />
+                            </span>
                             <input required autoComplete="organization" value={fields.company} onChange={set("company")} />
                         </label>
                         <label>
-                            <span>{tx("Your name")}</span>
+                            <span>
+                                {tx("Your name")}
+                                <Req />
+                            </span>
                             <input required autoComplete="name" value={fields.name} onChange={set("name")} />
                         </label>
                         <label>
-                            <span>{tx("Work email")}</span>
+                            <span>
+                                {tx("Work email")}
+                                <Req />
+                            </span>
                             <input required type="email" autoComplete="email" value={fields.email} onChange={set("email")} />
                         </label>
                         <label>
                             <span>
                                 {tx("Website")} <em>{tx("(optional)")}</em>
                             </span>
-                            <input type="url" placeholder="https://" value={fields.website} onChange={set("website")} />
+                            <input
+                                id="eco-site"
+                                type="text"
+                                inputMode="url"
+                                autoCapitalize="none"
+                                autoComplete="url"
+                                placeholder="yourcompany.com"
+                                value={fields.website}
+                                aria-invalid={siteError || undefined}
+                                aria-describedby={siteError ? "eco-site-err" : undefined}
+                                onChange={(e) => {
+                                    set("website")(e);
+                                    if (siteError && (!e.target.value.trim() || normalizeWebsite(e.target.value))) setSiteError(false);
+                                }}
+                                onBlur={(e) => setSiteError(e.target.value.trim() !== "" && !normalizeWebsite(e.target.value))}
+                            />
+                            {siteError && (
+                                <small id="eco-site-err" className="eco-field-error" role="alert">
+                                    {tx("Enter a link, like yourcompany.com, or leave it empty.")}
+                                </small>
+                            )}
                         </label>
                         <label>
-                            <span>{tx("Service")}</span>
+                            <span>
+                                {tx("Service")}
+                                <Req />
+                            </span>
                             <select required value={fields.category} onChange={set("category")}>
                                 <option value="" disabled>
                                     {tx("Choose one")}
@@ -337,7 +379,10 @@ function Join({ tx }: { tx: Tx }) {
                             <input placeholder={tx("e.g. California, Northeast, nationwide")} value={fields.regions} onChange={set("regions")} />
                         </label>
                         <label className="full">
-                            <span>{tx("What you do and who you serve")}</span>
+                            <span>
+                                {tx("What you do and who you serve")}
+                                <Req />
+                            </span>
                             <textarea required rows={4} value={fields.about} onChange={set("about")} />
                         </label>
                         <fieldset className="full">

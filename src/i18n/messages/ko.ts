@@ -289,6 +289,8 @@ export const ko: Messages = {
         email: "이메일",
         site: "브랜드 웹사이트",
         sitePlaceholder: "yourbrand.com",
+        siteInvalid: "브랜드 웹사이트 주소를 입력하세요. 예: yourbrand.com",
+        required: "필수",
         revenue: "현재 연 매출 (USD)",
         choose: "선택하세요",
         bands: { pre: "아직 판매 전", lt100k: "10만 달러 미만", to1m: "10만~100만 달러", to10m: "100만~1,000만 달러", over10m: "1,000만 달러 이상" },

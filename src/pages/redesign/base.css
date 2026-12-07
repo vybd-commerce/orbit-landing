@@ -117,3 +117,46 @@
    h2s too, so they keep their own size. */
 .rd h1{font-size:var(--fs-h1)!important;font-weight:700!important;letter-spacing:-.04em}
 .rd h2:not(.hf-head){font-size:var(--fs-h2)!important;letter-spacing:-.035em}
+
+/* Footer email: a button that copies the address (chrome.tsx CopyEmail). */
+.hf-copy-mail {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    text-align: left;
+}
+.hf-copy-mail span {
+    text-decoration: underline;
+    text-decoration-color: rgba(15, 27, 51, 0.25);
+    text-underline-offset: 4px;
+}
+.hf-copy-mail em {
+    font-style: normal;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    padding: 4px 9px;
+    border: 1px solid rgba(15, 27, 51, 0.18);
+    border-radius: 999px;
+    color: #5b6270;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.hf-copy-mail:hover span {
+    text-decoration-color: currentColor;
+}
+.hf-copy-mail.is-ok em {
+    background: #1bb59b;
+    border-color: #1bb59b;
+    color: #0f1b33;
+}
+.hf-copy-mail:focus-visible {
+    outline: 2px solid #13987f;
+    outline-offset: 3px;
+    border-radius: 6px;
+}

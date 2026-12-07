@@ -1,3 +1,4 @@
+import { Req, RequiredNote } from "@/components/Req";
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { track } from "../../lib/analytics";
 import { WAITLIST_ENDPOINT } from "../../lib/links";
@@ -84,12 +85,19 @@ export default function SignupPage() {
                         </p>
                     ) : (
                         <form className="su-form" onSubmit={handleSubmit}>
+                            <RequiredNote locale={tx.locale} label={tx("Required")} />
                             <label>
-                                <span>{tx("Your name")}</span>
+                                <span>
+                                    {tx("Your name")}
+                                    <Req />
+                                </span>
                                 <input required autoComplete="name" value={fields.name} onChange={set("name")} />
                             </label>
                             <label>
-                                <span>{tx("Email")}</span>
+                                <span>
+                                    {tx("Email")}
+                                    <Req />
+                                </span>
                                 <input required type="email" autoComplete="email" value={fields.email} onChange={set("email")} />
                             </label>
                             <label>

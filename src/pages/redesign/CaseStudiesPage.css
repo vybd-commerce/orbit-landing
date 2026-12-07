@@ -171,3 +171,16 @@
 @media (prefers-reduced-motion:reduce){.rd-cases .hf-ring{animation:none}}
 @media (prefers-reduced-motion:reduce){.rd-cases *{animation:none!important;transition:none!important}  .rd-cases .rv,.rd-cases .cs-card,.rd-cases .cs-tag,.rd-cases .cs-eyebrow,.rd-cases .cs-sub{opacity:1!important;transform:none!important}.rd-cases .cs-h1 .w span{transform:none}.rd-cases .cs-stamp{opacity:.85}}
 
+
+/* ---- v2 alignment (Dec 2026): the home page's type ladder and spacing ---- */
+.rd-cases .cs-h1{font-weight:800!important;letter-spacing:-.05em!important;line-height:1}
+.rd-cases .cs-h1 em{color:var(--ink-3)!important;font-weight:300}
+.rd-cases .cs-h2{font-weight:700!important;letter-spacing:-.035em!important;line-height:1.06}
+.rd-cases .cs-brand{font-weight:700;letter-spacing:-.035em}
+.rd-cases .cs-title{font-weight:600}
+.rd-cases .cs-m b{font-weight:800;letter-spacing:-.04em}
+.rd-cases .cs-tick b{font-weight:800;letter-spacing:-.04em}
+.rd-cases .cs-cta h2{font-weight:800!important;letter-spacing:-.045em!important;line-height:1.04}
+.rd-cases .cs-cta h2 em{color:var(--on-navy-2);font-weight:300}
+.rd-cases .cs-more{color:var(--mint-ink)}
+.rd-cases{--sec:clamp(56px,6vw,112px)}

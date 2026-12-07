@@ -53,6 +53,12 @@
     return words;
   }
   V.split=split;
+  /* after the rise, put the heading back to plain text: the word boxes are only
+     needed while animating, and leaving them in made lines overlap in Safari */
+  function unsplit(el){
+    el.querySelectorAll('.split-w').forEach(function(w){w.parentNode.replaceChild(document.createTextNode(w.textContent),w)});
+    el.normalize();el.removeAttribute('aria-label');
+  }
 
   function revealAll(){
     document.querySelectorAll('[data-count]').forEach(function(el){V.once(el,function(){V.count(el)},.5)});
@@ -65,7 +71,7 @@
       w.forEach(function(s){s.setAttribute('aria-hidden','true')});
       V.once(el,function(){
         el.style.opacity=1;
-        A.animate(w,{y:['110%','0%'],rotate:[4,0],duration:1100,delay:A.stagger(45,{start:+(el.dataset.delay||0)}),ease:'outExpo',onComplete:function(){w.forEach(function(s){s.style.transform=''})}});
+        A.animate(w,{y:['110%','0%'],rotate:[4,0],duration:1100,delay:A.stagger(45,{start:+(el.dataset.delay||0)}),ease:'outExpo',onComplete:function(){unsplit(el)}});
       },.35);
     });
     document.querySelectorAll('[data-rv]').forEach(function(el){
@@ -106,3 +112,22 @@
   V.start=function(){if(V.translate)V.translate();revealAll();scrolly()};
 })();
 
+
+/* footer email: copy it on click, so people can paste it into their own mail */
+(function(){
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-copy]');if(!b)return;
+    var v=b.getAttribute('data-copy'),lab=b.querySelector('em'),t=window.V&&V.t?V.t:function(s){return s};
+    function done(ok){
+      b.classList.toggle('ok',ok);if(lab)lab.textContent=t(ok?'Copied':'Select and copy');
+      clearTimeout(b._t);b._t=setTimeout(function(){b.classList.remove('ok');if(lab)lab.textContent=t('Copy')},2200);
+      if(window.V&&V.track)V.track('Email Copy',{ok:ok?'yes':'no'});
+    }
+    function fallback(){
+      var s=b.querySelector('span'),r=document.createRange();r.selectNodeContents(s);var sel=getSelection();sel.removeAllRanges();sel.addRange(r);
+      var ok=false;try{ok=document.execCommand('copy')}catch(err){}
+      done(ok);
+    }
+    try{navigator.clipboard.writeText(v).then(function(){done(true)},fallback)}catch(err){fallback()}
+  });
+})();

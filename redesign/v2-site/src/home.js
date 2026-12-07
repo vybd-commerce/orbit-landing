@@ -15,16 +15,27 @@
     [['Vybd Plan','$33/mo','Which channels to start on'],['US Launch','$20,000','Amazon, Walmart and Shopify set up; listings, copy, images and video']],
     [['US Scale','from $3,000/mo','A senior operator, 8 hours a month'],['US Scale','from $3,000/mo','Inventory, purchase orders, deductions and reporting']]
   ];
+  var TIER={'Vybd Plan':'tier-plan','Test Drop':'tier-drop','US Launch':'tier-launch','US Scale':'tier-scale'};
   var tick='<span class="tk" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span>';
   var plus='<i aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 1.5v9M1.5 6h9"/></svg></i>';
   var track=$('capstrack'),fns=$('fns');
   CAP.forEach(function(c,i){
     fns.insertAdjacentHTML('beforeend','<li>'+c.i+c.s+tick+'</li>');
-    var wh=WHERE[i].map(function(w){return '<li><b>'+w[0]+'</b><em>'+w[1]+'</em><span>'+w[2]+'</span></li>'}).join('');
+    var wh=WHERE[i].map(function(w){return '<li><a class="wh-go" href="#'+TIER[w[0]]+'"><b>'+w[0]+'</b><em>'+w[1]+'</em><span>'+w[2]+'</span></a></li>'}).join('');
     track.insertAdjacentHTML('beforeend','<article class="cc"><p class="q">'+c.q+'</p><span class="ci">'+c.i+'</span><h3>'+c.t+'</h3><p>'+c.p+'</p><div class="tags">'+c.g.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div><details><summary>'+V.t('Where you get it')+plus+'</summary><ul class="wh">'+wh+'</ul></details></article>');
   });
 
   V.start();
+
+  /* product links on this page scroll to the matching price card and flash it, instead of opening another page */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#tier-"]');if(!a)return;
+    var t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;
+    e.preventDefault();
+    t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+    history.replaceState(null,'','#'+t.id);
+    t.classList.remove('hl');void t.offsetWidth;t.classList.add('hl');setTimeout(function(){t.classList.remove('hl')},1800);
+  });
 
   /* hero graphic: scale the 980x400 grid (390x400 on phones) to its container */
   (function(){

@@ -1,3 +1,4 @@
+import { Req } from '@/components/Req'
 import { useState, type FormEvent } from 'react'
 import { GlobalNav } from './components/GlobalNav'
 import { Footer } from './components/Footer'
@@ -57,8 +58,9 @@ export default function WaitlistApp() {
         {status === 'done' ? (
           <p className="wl-done" role="status">You're on the list. We'll email you when your spot opens.</p>
         ) : (
+          <>
+          <label htmlFor="wl-email" className="wl-label">Email address<Req /></label>
           <form className="wl-form" onSubmit={submit}>
-            <label htmlFor="wl-email" className="wl-sr">Email address</label>
             <input id="wl-email" type="email" required autoComplete="email" placeholder="you@yourbrand.com"
               value={email} onChange={(e) => setEmail(e.target.value)} />
             <input className="wl-hp" type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true"
@@ -67,6 +69,7 @@ export default function WaitlistApp() {
               {status === 'sending' ? 'Joining…' : 'Join the waitlist'}
             </button>
           </form>
+          </>
         )}
         {/* Reserved height so an error appearing doesn't shift the layout. */}
         <p className="wl-err" role="alert">{status === 'error' ? error : ''}</p>

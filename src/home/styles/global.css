@@ -338,7 +338,8 @@ footer .bt{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;pa
 .wl h1{margin:36px 0 0;font:700 clamp(35.2px,5.6vw,57.6px)/1.02 var(--sans);letter-spacing:-.02em;color:var(--navy)}
 .wl h1 em{color:var(--mint-text)}
 .wl-p{margin:18px 0 0;max-width:520px;font-size:19px;line-height:1.5;color:var(--body)}
-.wl-form{margin-top:32px;width:100%;max-width:480px;display:flex;gap:10px}
+.wl-label{margin-top:28px;width:100%;max-width:480px;text-align:left;font-size:14px;font-weight:600;color:var(--ink)}
+.wl-form{margin-top:8px;width:100%;max-width:480px;display:flex;gap:10px}
 .wl-form input[type=email]{flex:1;min-width:0;height:48px;padding:0 18px;border:1px solid var(--line);border-radius:99px;font:inherit;font-size:16px;color:var(--ink);background:#fff}
 .wl-form input[type=email]:focus{outline:2px solid var(--mint-text);outline-offset:1px;border-color:transparent}
 .wl-form .pill{height:48px;border:0;cursor:pointer;font:inherit;font-size:16px;font-weight:500;white-space:nowrap}
@@ -385,3 +386,15 @@ footer .bt{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;pa
 /* Home page type roles: page titles Satoshi 700, section headings 600. */
 h1{font-weight:700!important;letter-spacing:-.04em}
 h2{letter-spacing:-.035em}
+
+/* Required-field marker (src/components/Req.tsx), shared by every form. */
+.req {
+    margin-left: 0.2em;
+    color: #c2410c;
+    font-weight: 600;
+}
+.req-note {
+    margin: 0;
+    font-size: 13px;
+    color: #5b6270;
+}

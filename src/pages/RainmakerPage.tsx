@@ -1,3 +1,5 @@
+import { Req, RequiredNote } from "@/components/Req";
+import { normalizeWebsite } from "@/lib/website";
 import { useEffect, useState, type FormEvent } from "react";
 import { ArrowLeft, ArrowRight, BadgePercent, Globe, Handshake, Languages, PieChart, Ship, TrendingUp } from "lucide-react";
 import { rememberLocale } from "../i18n/locales";
@@ -270,6 +272,16 @@ const EMPTY: Fields = { name: "", email: "", location: "", chat: "", network: ""
 
 /* /rainmaker: recruits local representatives outside the US. Pitch on the
    left, a short application on the right; stacked on phones. */
+/* Shown under the optional link field when it holds something that is not a link. */
+const LINK_INVALID: Record<string, string> = {
+    en: "Enter a link, like linkedin.com/in/yourname, or leave it empty.",
+    zh: "请输入链接，例如 linkedin.com/in/yourname，或留空。",
+    ko: "linkedin.com/in/yourname 같은 링크를 입력하거나 비워 두세요.",
+    ja: "linkedin.com/in/yourname のようなリンクを入力するか、空欄のままにしてください。",
+    fr: "Saisissez un lien, par exemple linkedin.com/in/votrenom, ou laissez vide.",
+    es: "Escribe un enlace, por ejemplo linkedin.com/in/tunombre, o déjalo vacío.",
+};
+
 export default function RainmakerPage({ locale = "en" }: { locale?: RainmakerLocale }) {
     const c = COPY[locale];
     const [fields, setFields] = useState<Fields>(EMPTY);
@@ -292,17 +304,24 @@ export default function RainmakerPage({ locale = "en" }: { locale?: RainmakerLoc
         };
     }, [locale, c]);
 
+    const [linkError, setLinkError] = useState(false);
     const set = (k: keyof Fields) => (e: { target: { value: string } }) => setFields((f) => ({ ...f, [k]: e.target.value }));
 
     async function handleSubmit(e: FormEvent<HTMLFormElement>) {
         e.preventDefault();
         if (status === "sending") return;
+        const link = fields.link.trim() ? normalizeWebsite(fields.link) : "";
+        if (link === null) {
+            setLinkError(true);
+            document.getElementById("rm-link")?.focus();
+            return;
+        }
         setStatus("sending");
         try {
             const res = await fetch("/api/site/rainmaker", {
                 method: "POST",
                 headers: { "Content-Type": "application/json", Accept: "application/json" },
-                body: JSON.stringify({ ...fields, lang: locale, website: trap }),
+                body: JSON.stringify({ ...fields, link, lang: locale, website: trap }),
             });
             /* Check the body too: a missing API answers 200 with the site's HTML. */
             if (!res.ok || (await res.json()).ok !== true) throw new Error(`Rainmaker POST failed: ${res.status}`);
@@ -394,16 +413,26 @@ export default function RainmakerPage({ locale = "en" }: { locale?: RainmakerLoc
                         </p>
                     ) : (
                         <form className="rm-form" onSubmit={handleSubmit}>
+                            <RequiredNote locale={locale} />
                             <label>
-                                <span>{c.name}</span>
+                                <span>
+                                    {c.name}
+                                    <Req />
+                                </span>
                                 <input required autoComplete="name" maxLength={120} value={fields.name} onChange={set("name")} />
                             </label>
                             <label>
-                                <span>{c.email}</span>
+                                <span>
+                                    {c.email}
+                                    <Req />
+                                </span>
                                 <input required type="email" autoComplete="email" value={fields.email} onChange={set("email")} />
                             </label>
                             <label>
-                                <span>{c.location}</span>
+                                <span>
+                                    {c.location}
+                                    <Req />
+                                </span>
                                 <input required placeholder={c.locationPlaceholder} maxLength={120} value={fields.location} onChange={set("location")} />
                             </label>
                             <label>
@@ -413,7 +442,10 @@ export default function RainmakerPage({ locale = "en" }: { locale?: RainmakerLoc
                                 <input maxLength={120} value={fields.chat} onChange={set("chat")} />
                             </label>
                             <label>
-                                <span>{c.network}</span>
+                                <span>
+                                    {c.network}
+                                    <Req />
+                                </span>
                                 <textarea
                                     required
                                     rows={4}
@@ -427,7 +459,27 @@ export default function RainmakerPage({ locale = "en" }: { locale?: RainmakerLoc
                                 <span>
                                     {c.link} <em>{c.optional}</em>
                                 </span>
-                                <input type="text" inputMode="url" autoCapitalize="none" maxLength={300} placeholder="linkedin.com/in/…" value={fields.link} onChange={set("link")} />
+                                <input
+                                    id="rm-link"
+                                    type="text"
+                                    inputMode="url"
+                                    autoCapitalize="none"
+                                    maxLength={300}
+                                    placeholder="linkedin.com/in/…"
+                                    value={fields.link}
+                                    aria-invalid={linkError || undefined}
+                                    aria-describedby={linkError ? "rm-link-err" : undefined}
+                                    onChange={(e) => {
+                                        set("link")(e);
+                                        if (linkError && (!e.target.value.trim() || normalizeWebsite(e.target.value))) setLinkError(false);
+                                    }}
+                                    onBlur={(e) => setLinkError(e.target.value.trim() !== "" && !normalizeWebsite(e.target.value))}
+                                />
+                                {linkError && (
+                                    <small id="rm-link-err" className="rm-field-error" role="alert">
+                                        {LINK_INVALID[locale] ?? LINK_INVALID.en}
+                                    </small>
+                                )}
                             </label>
                             <div className="rm-trap" aria-hidden="true">
                                 <input name="website" tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} />
