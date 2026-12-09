@@ -78,6 +78,8 @@ export function SiteFooter({ locale }: { locale?: string }) {
                     <div>
                         <p className="vf-h">{t("Why Vybd")}</p>
                         <a href="/what-is-vybd">{t("What is Vybd")}</a>
+                        <p className="vf-h vf-gap">{t("Partnership & press")}</p>
+                        <CopyMail t={t} />
                     </div>
                     <div>
                         <p className="vf-h">{t("Customers")}</p>
@@ -110,8 +112,6 @@ export function SiteFooter({ locale }: { locale?: string }) {
                         <a href="https://x.com/vybdai" {...ext}>
                             X
                         </a>
-                        <p className="vf-h vf-gap">{t("Partnership & press")}</p>
-                        <CopyMail t={t} />
                     </div>
                 </nav>
                 <div className="vf-fine">
