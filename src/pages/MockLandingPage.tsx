@@ -2,6 +2,7 @@
    React Compiler lint reads every field of that object as a ref, so it flags
    `x.revealed` in render although `revealed` is state. */
 /* eslint-disable react-hooks/refs */
+import { SiteFooter } from "@/components/SiteFooter";
 import { useEffect, useState, type CSSProperties } from "react";
 import FinalCtaSection from "../components/FinalCtaSection";
 import OpsComparisonSection from "../components/OpsComparisonSection";
@@ -254,24 +255,7 @@ export default function MockLandingPage() {
             <FinalCtaSection />
 
             {/* ── Footer ── */}
-            <footer className="lp-footer" id="footer">
-                <div className="lp-footer-brand">
-                    <div className="lp-footer-orbit-container">
-                        <div className="lp-footer-ellipses lp-footer-ellipses--thin">
-                            <div className="lp-footer-ellipses lp-footer-ellipses--planet"></div>
-                        </div>
-                        <div className="lp-footer-ellipses lp-footer-ellipses--thick"></div>
-                        <span>Vybd</span>
-                    </div>
-                </div>
-
-                <div className="lp-footer-bottom">
-                    <div className="lp-footer-legal">
-                        <a href="/privacy">Privacy</a>
-                        <a href="/terms">Terms</a>
-                    </div>
-                </div>
-            </footer>
+            <SiteFooter />
         </div>
     );
 }

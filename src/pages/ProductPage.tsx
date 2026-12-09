@@ -1,3 +1,4 @@
+import { SiteFooter } from "@/components/SiteFooter";
 import { useEffect } from "react";
 import {
     Zap,
@@ -275,44 +276,7 @@ export default function ProductPage() {
             </section>
 
             {/* ── Footer ── */}
-            <footer className="lp-footer" id="footer">
-                <div className="lp-footer-top">
-                    <div className="lp-footer-tagline-group">
-                        <h3 className="lp-footer-tagline">Commerce, Coordinated.</h3>
-                        <p className="lp-footer-ethos">enabling commerce, disabling borders</p>
-                    </div>
-                    <div className="lp-footer-nav">
-                        <div className="lp-footer-col">
-                            <a href="/product">How It Works</a>
-                            <a href="/#functions">Solutions</a>
-                        </div>
-                        <div className="lp-footer-col">
-                            <a href="/case-studies">Case Study</a>
-                        </div>
-                        <div className="lp-footer-col">
-                            <a href="/lab">Lab</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div className="lp-footer-brand">
-                    <div className="lp-footer-orbit-container">
-                        <div className="lp-footer-ellipses lp-footer-ellipses--thin">
-                            <div className="lp-footer-ellipses lp-footer-ellipses--planet"></div>
-                        </div>
-                        <div className="lp-footer-ellipses lp-footer-ellipses--thick"></div>
-                        <span>Vybd</span>
-                    </div>
-                </div>
-
-                <div className="lp-footer-bottom">
-                    <div className="lp-footer-logo-small">Vybd</div>
-                    <div className="lp-footer-legal">
-                        <a href="/privacy">Privacy</a>
-                        <a href="/terms">Terms</a>
-                    </div>
-                </div>
-            </footer>
+            <SiteFooter />
         </div>
     );
 }

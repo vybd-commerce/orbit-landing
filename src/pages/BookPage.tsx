@@ -1,3 +1,4 @@
+import { SiteFooter } from "@/components/SiteFooter";
 import { Req, RequiredNote } from "@/components/Req";
 import { normalizeWebsite } from "@/lib/website";
 import { useState, type FormEvent } from "react";
@@ -80,121 +81,124 @@ export default function BookPage() {
     }
 
     return (
-        <main className="bk-page">
-            <div className="bk-panel">
-                <section className="bk-info">
-                    <a
-                        href={to("/")}
-                        className="bk-back"
-                        onClick={(e) => {
-                            if (!cameFromSite) return;
-                            e.preventDefault();
-                            window.history.back();
-                        }}
-                    >
-                        <ArrowLeft aria-hidden="true" />
-                        {t.book.back}
-                    </a>
-                    <h1 className="bk-title">{variant ? variant.title : t.book.title}</h1>
-                    <ul className="bk-points">
-                        {POINT_ICONS.map((Icon, i) => (
-                            <li key={i}>
-                                <Icon aria-hidden="true" />
-                                <span>{points[i]}</span>
-                            </li>
-                        ))}
-                    </ul>
-                    {showFlags && (
-                        <div className="bk-proof">
-                            <span className="bk-flags">
-                                {FLAGS.map((code) => (
-                                    <img key={code} src={`/images/flags/${code}.svg`} alt={t.countries[code]} width={28} height={28} />
-                                ))}
-                            </span>
-                            <p>{t.book.proof}</p>
-                        </div>
-                    )}
-                </section>
-
-                <section className="bk-form-card" aria-labelledby="bk-form-title">
-                    <h2 id="bk-form-title" className="bk-form-title">{t.book.formTitle}</h2>
-                    <form className="bk-form" onSubmit={handleSubmit}>
-                        <RequiredNote label={t.book.required} />
-                        <label>
-                            <span>
-                                {t.book.email}
-                                <Req />
-                            </span>
-                            <input required type="email" autoComplete="email" maxLength={254} value={fields.email} onChange={set("email")} />
-                        </label>
-                        <label>
-                            <span>
-                                {t.book.site}
-                                <Req />
-                            </span>
-                            <input
-                                id="bk-site"
-                                required
-                                type="text"
-                                inputMode="url"
-                                autoCapitalize="none"
-                                autoComplete="url"
-                                maxLength={300}
-                                placeholder={t.book.sitePlaceholder}
-                                value={fields.site}
-                                aria-invalid={siteError || undefined}
-                                aria-describedby={siteError ? "bk-site-err" : undefined}
-                                onChange={(e) => {
-                                    set("site")(e);
-                                    if (siteError && normalizeWebsite(e.target.value)) setSiteError(false);
-                                }}
-                                onBlur={(e) => setSiteError(e.target.value.trim() !== "" && !normalizeWebsite(e.target.value))}
-                            />
-                            {siteError && (
-                                <small id="bk-site-err" className="bk-field-error" role="alert">
-                                    {t.book.siteInvalid}
-                                </small>
-                            )}
-                        </label>
-                        <label>
-                            <span>
-                                {t.book.revenue}
-                                <Req />
-                            </span>
-                            <select required value={fields.revenue} onChange={set("revenue")}>
-                                <option value="" disabled>
-                                    {t.book.choose}
-                                </option>
-                                {BANDS.map((b) => (
-                                    <option key={b} value={b}>
-                                        {t.book.bands[b]}
-                                    </option>
-                                ))}
-                            </select>
-                        </label>
-                        <label>
-                            <span>
-                                {t.book.message} <em>{t.book.optional}</em>
-                            </span>
-                            <textarea rows={3} maxLength={1500} placeholder={t.book.messagePlaceholder} value={fields.message} onChange={set("message")} />
-                        </label>
-                        <div className="bk-trap" aria-hidden="true">
-                            <input name="website" tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} />
-                        </div>
-                        <button type="submit" className="bk-submit" disabled={status === "sending"}>
-                            {status === "sending" ? t.book.sending : t.book.submit}
-                            <ArrowRight aria-hidden="true" strokeWidth={2.25} />
-                        </button>
-                        {status === "failed" && (
-                            <p className="bk-error" role="alert">
-                                {t.book.failed} <a href={`mailto:${BOOKING_EMAIL}`}>{BOOKING_EMAIL}</a>
-                                {t.book.failedAfter}
-                            </p>
+        <>
+            <main className="bk-page">
+                <div className="bk-panel">
+                    <section className="bk-info">
+                        <a
+                            href={to("/")}
+                            className="bk-back"
+                            onClick={(e) => {
+                                if (!cameFromSite) return;
+                                e.preventDefault();
+                                window.history.back();
+                            }}
+                        >
+                            <ArrowLeft aria-hidden="true" />
+                            {t.book.back}
+                        </a>
+                        <h1 className="bk-title">{variant ? variant.title : t.book.title}</h1>
+                        <ul className="bk-points">
+                            {POINT_ICONS.map((Icon, i) => (
+                                <li key={i}>
+                                    <Icon aria-hidden="true" />
+                                    <span>{points[i]}</span>
+                                </li>
+                            ))}
+                        </ul>
+                        {showFlags && (
+                            <div className="bk-proof">
+                                <span className="bk-flags">
+                                    {FLAGS.map((code) => (
+                                        <img key={code} src={`/images/flags/${code}.svg`} alt={t.countries[code]} width={28} height={28} />
+                                    ))}
+                                </span>
+                                <p>{t.book.proof}</p>
+                            </div>
                         )}
-                        <p className="bk-note">{t.book.note}</p>
-                    </form>
-                </section>
-            </div>
-        </main>
+                    </section>
+
+                    <section className="bk-form-card" aria-labelledby="bk-form-title">
+                        <h2 id="bk-form-title" className="bk-form-title">{t.book.formTitle}</h2>
+                        <form className="bk-form" onSubmit={handleSubmit}>
+                            <RequiredNote label={t.book.required} />
+                            <label>
+                                <span>
+                                    {t.book.email}
+                                    <Req />
+                                </span>
+                                <input required type="email" autoComplete="email" maxLength={254} value={fields.email} onChange={set("email")} />
+                            </label>
+                            <label>
+                                <span>
+                                    {t.book.site}
+                                    <Req />
+                                </span>
+                                <input
+                                    id="bk-site"
+                                    required
+                                    type="text"
+                                    inputMode="url"
+                                    autoCapitalize="none"
+                                    autoComplete="url"
+                                    maxLength={300}
+                                    placeholder={t.book.sitePlaceholder}
+                                    value={fields.site}
+                                    aria-invalid={siteError || undefined}
+                                    aria-describedby={siteError ? "bk-site-err" : undefined}
+                                    onChange={(e) => {
+                                        set("site")(e);
+                                        if (siteError && normalizeWebsite(e.target.value)) setSiteError(false);
+                                    }}
+                                    onBlur={(e) => setSiteError(e.target.value.trim() !== "" && !normalizeWebsite(e.target.value))}
+                                />
+                                {siteError && (
+                                    <small id="bk-site-err" className="bk-field-error" role="alert">
+                                        {t.book.siteInvalid}
+                                    </small>
+                                )}
+                            </label>
+                            <label>
+                                <span>
+                                    {t.book.revenue}
+                                    <Req />
+                                </span>
+                                <select required value={fields.revenue} onChange={set("revenue")}>
+                                    <option value="" disabled>
+                                        {t.book.choose}
+                                    </option>
+                                    {BANDS.map((b) => (
+                                        <option key={b} value={b}>
+                                            {t.book.bands[b]}
+                                        </option>
+                                    ))}
+                                </select>
+                            </label>
+                            <label>
+                                <span>
+                                    {t.book.message} <em>{t.book.optional}</em>
+                                </span>
+                                <textarea rows={3} maxLength={1500} placeholder={t.book.messagePlaceholder} value={fields.message} onChange={set("message")} />
+                            </label>
+                            <div className="bk-trap" aria-hidden="true">
+                                <input name="website" tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} />
+                            </div>
+                            <button type="submit" className="bk-submit" disabled={status === "sending"}>
+                                {status === "sending" ? t.book.sending : t.book.submit}
+                                <ArrowRight aria-hidden="true" strokeWidth={2.25} />
+                            </button>
+                            {status === "failed" && (
+                                <p className="bk-error" role="alert">
+                                    {t.book.failed} <a href={`mailto:${BOOKING_EMAIL}`}>{BOOKING_EMAIL}</a>
+                                    {t.book.failedAfter}
+                                </p>
+                            )}
+                            <p className="bk-note">{t.book.note}</p>
+                        </form>
+                    </section>
+                </div>
+            </main>
+            <SiteFooter locale={locale} />
+        </>
     );
 }

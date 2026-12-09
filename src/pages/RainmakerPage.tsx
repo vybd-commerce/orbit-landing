@@ -1,3 +1,4 @@
+import { SiteFooter } from "@/components/SiteFooter";
 import { Req, RequiredNote } from "@/components/Req";
 import { normalizeWebsite } from "@/lib/website";
 import { useEffect, useState, type FormEvent } from "react";
@@ -334,174 +335,177 @@ export default function RainmakerPage({ locale = "en" }: { locale?: RainmakerLoc
     }
 
     return (
-        <main className="rm-page">
-            <div className="rm-panel">
-                <section className="rm-info">
-                    <div className="rm-top">
-                        <a href={c.home} className="rm-back">
-                            <ArrowLeft aria-hidden="true" />
-                            Vybd
-                        </a>
-                        {/* Same menu as the home page: the current code over a native select, so phones open their own picker. */}
-                        <label className="rm-lang" title="Language">
-                            <Globe aria-hidden="true" />
-                            <span>{locale.toUpperCase()}</span>
-                            <select
-                                aria-label="Language"
-                                value={locale}
-                                onChange={(e) => {
-                                    const next = e.target.value as RainmakerLocale;
-                                    rememberLocale(next);
-                                    track("language_changed", { from: locale, to: next });
-                                    window.location.assign(rainmakerPath(next));
-                                }}
-                            >
-                                {LANGS.map((l) => (
-                                    <option key={l.locale} value={l.locale} lang={l.lang}>
-                                        {l.label}
-                                    </option>
-                                ))}
-                            </select>
-                        </label>
-                    </div>
-                    <p className="rm-label">{c.label}</p>
-                    <h1 className="rm-title">{c.title}</h1>
-                    <p className="rm-sub">{c.sub}</p>
-                    <div className="rm-flags">
-                        {FLAGS.map((code) => (
-                            <img key={code} src={`/images/flags/${code}.svg`} alt={c.flags[code]} width={32} height={32} />
-                        ))}
-                    </div>
-
-                    <h2 className="rm-head">{c.roleHead}</h2>
-                    <ul className="rm-role">
-                        {c.role.map((text, i) => {
-                            const Icon = ROLE_ICONS[i];
-                            return (
-                                <li key={text}>
-                                    <Icon aria-hidden="true" />
-                                    <span>{text}</span>
-                                </li>
-                            );
-                        })}
-                    </ul>
-
-                    <h2 className="rm-head">{c.earnHead}</h2>
-                    <ul className="rm-earn">
-                        {c.earn.map(({ title, text }, i) => {
-                            const Icon = EARN_ICONS[i];
-                            return (
-                                <li key={title}>
-                                    <Icon aria-hidden="true" />
-                                    <h3>{title}</h3>
-                                    <p>{text}</p>
-                                </li>
-                            );
-                        })}
-                    </ul>
-                    <p className="rm-note">{c.note}</p>
-                </section>
-
-                <section className="rm-apply" aria-labelledby="rm-apply-title">
-                    <h2 id="rm-apply-title" className="rm-apply-title">
-                        {c.applyTitle}
-                    </h2>
-                    {status === "sent" ? (
-                        <p className="rm-sent" role="status">
-                            {c.sent} <a href={`mailto:${APPLY_EMAIL}`}>{APPLY_EMAIL}</a>
-                            {c.end}
-                        </p>
-                    ) : (
-                        <form className="rm-form" onSubmit={handleSubmit}>
-                            <RequiredNote locale={locale} />
-                            <label>
-                                <span>
-                                    {c.name}
-                                    <Req />
-                                </span>
-                                <input required autoComplete="name" maxLength={120} value={fields.name} onChange={set("name")} />
-                            </label>
-                            <label>
-                                <span>
-                                    {c.email}
-                                    <Req />
-                                </span>
-                                <input required type="email" autoComplete="email" value={fields.email} onChange={set("email")} />
-                            </label>
-                            <label>
-                                <span>
-                                    {c.location}
-                                    <Req />
-                                </span>
-                                <input required placeholder={c.locationPlaceholder} maxLength={120} value={fields.location} onChange={set("location")} />
-                            </label>
-                            <label>
-                                <span>
-                                    {c.chat} <em>{c.optional}</em>
-                                </span>
-                                <input maxLength={120} value={fields.chat} onChange={set("chat")} />
-                            </label>
-                            <label>
-                                <span>
-                                    {c.network}
-                                    <Req />
-                                </span>
-                                <textarea
-                                    required
-                                    rows={4}
-                                    maxLength={1500}
-                                    placeholder={c.networkPlaceholder}
-                                    value={fields.network}
-                                    onChange={set("network")}
-                                />
-                            </label>
-                            <label>
-                                <span>
-                                    {c.link} <em>{c.optional}</em>
-                                </span>
-                                <input
-                                    id="rm-link"
-                                    type="text"
-                                    inputMode="url"
-                                    autoCapitalize="none"
-                                    maxLength={300}
-                                    placeholder="linkedin.com/in/…"
-                                    value={fields.link}
-                                    aria-invalid={linkError || undefined}
-                                    aria-describedby={linkError ? "rm-link-err" : undefined}
+        <>
+            <main className="rm-page">
+                <div className="rm-panel">
+                    <section className="rm-info">
+                        <div className="rm-top">
+                            <a href={c.home} className="rm-back">
+                                <ArrowLeft aria-hidden="true" />
+                                Vybd
+                            </a>
+                            {/* Same menu as the home page: the current code over a native select, so phones open their own picker. */}
+                            <label className="rm-lang" title="Language">
+                                <Globe aria-hidden="true" />
+                                <span>{locale.toUpperCase()}</span>
+                                <select
+                                    aria-label="Language"
+                                    value={locale}
                                     onChange={(e) => {
-                                        set("link")(e);
-                                        if (linkError && (!e.target.value.trim() || normalizeWebsite(e.target.value))) setLinkError(false);
+                                        const next = e.target.value as RainmakerLocale;
+                                        rememberLocale(next);
+                                        track("language_changed", { from: locale, to: next });
+                                        window.location.assign(rainmakerPath(next));
                                     }}
-                                    onBlur={(e) => setLinkError(e.target.value.trim() !== "" && !normalizeWebsite(e.target.value))}
-                                />
-                                {linkError && (
-                                    <small id="rm-link-err" className="rm-field-error" role="alert">
-                                        {LINK_INVALID[locale] ?? LINK_INVALID.en}
-                                    </small>
-                                )}
+                                >
+                                    {LANGS.map((l) => (
+                                        <option key={l.locale} value={l.locale} lang={l.lang}>
+                                            {l.label}
+                                        </option>
+                                    ))}
+                                </select>
                             </label>
-                            <div className="rm-trap" aria-hidden="true">
-                                <input name="website" tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} />
-                            </div>
-                            <button type="submit" className="rm-submit" disabled={status === "sending"}>
-                                {status === "sending" ? c.sending : c.submit}
-                                <ArrowRight aria-hidden="true" strokeWidth={2.25} />
-                            </button>
-                            {status === "failed" && (
-                                <p className="rm-error" role="alert">
-                                    {c.failed} <a href={`mailto:${APPLY_EMAIL}`}>{APPLY_EMAIL}</a>
-                                    {c.end}
-                                </p>
-                            )}
-                            <p className="rm-fine">
-                                {c.fine} <a href={`mailto:${APPLY_EMAIL}`}>{APPLY_EMAIL}</a>
+                        </div>
+                        <p className="rm-label">{c.label}</p>
+                        <h1 className="rm-title">{c.title}</h1>
+                        <p className="rm-sub">{c.sub}</p>
+                        <div className="rm-flags">
+                            {FLAGS.map((code) => (
+                                <img key={code} src={`/images/flags/${code}.svg`} alt={c.flags[code]} width={32} height={32} />
+                            ))}
+                        </div>
+
+                        <h2 className="rm-head">{c.roleHead}</h2>
+                        <ul className="rm-role">
+                            {c.role.map((text, i) => {
+                                const Icon = ROLE_ICONS[i];
+                                return (
+                                    <li key={text}>
+                                        <Icon aria-hidden="true" />
+                                        <span>{text}</span>
+                                    </li>
+                                );
+                            })}
+                        </ul>
+
+                        <h2 className="rm-head">{c.earnHead}</h2>
+                        <ul className="rm-earn">
+                            {c.earn.map(({ title, text }, i) => {
+                                const Icon = EARN_ICONS[i];
+                                return (
+                                    <li key={title}>
+                                        <Icon aria-hidden="true" />
+                                        <h3>{title}</h3>
+                                        <p>{text}</p>
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                        <p className="rm-note">{c.note}</p>
+                    </section>
+
+                    <section className="rm-apply" aria-labelledby="rm-apply-title">
+                        <h2 id="rm-apply-title" className="rm-apply-title">
+                            {c.applyTitle}
+                        </h2>
+                        {status === "sent" ? (
+                            <p className="rm-sent" role="status">
+                                {c.sent} <a href={`mailto:${APPLY_EMAIL}`}>{APPLY_EMAIL}</a>
                                 {c.end}
                             </p>
-                        </form>
-                    )}
-                </section>
-            </div>
-        </main>
+                        ) : (
+                            <form className="rm-form" onSubmit={handleSubmit}>
+                                <RequiredNote locale={locale} />
+                                <label>
+                                    <span>
+                                        {c.name}
+                                        <Req />
+                                    </span>
+                                    <input required autoComplete="name" maxLength={120} value={fields.name} onChange={set("name")} />
+                                </label>
+                                <label>
+                                    <span>
+                                        {c.email}
+                                        <Req />
+                                    </span>
+                                    <input required type="email" autoComplete="email" value={fields.email} onChange={set("email")} />
+                                </label>
+                                <label>
+                                    <span>
+                                        {c.location}
+                                        <Req />
+                                    </span>
+                                    <input required placeholder={c.locationPlaceholder} maxLength={120} value={fields.location} onChange={set("location")} />
+                                </label>
+                                <label>
+                                    <span>
+                                        {c.chat} <em>{c.optional}</em>
+                                    </span>
+                                    <input maxLength={120} value={fields.chat} onChange={set("chat")} />
+                                </label>
+                                <label>
+                                    <span>
+                                        {c.network}
+                                        <Req />
+                                    </span>
+                                    <textarea
+                                        required
+                                        rows={4}
+                                        maxLength={1500}
+                                        placeholder={c.networkPlaceholder}
+                                        value={fields.network}
+                                        onChange={set("network")}
+                                    />
+                                </label>
+                                <label>
+                                    <span>
+                                        {c.link} <em>{c.optional}</em>
+                                    </span>
+                                    <input
+                                        id="rm-link"
+                                        type="text"
+                                        inputMode="url"
+                                        autoCapitalize="none"
+                                        maxLength={300}
+                                        placeholder="linkedin.com/in/…"
+                                        value={fields.link}
+                                        aria-invalid={linkError || undefined}
+                                        aria-describedby={linkError ? "rm-link-err" : undefined}
+                                        onChange={(e) => {
+                                            set("link")(e);
+                                            if (linkError && (!e.target.value.trim() || normalizeWebsite(e.target.value))) setLinkError(false);
+                                        }}
+                                        onBlur={(e) => setLinkError(e.target.value.trim() !== "" && !normalizeWebsite(e.target.value))}
+                                    />
+                                    {linkError && (
+                                        <small id="rm-link-err" className="rm-field-error" role="alert">
+                                            {LINK_INVALID[locale] ?? LINK_INVALID.en}
+                                        </small>
+                                    )}
+                                </label>
+                                <div className="rm-trap" aria-hidden="true">
+                                    <input name="website" tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} />
+                                </div>
+                                <button type="submit" className="rm-submit" disabled={status === "sending"}>
+                                    {status === "sending" ? c.sending : c.submit}
+                                    <ArrowRight aria-hidden="true" strokeWidth={2.25} />
+                                </button>
+                                {status === "failed" && (
+                                    <p className="rm-error" role="alert">
+                                        {c.failed} <a href={`mailto:${APPLY_EMAIL}`}>{APPLY_EMAIL}</a>
+                                        {c.end}
+                                    </p>
+                                )}
+                                <p className="rm-fine">
+                                    {c.fine} <a href={`mailto:${APPLY_EMAIL}`}>{APPLY_EMAIL}</a>
+                                    {c.end}
+                                </p>
+                            </form>
+                        )}
+                    </section>
+                </div>
+            </main>
+            <SiteFooter locale={locale} />
+        </>
     );
 }

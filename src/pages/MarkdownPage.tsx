@@ -1,3 +1,4 @@
+import { SiteFooter } from "@/components/SiteFooter";
 import { useState, useEffect } from "react";
 import { ArrowLeft } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -30,6 +31,7 @@ export default function MarkdownPage({ title, filePath }: MarkdownPageProps) {
   }, [filePath]);
 
   return (
+    <>
     <div style={{ minHeight: "100vh", backgroundColor: "var(--paper)", paddingTop: "4rem" }}>
       <div style={{ maxWidth: "900px", margin: "0 auto", padding: "3rem" }}>
         <button
@@ -70,5 +72,7 @@ export default function MarkdownPage({ title, filePath }: MarkdownPageProps) {
         )}
       </div>
     </div>
+    <SiteFooter />
+    </>
   );
 }

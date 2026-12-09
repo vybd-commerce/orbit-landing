@@ -1,3 +1,4 @@
+import { SiteFooter } from "@/components/SiteFooter";
 import { Suspense, lazy, useEffect, useState, type ReactNode } from "react";
 import { ArrowRight, Bot, Check, Menu, X } from "lucide-react";
 import HandoffChain from "../components/HandoffChain";
@@ -17,7 +18,6 @@ import {
     HERO,
     HOW_IT_STARTS,
     MANAGED_OPS,
-    OPERATOR_LINK,
     OUTCOMES_INTRO,
     PROOF,
     SEO,
@@ -26,7 +26,6 @@ import {
     TEAM_ROLES,
     TESTIMONIALS_SHORT,
     TODO_NGO_APPLY_HREF,
-    TODO_OPERATOR_HREF,
 } from "../data/consultingCopy";
 import { CHAIN_NODES, DEFAULT_LEAK_INDICES } from "../data/handoffChainModel";
 import { useReveal } from "../hooks/useReveal";
@@ -150,7 +149,6 @@ export default function ConsultingPage({ story = "scale" }: { story?: "scale" | 
     }, [story]);
 
     const ngoHref = TODO_NGO_APPLY_HREF ?? CALENDLY_URL;
-    const operatorHref = TODO_OPERATOR_HREF ?? CALENDLY_URL;
 
     return (
         <div className="landing-page lp-theme-dark lp-page-consulting">
@@ -386,41 +384,7 @@ export default function ConsultingPage({ story = "scale" }: { story?: "scale" | 
                 location="consulting_final"
             />
 
-            <footer className="lp-footer" id="footer">
-                <div className="lp-footer-top">
-                    <div className="lp-footer-tagline-group">
-                        <h3 className="lp-footer-tagline">Commerce, Coordinated.</h3>
-                    </div>
-                    <div className="lp-footer-nav">
-                        <div className="lp-footer-col">
-                            <a href="/product">How It Works</a>
-                            <a href="/consulting">Consulting</a>
-                            <a href="/case-studies">Case Studies</a>
-                            <a href="/lab">Lab</a>
-                            <a href={operatorHref}>{OPERATOR_LINK}</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div className="lp-footer-brand">
-                    <div className="lp-footer-orbit-container">
-                        <div className="lp-footer-ellipses lp-footer-ellipses--thin">
-                            <div className="lp-footer-ellipses lp-footer-ellipses--planet"></div>
-                        </div>
-                        <div className="lp-footer-ellipses lp-footer-ellipses--thick"></div>
-                        <span>Vybd</span>
-                    </div>
-                </div>
-
-                <div className="lp-footer-bottom">
-                    <div className="lp-footer-legal">
-                        <a href="/privacy">Privacy</a>
-                    </div>
-                    <div className="lp-footer-legal">
-                        <a href="/terms">Terms</a>
-                    </div>
-                </div>
-            </footer>
+            <SiteFooter />
         </div>
     );
 }

@@ -1,3 +1,4 @@
+import { SiteFooter } from "@/components/SiteFooter";
 import { useEffect, useState } from "react";
 import { Menu, X, Check, Plus, ArrowRight, ArrowLeft, RotateCcw } from "lucide-react";
 import "./LandingPage.css";
@@ -712,8 +713,8 @@ export default function RobotsPage() {
                 </section>
             </main>
 
-            {/* ── Footer ── */}
-            <footer className="rb-footer">
+            {/* ── About this service and its sources (the site footer follows) ── */}
+            <section className="rb-footer" aria-label="About the Foreign Robot Clearinghouse">
                 <div className="rb-footer-inner">
                     <div className="rb-footer-about">
                         <a href="/" className="lp-logo rb-logo">
@@ -737,15 +738,8 @@ export default function RobotsPage() {
                         </ul>
                     </div>
                 </div>
-                <div className="rb-footer-bottom">
-                    <span>A Vybd service</span>
-                    <span>© 2026 Vybd. All rights reserved.</span>
-                    <div className="lp-footer-legal">
-                        <a href="/privacy">Privacy</a>
-                        <a href="/terms">Terms</a>
-                    </div>
-                </div>
-            </footer>
+            </section>
+            <SiteFooter />
         </div>
     );
 }

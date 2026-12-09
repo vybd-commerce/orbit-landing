@@ -1,3 +1,4 @@
+import { SiteFooter } from "@/components/SiteFooter";
 import { useState } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
 import ParticleField from "../components/ParticleField";
@@ -149,42 +150,7 @@ export default function V3LandingPage() {
             <FaqSection sectionNumber="03" />
             <FinalCtaSection />
 
-            <footer className="lp-footer" id="footer">
-                <div className="lp-footer-top">
-                    <div className="lp-footer-tagline-group">
-                        <h3 className="lp-footer-tagline">Commerce, Coordinated.</h3>
-                    </div>
-                    {/* One row rather than three columns: four short links read
-                        as a nav, not as a sitemap. */}
-                    <div className="lp-footer-nav">
-                        <div className="lp-footer-col">
-                            <a href="/product">How It Works</a>
-                            <a href="#functions">Solutions</a>
-                            <a href="/case-studies">Case Studies</a>
-                            <a href="/lab">Lab</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div className="lp-footer-brand">
-                    <div className="lp-footer-orbit-container">
-                        <div className="lp-footer-ellipses lp-footer-ellipses--thin">
-                            <div className="lp-footer-ellipses lp-footer-ellipses--planet"></div>
-                        </div>
-                        <div className="lp-footer-ellipses lp-footer-ellipses--thick"></div>
-                        <span>Vybd</span>
-                    </div>
-                </div>
-
-                <div className="lp-footer-bottom">
-                    <div className="lp-footer-legal">
-                        <a href="/privacy">Privacy</a>
-                    </div>
-                    <div className="lp-footer-legal">
-                        <a href="/terms">Terms</a>
-                    </div>
-                </div>
-            </footer>
+            <SiteFooter />
         </div>
     );
 }

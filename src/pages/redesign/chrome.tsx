@@ -1,7 +1,6 @@
-import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
+import { SiteFooter } from "@/components/SiteFooter";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
-import LanguageSwitcher from "../../components/LanguageSwitcher";
-import TrustpilotWidget from "../../components/TrustpilotWidget";
 import { useLocale, useLocalePath } from "../../i18n/context";
 import { LOCALES, NATIVE_NAMES, isLocalizedPath, type Locale } from "../../i18n/locales";
 import { useChangeLocale } from "../../i18n/useChangeLocale";
@@ -357,153 +356,9 @@ export function RdHeader(props: {
     );
 }
 
-const EMAIL = "hello@vybd.ai";
-
-const FOLLOW: [string, string][] = [
-    ["LinkedIn", "https://www.linkedin.com/company/vybdcommerce"],
-    ["Instagram", "https://www.instagram.com/vybd.ai/"],
-    ["X", "https://x.com/vybdai"],
-];
-
-/* The footer's email copies itself on click, so people can paste it into their
-   own mail app (a mailto: link does nothing for people without one set up). */
-function CopyEmail({ tx }: { tx: (s: string) => string }) {
-    const [state, setState] = useState<"idle" | "ok" | "fail">("idle");
-    const timer = useRef<number | undefined>(undefined);
-    function copy(e: MouseEvent<HTMLButtonElement>) {
-        const btn = e.currentTarget;
-        const done = (ok: boolean) => {
-            setState(ok ? "ok" : "fail");
-            window.clearTimeout(timer.current);
-            timer.current = window.setTimeout(() => setState("idle"), 2200);
-        };
-        const fallback = () => {
-            const span = btn.querySelector("span");
-            if (!span) return done(false);
-            const r = document.createRange();
-            r.selectNodeContents(span);
-            const sel = window.getSelection();
-            sel?.removeAllRanges();
-            sel?.addRange(r);
-            let ok = false;
-            try {
-                ok = document.execCommand("copy");
-            } catch {
-                ok = false;
-            }
-            done(ok);
-        };
-        try {
-            navigator.clipboard.writeText(EMAIL).then(() => done(true), fallback);
-        } catch {
-            fallback();
-        }
-    }
-    return (
-        <button type="button" className={`hf-copy-mail${state === "ok" ? " is-ok" : ""}`} onClick={copy}>
-            <span>{EMAIL}</span>
-            <em aria-live="polite">{tx(state === "ok" ? "Copied" : state === "fail" ? "Select and copy" : "Copy")}</em>
-        </button>
-    );
-}
-
-export function RdFooter({ current }: { current?: "product" | "cases" | "lab" }) {
+/* Every page ends with the same footer as the home page (src/components/SiteFooter). */
+export function RdFooter(props: { current?: "product" | "cases" | "lab" }) {
+    void props;
     const tx = useTx();
-    const explore: [string, string, boolean][] = [
-        ["Enter the US", "/us", false],
-        ["Test Drop", "/test-drop", false],
-        ["Enterprise", "/enterprise", false],
-        ["How it works", "/product", current === "product"],
-        ["Case studies", "/case-studies", current === "cases"],
-        ["Lab", "/lab", current === "lab"],
-    ];
-    return (
-        <footer className="hf-band" style={{ position: "relative" }}>
-            <nav className="hf-cols" aria-label={tx("Footer")}>
-                <div className="hf-col">
-                    <h2 className="hf-head">{tx("Explore")}</h2>
-                    <ul>
-                        {explore.map(([label, href, cur]) => (
-                            <li key={href}>
-                                <RdLink href={href} current={cur}>
-                                    {tx(label)}
-                                </RdLink>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-                <div className="hf-col">
-                    <h2 className="hf-head">{tx("Company")}</h2>
-                    <ul>
-                        <li>
-                            <RdLink href="/essay">{tx("About us")}</RdLink>
-                        </li>
-                        <li>
-                            <RdLink href="/askinkind">{tx("Ask In Kind")}</RdLink>
-                        </li>
-                    </ul>
-                    <h2 className="hf-head hf-head--gap">{tx("Partners")}</h2>
-                    <ul>
-                        <li>
-                            <RdLink href="/ecosystem">{tx("Join the network")}</RdLink>
-                        </li>
-                        <li>
-                            <RdLink href="/rainmaker">{tx("Rainmaker program")}</RdLink>
-                        </li>
-                    </ul>
-                </div>
-                <div className="hf-col">
-                    <h2 className="hf-head">{tx("Follow us")}</h2>
-                    <ul>
-                        {FOLLOW.map(([label, href]) => (
-                            <li key={href}>
-                                <a href={href} target="_blank" rel="noopener noreferrer">
-                                    {label}
-                                </a>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-                <div className="hf-col">
-                    <h2 className="hf-head">{tx("Partnership inquiries")}</h2>
-                    <ul>
-                        <li>
-                            <CopyEmail tx={tx} />
-                        </li>
-                    </ul>
-                    <h2 className="hf-head hf-head--gap">{tx("Press inquiries")}</h2>
-                    <ul>
-                        <li>
-                            <CopyEmail tx={tx} />
-                        </li>
-                    </ul>
-                </div>
-            </nav>
-            <div className="hf-brand" aria-hidden="true">
-                <div className="hf-orbit">
-                    <div className="hf-ring hf-ring--thin">
-                        <div className="hf-planet"></div>
-                    </div>
-                    <div className="hf-ring hf-ring--thick"></div>
-                    <span className="hf-word">Vybd</span>
-                </div>
-            </div>
-            <div className="hf-bottom">
-                <div className="hf-tagline">
-                    <p className="hf-tagline-main">{tx("Commerce, Coordinated.")}</p>
-                    <p className="hf-copy">© 2026 Vybd</p>
-                </div>
-                <div className="hf-trust">
-                    <TrustpilotWidget key={tx.locale} locale={tx.locale} />
-                </div>
-                <div className="hf-legal">
-                    <LanguageSwitcher />
-                    <div className="hf-legal-links">
-                        <RdLink href="/privacy">{tx("Privacy and cookie policy")}</RdLink>
-                        <RdLink href="/terms">{tx("Terms")}</RdLink>
-                    </div>
-                </div>
-            </div>
-        </footer>
-    );
+    return <SiteFooter locale={tx.locale} />;
 }

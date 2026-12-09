@@ -1,3 +1,4 @@
+import { SiteFooter } from "@/components/SiteFooter";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Menu, Plus, X } from "lucide-react";
@@ -277,24 +278,7 @@ export default function V2LandingPage() {
             <FinalCtaSection />
 
             {/* ── Footer ── */}
-            <footer className="lp-footer" id="footer">
-                <div className="lp-footer-brand">
-                    <div className="lp-footer-orbit-container">
-                        <div className="lp-footer-ellipses lp-footer-ellipses--thin">
-                            <div className="lp-footer-ellipses lp-footer-ellipses--planet"></div>
-                        </div>
-                        <div className="lp-footer-ellipses lp-footer-ellipses--thick"></div>
-                        <span>Vybd</span>
-                    </div>
-                </div>
-
-                <div className="lp-footer-bottom">
-                    <div className="lp-footer-legal">
-                        <a href="/privacy">Privacy</a>
-                        <a href="/terms">Terms</a>
-                    </div>
-                </div>
-            </footer>
+            <SiteFooter />
         </div>
     );
 }

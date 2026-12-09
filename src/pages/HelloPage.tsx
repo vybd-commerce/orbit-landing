@@ -6,7 +6,7 @@ import OfferSection from "../components/OfferSection";
 import ProofCollage from "../components/ProofCollage";
 import StatementSection from "../components/StatementSection";
 import TechSection from "../components/TechSection";
-import HelloFooter from "../components/HelloFooter";
+import { SiteFooter } from "@/components/SiteFooter";
 import ContactSection from "../components/ContactSection";
 import LanguageSwitcher from "../components/LanguageSwitcher";
 import SiteMenu from "../components/SiteMenu";
@@ -91,7 +91,7 @@ export default function HelloPage({ complexity = "web" }: { complexity?: "web" |
             <OfferSection />
             <TechSection />
             <ContactSection />
-            <HelloFooter />
+            <SiteFooter />
         </main>
     );
 }

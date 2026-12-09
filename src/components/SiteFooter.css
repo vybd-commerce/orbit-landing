@@ -1,0 +1,245 @@
+/* Site footer (SiteFooter.tsx): a copy of the home page footer's styles
+   (redesign/v2-site/src/common.css, .ft rules) with its own class names, so
+   it looks the same on every page whatever that page's stylesheet does. */
+.vf {
+    --vf-navy: #0b1a33;
+    --vf-on: #eef2f8;
+    --vf-on-2: #aebbd0;
+    --vf-line: rgba(238, 242, 248, 0.18);
+    --vf-mint: #1bb59b;
+    --vf-o: min(1120px, calc(100vw - 32px));
+    position: relative;
+    overflow: hidden;
+    margin: 0;
+    padding-top: clamp(64px, 7vw, 120px);
+    background: var(--vf-navy);
+    color: var(--vf-on);
+    font-family: "Satoshi", "Satoshi Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    text-align: left;
+    -webkit-font-smoothing: antialiased;
+}
+.vf *,
+.vf *::before,
+.vf *::after {
+    box-sizing: border-box;
+}
+.vf p {
+    margin: 0;
+}
+.vf-frame {
+    width: 100%;
+    max-width: 1760px;
+    margin: 0 auto;
+    padding-inline: clamp(16px, 4vw, 72px);
+}
+.vf-cols {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 28px clamp(16px, 2vw, 32px);
+    padding-bottom: clamp(40px, 5vw, 80px);
+    border-bottom: 1px solid var(--vf-line);
+}
+@media (max-width: 1100px) {
+    .vf-cols {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+@media (max-width: 560px) {
+    .vf-cols {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+.vf-h {
+    margin-bottom: 16px !important;
+    font-family: inherit;
+    font-size: clamp(0.72rem, 0.7rem + 0.08vw, 0.8rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--vf-on-2);
+}
+.vf-h.vf-gap {
+    margin-top: 28px !important;
+}
+.vf-cols a {
+    display: block;
+    padding: 5px 0;
+    font-size: clamp(0.86rem, 0.82rem + 0.12vw, 0.95rem);
+    color: var(--vf-on);
+    text-decoration: none;
+    opacity: 0.88;
+}
+.vf-cols a:hover {
+    opacity: 1;
+    color: var(--vf-mint);
+}
+.vf-copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 5px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: clamp(0.86rem, 0.82rem + 0.12vw, 0.95rem);
+    color: var(--vf-on);
+    cursor: pointer;
+    text-align: left;
+}
+.vf-copy span {
+    text-decoration: underline;
+    text-decoration-color: var(--vf-line);
+    text-underline-offset: 4px;
+}
+.vf-copy em {
+    padding: 5px 8px;
+    border: 1px solid var(--vf-line);
+    border-radius: 999px;
+    font-style: normal;
+    font-size: clamp(0.72rem, 0.7rem + 0.08vw, 0.8rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    color: var(--vf-on-2);
+    transition: background 0.2s, color 0.2s;
+}
+.vf-copy:hover span {
+    text-decoration-color: var(--vf-mint);
+}
+.vf-copy:hover em {
+    color: var(--vf-on);
+    border-color: var(--vf-on-2);
+}
+.vf-copy.is-ok em {
+    background: var(--vf-mint);
+    border-color: var(--vf-mint);
+    color: var(--vf-navy);
+}
+.vf-copy:focus-visible,
+.vf a:focus-visible {
+    outline: 2px solid var(--vf-mint);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+.vf-fine {
+    max-width: 110ch;
+    padding-block: 28px;
+    font-size: clamp(0.72rem, 0.7rem + 0.08vw, 0.8rem);
+    line-height: 1.6;
+    color: var(--vf-on-2);
+}
+.vf-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    padding-bottom: 28px;
+    font-size: clamp(0.86rem, 0.82rem + 0.12vw, 0.95rem);
+    color: var(--vf-on-2);
+}
+.vf-tag {
+    color: var(--vf-on);
+    font-weight: 500;
+}
+.vf-legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+}
+.vf-legal a {
+    display: inline-block;
+    padding-block: 10px;
+    color: var(--vf-on-2);
+    text-decoration: none;
+}
+.vf-legal a:hover {
+    color: var(--vf-on);
+}
+/* the wordmark under an orbiting ring */
+.vf-brand {
+    display: flex;
+    justify-content: center;
+    margin-top: clamp(8px, 2vw, 32px);
+}
+.vf-orbit {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: var(--vf-o);
+    height: calc(var(--vf-o) * 0.5625);
+    overflow: hidden;
+}
+.vf-ring {
+    position: absolute;
+    border-style: solid;
+    border-radius: 50%;
+    pointer-events: none;
+}
+.vf-thin {
+    top: calc(var(--vf-o) * 0.0625);
+    left: 0;
+    width: var(--vf-o);
+    height: var(--vf-o);
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.16);
+    animation: vf-orbit 20s linear infinite;
+}
+.vf-thick {
+    top: calc(var(--vf-o) * 0.075);
+    left: calc(var(--vf-o) * 0.0125);
+    width: calc(var(--vf-o) * 0.975);
+    height: calc(var(--vf-o) * 0.975);
+    border-width: 2px;
+    border-color: var(--vf-on) transparent;
+    opacity: 0.22;
+    transform: rotate(-45deg);
+    animation: vf-rock 15s ease-in-out infinite alternate;
+}
+.vf-planet {
+    position: absolute;
+    top: 10%;
+    left: 20%;
+    width: clamp(12px, 1.6vw, 20px);
+    height: clamp(12px, 1.6vw, 20px);
+    border: 2px solid var(--vf-navy);
+    border-radius: 50%;
+    background: var(--vf-mint);
+    box-shadow: 0 0 0 1px var(--vf-mint);
+    transform: translate(-50%, -50%);
+}
+.vf-mark {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 0.27em;
+    font-family: inherit;
+    font-size: calc(var(--vf-o) * 0.27);
+    font-weight: 900;
+    line-height: 0.7;
+    letter-spacing: -0.07em;
+    color: var(--vf-on);
+    user-select: none;
+}
+@keyframes vf-orbit {
+    to {
+        transform: rotate(360deg);
+    }
+}
+@keyframes vf-rock {
+    from {
+        transform: rotate(-45deg);
+    }
+    to {
+        transform: rotate(-135deg);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .vf-ring {
+        animation: none;
+    }
+}
