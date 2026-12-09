@@ -19,7 +19,7 @@ export const LANGUAGES = [
 
 export const FOOTER_GROUPS = [
   { title: 'Products', links: [['/waitlist?from=footer', 'Vybd Plan (early access)'], ['/test-drop', 'Test Drop'], ['/#pricing', 'US Launch'], ['/#pricing', 'US Scale'], ['/enterprise', 'Vybd Enterprise'], ['/#pricing', 'Pricing']] },
-  { title: 'Why Vybd', links: [['/borderless', 'Borderless'], ['/essay', 'The essays'], ['/borderless#open', 'Our promises'], ['/borderless#plan', 'The plan'], ['/borderless#why', 'Where a price goes']] },
+  { title: 'Why Vybd', links: [['/essay', 'What is Vybd']] },
   { title: 'Customers', links: [['/case-studies', 'Case studies'], ['/#calc', 'Profit calculator'], ['/product', 'How the system works']] },
   { title: 'Partners', links: [['/ecosystem', 'Join the network'], ['/ecosystem#who', 'Customs, 3PLs & agencies'], ['/rainmaker', 'Rainmaker program']] },
   { title: 'Company', links: [['/essay', 'About'], ['/lab', 'Lab'], ['/askinkind', 'Ask In Kind'], ['/book', 'Contact']] },
