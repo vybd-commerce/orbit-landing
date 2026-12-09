@@ -129,7 +129,11 @@
         },
         {
             "source": "/essay",
-            "destination": "/essay.html"
+            "destination": "/v2/what-is-vybd.html"
+        },
+        {
+            "source": "/what-is-vybd",
+            "destination": "/v2/what-is-vybd.html"
         },
         {
             "source": "/waitlist",
