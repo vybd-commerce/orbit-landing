@@ -1,15 +1,16 @@
-/* /api/site/rainmaker, /api/site/waitlist, /api/site/book and /api/site/admin (/analytics) in one function.
+/* /api/site/rainmaker, /api/site/waitlist, /api/site/book, /api/site/giveback and /api/site/admin (/analytics) in one function.
    Vercel's Hobby plan deploys at most 12 functions, so these share one; each handler lives in its
    own _*.ts file, which Vercel does not deploy on its own. track and digest stay separate files.
    vercel.json rewrites each URL here with ?fn=<name>. (A [form].ts dynamic route is not reached:
    the site's catch-all rewrite to /index.html wins over it.) */
 import * as admin from "./_admin.js";
 import * as book from "./_book.js";
+import * as giveback from "./_giveback.js";
 import * as rainmaker from "./_rainmaker.js";
 import * as waitlist from "./_waitlist.js";
 
 type Handler = (request: Request) => Promise<Response>;
-const ROUTES: Record<string, { GET?: Handler; POST?: Handler }> = { admin, analytics: admin, book, rainmaker, waitlist };
+const ROUTES: Record<string, { GET?: Handler; POST?: Handler }> = { admin, analytics: admin, book, giveback, rainmaker, waitlist };
 
 /* ?fn= from the rewrite, else the last path segment (Vercel may pass the URL as the visitor sent it). */
 function pick(request: Request, method: "GET" | "POST") {
