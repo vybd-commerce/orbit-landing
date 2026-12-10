@@ -35,15 +35,16 @@ def page(title,desc,body,css,js,out):
     if out=='index.html': foot=foot.replace('href="index.html#','href="#')
     libs=''.join('<script src="%s"></script>'%u for u in LIBS)
     h='<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n<title>%s</title>\n<meta name="description" content="%s">\n<meta name="theme-color" content="#F3F5F1">\n%s<style>\n%s\n%s\n%s\n</style>\n</head>\n<body data-page="%s">\n%s\n%s\n<script>\n%s\n</script>\n<script>\n%s\n</script>\n<script>\n%s\n</script>\n</body>\n</html>\n'%(title,desc,(head(title,desc) if out=='index.html' else ''),r('font.css'),r('common.css'),r(css),('home' if out.startswith('index') else 'social'),r(body).replace('{{FOOTER}}',foot).replace('{{LOGO}}',LOGO).replace('{{MAP}}',open(os.path.join(D,'src','worldmap.txt')).read()).replace('{{ARR}}',ARR).replace('{{LANG}}',LANG).replace('{{ORBIT}}',ORBIT),libs,r('common.js')+'\n'+dicts(title+' '+desc+' '+r(body).replace('{{FOOTER}}',foot)+r(js)+r('common.js')+r('i18n.js'))+'\n'+r('i18n.js'),r('analytics.js'),r(js))
-    PUB={'index.html':'home-v2.html','social-commerce.html':'v2/social-commerce.html','askinkind.html':'v2/askinkind.html','what-is-vybd.html':'v2/what-is-vybd.html'}
+    PUB={'index.html':'home-v2.html','social-commerce.html':'v2/social-commerce.html','askinkind.html':'v2/askinkind.html','what-is-vybd.html':'v2/what-is-vybd.html','give-back.html':'v2/give-back.html'}
     if '--publish' in sys.argv and out in PUB:
         # site paths, so links stay on the host being tested
         p=h.replace('href="https://www.vybd.ai/','href="/').replace('<link rel="canonical" href="/">','<link rel="canonical" href="https://www.vybd.ai/">')
         p=re.sub(r'(hreflang="[^"]+") href="/',r'\1 href="https://www.vybd.ai/',p)
         p=re.sub(r'(?<![\w/])img/(?=[\w-]+\.webp)','/v2/img/',p)
-        p=p.replace('href="social-commerce.html','href="/v2/social-commerce').replace('href="askinkind.html','href="/askinkind').replace('href="what-is-vybd.html','href="/what-is-vybd').replace('href="index.html','href="/').replace('href="./"','href="/"')
+        p=p.replace('href="social-commerce.html','href="/v2/social-commerce').replace('href="askinkind.html','href="/askinkind').replace('href="what-is-vybd.html','href="/what-is-vybd').replace('href="give-back.html','href="/give-back').replace('href="index.html','href="/').replace('href="./"','href="/"')
         pub=os.path.join(D,'..','..','public')
         if out=='what-is-vybd.html': p=p.replace('<link rel="canonical" href="https://www.vybd.ai/">','<link rel="canonical" href="https://www.vybd.ai/what-is-vybd">').replace('content="https://www.vybd.ai/"','content="https://www.vybd.ai/what-is-vybd"')
+        if out=='give-back.html': p=p.replace('<link rel="canonical" href="https://www.vybd.ai/">','<link rel="canonical" href="https://www.vybd.ai/give-back">').replace('content="https://www.vybd.ai/"','content="https://www.vybd.ai/give-back"')
         if out=='askinkind.html': p=p.replace('<link rel="canonical" href="https://www.vybd.ai/">','<link rel="canonical" href="https://www.vybd.ai/askinkind">').replace('content="https://www.vybd.ai/"','content="https://www.vybd.ai/askinkind"')
         open(os.path.join(pub,PUB[out]),'w').write(p)
     os.makedirs(os.path.join(D,'dist'),exist_ok=True)
@@ -52,3 +53,4 @@ page('Vybd | Build your business in America','Vybd is your US operating partner:
 page('Vybd Social-First Ops','Vybd runs inventory, fulfillment, listings and data for brands selling on TikTok Shop, Amazon and DTC. AI agents plus senior operators.','social.html','social.css','social.js','social-commerce.html')
 page('Ask In Kind | Vybd','Ask In Kind is Vybd\'s social impact logistics lab: communities post what they need, companies supply the goods, and everyone sees them arrive. Free for everyone.','askinkind.html','askinkind.css','askinkind.js','askinkind.html')
 page('What is Vybd | The AI-native operations company for consumer brands','Vybd is the AI-native operations company for consumer brands: demand planning, inventory, sourcing and logistics systems built for your brand, and one operator who owns the result.','whatis.html','whatis.css','whatis.js','what-is-vybd.html')
+page('Give back | Vybd','Every brand Vybd brings to the US can opt in to give a share of its US sales to c-lab, automatically and traceably, with no extra admin.','giveback.html','giveback.css','giveback.js','give-back.html')

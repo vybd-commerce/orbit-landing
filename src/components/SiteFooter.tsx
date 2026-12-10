@@ -99,6 +99,7 @@ export function SiteFooter({ locale }: { locale?: string }) {
                         <a href="/essay">{t("About")}</a>
                         <a href="/lab">{t("Lab")}</a>
                         <a href="/askinkind">Ask In Kind</a>
+                        <a href="/give-back">{t("Give back")}</a>
                         <a href="/book">{t("Contact")}</a>
                     </div>
                     <div>

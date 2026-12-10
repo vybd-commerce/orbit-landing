@@ -36,6 +36,10 @@
             "destination": "/v2/askinkind.html"
         },
         {
+            "source": "/give-back",
+            "destination": "/v2/give-back.html"
+        },
+        {
             "source": "/us",
             "destination": "/us-en.html"
         },
