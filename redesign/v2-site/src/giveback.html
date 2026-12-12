@@ -7,9 +7,9 @@
 <header class="gnav" data-loc="nav">
   <div class="frame">
     <a class="lg" href="./" aria-label="Vybd home">{{LOGO}}Vybd</a>
-    <a class="lk" href="#brands">Why give back</a>
     <a class="lk" href="#how">How it works</a>
-    <a class="lk" href="#where">Our partner</a>
+    <a class="lk" href="#record">Tracking</a>
+    <a class="lk" href="#orgs">For organizations</a>
     {{LANG}}
     <a class="btn fill gb-top" href="#join">Join the program</a>
   </div>
@@ -20,41 +20,56 @@
 <section class="gb-hero" data-loc="hero">
   <div class="frame gb-hero-grid">
     <div class="gb-hero-copy">
-      <span class="tag" data-rv>Give back · Grow with purpose</span>
+      <span class="tag" data-rv>Give back · Now launching</span>
       <h1 class="h1" data-split>Every sale can <em>do some good.</em></h1>
-      <p class="lead" data-rv data-delay="350">Vybd helps the brands we bring to the US grow in a way that is authentic and sustainable. We encourage every brand to give back, and we make it simple: a share of each US sale goes to our partner c-lab, set aside automatically from the payout that already runs through Vybd.</p>
-      <div class="links" data-rv data-delay="500"><a class="btn fill" href="#join">Join the program {{ARR}}</a><a class="btn out" href="#how">How it works</a></div>
+      <p class="lead" data-rv data-delay="350">Brands give a share of sales, or products. Approved nonprofits receive what they asked for. Vybd moves the goods and tracks them to the door.</p>
+      <div class="links" data-rv data-delay="500"><a class="btn fill" href="#join" data-kind="brand">Join as a brand {{ARR}}</a><a class="btn out" href="#join" data-kind="nonprofit">Apply as a nonprofit</a></div>
     </div>
-    <figure class="gb-fork card" data-rv aria-label="One sale becomes two outcomes: the order goes to the customer, and a donation goes to c-lab for a better future">
-      <p class="gb-fork-k">Every order, two outcomes</p>
-      <svg viewBox="24 36 572 268" aria-hidden="true">
-        <path id="gbA" class="gb-path" d="M108 170 C 190 170, 210 80, 300 80"/>
-        <path id="gbB" class="gb-path give" d="M108 170 C 190 170, 210 260, 300 260"/>
-        <circle class="gb-pulse" r="7"><animateMotion dur="2.6s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#gbA"/></animateMotion></circle>
-        <circle class="gb-pulse give" r="7"><animateMotion dur="2.6s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#gbB"/></animateMotion></circle>
-        <g class="gb-node start"><circle cx="72" cy="170" r="40"/><text x="72" y="166" text-anchor="middle" class="gb-big">1</text><text x="72" y="188" text-anchor="middle" class="gb-sm">sale</text></g>
-        <g class="gb-node"><circle cx="330" cy="80" r="30"/><path class="gb-ico" d="M317 72 l13 -7 13 7 v16 l-13 7 -13 -7z M317 72 l13 7 13 -7 M330 79 v16"/></g>
-        <g class="gb-node give"><circle cx="330" cy="260" r="30"/><path class="gb-ico" d="M330 274 c-12 -8 -18 -14 -18 -21 a8 8 0 0 1 18 -4 a8 8 0 0 1 18 4 c0 7 -6 13 -18 21z"/></g>
-        <text x="376" y="76" class="gb-lab">The order</text><text x="376" y="102" class="gb-sub">to your customer</text>
-        <text x="376" y="256" class="gb-lab give">The donation</text><text x="376" y="282" class="gb-sub">to c-lab, for a better future</text>
+    <figure class="gb-fork card" data-rv aria-label="A brand gives, Vybd moves and tracks the goods, an organization receives them and confirms they arrived">
+      <p class="gb-fork-k">How a gift moves</p>
+      <svg viewBox="0 0 420 226" aria-hidden="true">
+        <path id="gbR" class="gb-path back" d="M352 84 C 318 22, 102 22, 68 84"/>
+        <path id="gbA" class="gb-path give" d="M98 118 H 170"/>
+        <path id="gbB" class="gb-path give" d="M250 118 H 322"/>
+        <circle class="gb-pulse give" r="6"><animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#gbA"/></animateMotion></circle>
+        <circle class="gb-pulse give" r="6"><animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#gbB"/></animateMotion></circle>
+        <circle class="gb-pulse" r="5"><animateMotion dur="3.6s" repeatCount="indefinite"><mpath href="#gbR"/></animateMotion></circle>
+        <text x="210" y="20" text-anchor="middle" class="gb-sub">Confirmed received</text>
+        <g class="gb-node"><circle cx="60" cy="118" r="34"/><path class="gb-ico" d="M46 110 l14 -8 14 8 v17 l-14 8 -14 -8z M46 110 l14 8 14 -8 M60 118 v17"/></g>
+        <g class="gb-node start"><circle cx="210" cy="118" r="38"/><g transform="translate(190 99) scale(.4)"><path d="M4 4 L36 4 L50 46 Z" fill="#5FD6BF"/><path d="M4 4 L50 46 L38 88 Z" fill="#1BB59B"/><path d="M96 4 L64 4 L50 46 Z" fill="#7E8AA3"/><path d="M96 4 L50 46 L62 88 Z" fill="#B9C2D3"/><path d="M38 88 L50 46 L62 88 Z" fill="#13987F"/></g></g>
+        <g class="gb-node give"><circle cx="360" cy="118" r="34"/><path class="gb-ico" d="M360 133 c-12 -8 -18 -14 -18 -21 a8 8 0 0 1 18 -4 a8 8 0 0 1 18 4 c0 7 -6 13 -18 21z"/></g>
+        <text x="60" y="184" text-anchor="middle" class="gb-lab">Brand</text><text x="60" y="208" text-anchor="middle" class="gb-sub">gives</text>
+        <text x="210" y="184" text-anchor="middle" class="gb-lab">Vybd</text><text x="210" y="208" text-anchor="middle" class="gb-sub">moves and tracks</text>
+        <text x="360" y="184" text-anchor="middle" class="gb-lab give">Nonprofit</text><text x="360" y="208" text-anchor="middle" class="gb-sub">receives</text>
       </svg>
-      <p class="gb-fork-f"><span class="gb-dot" aria-hidden="true"></span>Set aside automatically from your US payout. No extra admin.</p>
     </figure>
   </div>
 </section>
 
-<!-- 2 WHY -->
-<section class="sec" id="brands" data-loc="brands">
+<!-- 2 THREE SIDES -->
+<section class="sec" id="sides" data-loc="sides">
   <div class="frame">
-    <div class="sec-head" data-draw><i class="x"></i><span class="tag">Why we encourage it</span><span class="rule"></span><i class="x"></i></div>
+    <div class="sec-head" data-draw><i class="x"></i><span class="tag">Who does what</span><span class="rule"></span><i class="x"></i></div>
     <div class="cols">
-      <div class="c-hd"><h2 class="h2" data-split>Authentic brands <em>last longer.</em></h2></div>
-      <p class="c-aside body" data-rv>Customers can tell a brand that does good from one that talks about it. We help you be the first kind, from your first US sale.</p>
+      <div class="c-hd"><h2 class="h2" data-split>Three sides, <em>one program.</em></h2></div>
+      <p class="c-aside body" data-rv>It isn't tied to one charity or one cause. Any nonprofit that meets the requirements can take part.</p>
     </div>
     <ul class="gb-get" data-rv="stagger">
-      <li><b>Authentic</b><span>Give what you can prove. Every donation is on your payout statement, so your story is backed by numbers.</span></li>
-      <li><b>Sustainable</b><span>Built into how you operate, not a one-off campaign. It grows as your sales grow.</span></li>
-      <li><b>Easy</b><span>No separate donations to run. It happens inside the operation we already run for you.</span></li>
+      <li><b>Brands give</b><span>A share of US sales, products, or both. You decide how much, and which organizations you support.</span></li>
+      <li><b>Organizations receive</b><span>Approved nonprofits, NGOs and community groups receive items from their own needs list.</span></li>
+      <li><b>Vybd moves and tracks</b><span>We arrange the shipping, follow each item to the recipient and keep the record for both sides.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3 WAYS TO GIVE -->
+<section class="sec" id="give" data-loc="give">
+  <div class="frame">
+    <div class="sec-head" data-draw><i class="x"></i><span class="tag">What brands can give</span><span class="rule"></span><i class="x"></i></div>
+    <h2 class="h2" data-split>Two ways to give. <em>Use one or both.</em></h2>
+    <ul class="gb-ways" data-rv="stagger">
+      <li><b>A share of US sales</b><span>Choose a percentage. We set it aside from the US payout that already runs through Vybd, and it shows on your statement.</span></li>
+      <li><b>Products, including surplus stock</b><span>We already help brands decide what to reorder, discount or hold. Donating is one more option for good stock you can't sell.</span></li>
     </ul>
     <div class="panel gb-karma-panel" data-rv>
       <div class="gb-karma-copy">
@@ -72,53 +87,108 @@
   </div>
 </section>
 
-<!-- 3 HOW -->
+<!-- 4 HOW -->
 <section class="sec" id="how" data-loc="how">
   <div class="frame">
     <div class="sec-head" data-draw><i class="x"></i><span class="tag">How it works</span><span class="rule"></span><i class="x"></i></div>
-    <h2 class="h2" data-split>Three steps. <em>Nobody chases a pledge.</em></h2>
+    <h2 class="h2" data-split>Nothing ships <em>unless someone asked for it.</em></h2>
     <ol class="gb-steps" data-rv="stagger">
-      <li><span class="n">01</span><b>Opt in when you launch.</b><span>When you start with Vybd, you choose what share of your US sales to give. We help you write the story you tell customers about it.</span></li>
-      <li><span class="n">02</span><b>It comes out of the payout.</b><span>US sales payouts already pass through Vybd, so the give-back is set aside before you are paid. No invoices, no transfers to remember.</span></li>
-      <li><span class="n">03</span><b>Everyone can see it.</b><span>You see your give-back on every payout statement, and c-lab sees what arrived from each brand.</span></li>
+      <li><span class="n">01</span><b>Organizations list needs.</b><span>Each one keeps a current list: which items, how many, and where they can receive them.</span></li>
+      <li><span class="n">02</span><b>We match the gift.</b><span>Your products or funds go toward items on a list. If nobody needs it, we don't send it.</span></li>
+      <li><span class="n">03</span><b>We track each item.</b><span>From product to shipment to recipient, in the same operation that ships your orders.</span></li>
+      <li><span class="n">04</span><b>They confirm and report.</b><span>The organization confirms what arrived, then tells us how it was used and how many people it reached.</span></li>
     </ol>
   </div>
 </section>
 
-<!-- 4 PARTNER -->
-<section class="sec" id="where" data-loc="where">
+<!-- 5 THE RECORD -->
+<section class="sec" id="record" data-loc="record">
   <div class="frame">
-    <div class="sec-head" data-draw><i class="x"></i><span class="tag">Our partner</span><span class="rule"></span><i class="x"></i></div>
-    <div class="gb-where">
-      <h2 class="h2" data-split>Every donation goes to <em>c-lab.</em></h2>
-      <div class="gb-where-copy" data-rv>
-        <p class="body">c-lab is our give-back partner. Donations from every brand in the program go to c-lab, which works toward a world where every child has a safe space to play and to develop their talent.</p>
-        <p class="body">Brands that give products, like Karma, can give them directly, delivered by the same operation that ships their orders.</p>
-        <p><a class="more" href="https://www.c-lab.football/">About c-lab ›</a></p>
-      </div>
+    <div class="sec-head" data-draw><i class="x"></i><span class="tag">Tracking and reporting</span><span class="rule"></span><i class="x"></i></div>
+    <div class="cols">
+      <div class="c-hd"><h2 class="h2" data-split>Every gift measured, <em>so you can use it.</em></h2></div>
+      <p class="c-aside body" data-rv>Brands in the program get one record per donation. It holds what you need to talk about it, trace it and account for it.</p>
+    </div>
+    <div class="gb-record">
+      <figure class="gb-stmt card" data-rv aria-label="Example of a donation record">
+        <div class="gb-stmt-h"><span>Donation record</span><span class="gb-ill">Example</span></div>
+        <dl>
+          <div><dt>Items delivered</dt><dd>1,200</dd></div>
+          <div><dt>Value of goods<small>From the brand's own records</small></dt><dd>$4,800</dd></div>
+          <div class="gb-give"><dt>People reached<small>Reported by the organization</small></dt><dd>400</dd></div>
+        </dl>
+        <ol class="gb-trail">
+          <li><b>Product</b><span>Cotton socks, lot 0412</span></li>
+          <li><b>Shipment</b><span>Left the US warehouse May 6</span></li>
+          <li><b>Recipient</b><span>Confirmed by the shelter May 9</span></li>
+        </ol>
+      </figure>
+      <ul class="gb-uses" data-rv="stagger">
+        <li><b>Sustainability messaging</b><span>We help you turn the record into specific claims, like “1,200 pairs of socks delivered to a shelter in May”. Customers can trust that more than “eco-friendly”.</span></li>
+        <li><b>Supply chain traceability</b><span>See where an item came from, how it moved and who received it. When a retailer or customer asks, you have the answer.</span></li>
+        <li><b>Tax records</b><span>Item lists, values and delivery confirmations, ready for your accountant. US companies may get a tax benefit for donating inventory to charities that serve people in need.</span><small>Check with your tax advisor. Vybd does not give tax advice.</small></li>
+      </ul>
     </div>
   </div>
 </section>
 
-<!-- 5 JOIN -->
+<!-- 6 ORGANIZATIONS -->
+<section class="sec" id="orgs" data-loc="orgs">
+  <div class="frame">
+    <div class="sec-head" data-draw><i class="x"></i><span class="tag">For organizations</span><span class="rule"></span><i class="x"></i></div>
+    <div class="gb-where">
+      <div class="gb-where-copy">
+        <h2 class="h2" data-split>Tell us <em>what you need.</em></h2>
+        <p class="body" data-rv>Shelters, schools, clinics, relief groups: if you serve people in need, you can apply, in the US or abroad.</p>
+        <p class="body" data-rv>For deliveries outside the US, freight and customs can cost more than the goods. We combine shipments, or buy locally where we can.</p>
+        <p data-rv><a class="btn fill" href="#join" data-kind="nonprofit">Apply as a nonprofit {{ARR}}</a></p>
+      </div>
+      <div class="gb-reqs card" data-rv>
+        <h3>What we ask for</h3>
+        <ul>
+          <li><b>Verified charity status</b><span>Your registration, in the country where you work.</span></li>
+          <li><b>Room to receive</b><span>A place and a person to accept deliveries.</span></li>
+          <li><b>A current needs list</b><span>We only ship against it, so keep it up to date.</span></li>
+          <li><b>A report back</b><span>What arrived, how it was used and how many people it reached.</span></li>
+        </ul>
+      </div>
+    </div>
+    <!-- Organizations in the program. Add each name once it has agreed in writing, then remove "hidden". -->
+    <div class="gb-orgs" hidden><p class="tag">Organizations in the program</p><ul></ul></div>
+  </div>
+</section>
+
+<!-- 7 JOIN -->
 <section class="final" id="join" data-loc="join">
   <div class="frame">
     <div class="panel navy final-panel gb-join">
       <div class="gb-join-copy">
         <span class="tag" data-rv>Join the program</span>
-        <h2 class="h1" data-split>Grow in the US. <em>Give back as you go.</em></h2>
-        <p class="lead" data-rv>Tell us about your brand. We'll get back to you within two working days.</p>
+        <h2 class="h1" data-split>Give it, or <em>put it to use.</em></h2>
+        <p class="lead" data-rv>Tell us which side you're on. We'll get back to you within two working days.</p>
       </div>
       <form class="gb-form" id="gbform" novalidate data-rv>
+        <fieldset class="gb-kind full"><legend>I'm joining as</legend>
+          <label><input type="radio" name="kind" value="brand" checked><span>A brand</span></label>
+          <label><input type="radio" name="kind" value="nonprofit"><span>A nonprofit</span></label>
+        </fieldset>
         <p class="gb-req"><span class="req" aria-hidden="true">*</span> Required</p>
         <label><span>Your name<span class="req" aria-hidden="true">*</span></span><input name="name" required autocomplete="name" maxlength="120"></label>
         <label><span>Work email<span class="req" aria-hidden="true">*</span></span><input name="email" type="email" required autocomplete="email" maxlength="254"></label>
-        <label><span>Brand<span class="req" aria-hidden="true">*</span></span><input name="brand" required autocomplete="organization" maxlength="120"></label>
-        <label><span>Brand website<span class="req" aria-hidden="true">*</span></span><input name="site" required inputmode="url" autocapitalize="none" autocomplete="url" maxlength="300" placeholder="yourbrand.com"><small class="gb-err" id="gb-site-err" hidden>Enter your brand's website, like yourbrand.com.</small></label>
-        <label><span>Share of US sales you'd give</span><select name="share"><option value="">Not sure yet</option><option value="1%">1%</option><option value="2%">2%</option><option value="3%">3%</option><option value="5%">5%</option><option value="products">Products, not a share</option></select></label>
-        <label class="full"><span>How does your brand give back today?</span><textarea name="today" rows="3" maxlength="1500" placeholder="For example: one pair donated for every pair sold"></textarea></label>
+        <label><span><span data-for="brand">Brand</span><span data-for="nonprofit" hidden>Organization</span><span class="req" aria-hidden="true">*</span></span><input name="brand" required autocomplete="organization" maxlength="120"></label>
+        <label><span>Website<span class="req" aria-hidden="true">*</span></span><input name="site" required inputmode="url" autocapitalize="none" autocomplete="url" maxlength="300"><small class="gb-err" id="gb-site-err" hidden>Enter a website, like example.com.</small></label>
+
+        <label data-for="brand"><span>What would you give?</span><select name="give"><option value="">Not sure yet</option><option value="sales">A share of US sales</option><option value="products">Products or surplus stock</option><option value="both">Both</option></select></label>
+        <label data-for="brand" data-share hidden><span>Share of US sales you'd give</span><select name="share"><option value="">Not sure yet</option><option value="1%">1%</option><option value="2%">2%</option><option value="3%">3%</option><option value="5%">5%</option></select></label>
+        <label data-for="brand" class="full"><span>How does your brand give back today?</span><textarea name="today" rows="3" maxlength="1500" placeholder="For example: one pair donated for every pair sold"></textarea></label>
+
+        <label data-for="nonprofit" hidden><span>Country<span class="req" aria-hidden="true">*</span></span><input name="country" autocomplete="country-name" maxlength="80"></label>
+        <label data-for="nonprofit" hidden><span>Charity registration number</span><input name="charity_id" maxlength="80" placeholder="In the US, your EIN"></label>
+        <label data-for="nonprofit" hidden class="full"><span>What do you need most?<span class="req" aria-hidden="true">*</span></span><textarea name="needs" rows="3" maxlength="1500" placeholder="For example: 200 winter coats, adult sizes"></textarea></label>
+        <label data-for="nonprofit" hidden class="full"><span>Can you receive deliveries?</span><select name="can_receive"><option value="">Choose one</option><option value="pallets">Yes, including pallets</option><option value="parcels">Small parcels only</option><option value="not_yet">Not yet</option></select></label>
+
         <input class="gb-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div class="full gb-actions"><button class="btn mint" type="submit">Join the give-back program {{ARR}}</button><p class="gb-status" role="status" aria-live="polite"></p></div>
+        <div class="full gb-actions"><button class="btn mint" type="submit"><span data-for="brand">Join as a brand</span><span data-for="nonprofit" hidden>Apply as a nonprofit</span> {{ARR}}</button><p class="gb-status" role="status" aria-live="polite"></p></div>
       </form>
     </div>
   </div>

@@ -20,6 +20,7 @@ These files are written for AI assistants. Pick the briefing that matches the pe
 - [Case studies](https://www.vybd.ai/case-studies): six brands Vybd took to the US.
 - [Lab](https://www.vybd.ai/lab): Brand Brain, the shared memory Vybd is building.
 - [Ecosystem](https://www.vybd.ai/ecosystem): sign-up for US market-entry partners.
+- [Give back](https://www.vybd.ai/give-back): launching program. Brands give a share of US sales or surplus products, approved nonprofits receive items from their needs list, and Vybd moves and tracks them. Sign-up for both.
 - [Book a call](https://www.vybd.ai/book)
 
 ## Contact

@@ -1,4 +1,4 @@
-/* ===== GIVE BACK (/give-back): the c-lab give-back proposal ===== */
+/* ===== GIVE BACK (/give-back): brands give, nonprofits receive, Vybd moves and tracks ===== */
 .gb-hero{padding-block:clamp(40px,6vw,112px) clamp(48px,6vw,104px)}
 .gb-hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(36px,4vw,72px);align-items:center}
 .gb-hero-copy{display:flex;flex-direction:column;gap:clamp(18px,1.8vw,28px)}
@@ -7,7 +7,7 @@
 .gb-hero-copy .links{display:flex;flex-wrap:wrap;gap:10px}
 @media (min-width:1024px){.gb-hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
 
-/* the payout statement: the one place the give-back actually happens */
+/* the example donation record */
 .gb-stmt{margin:0;padding:clamp(20px,2.2vw,32px);box-shadow:0 40px 80px -48px rgba(11,26,51,.45)}
 .gb-stmt-h{display:flex;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:2px solid var(--ink);font:600 var(--fs-xs)/1 var(--sans);letter-spacing:.12em;text-transform:uppercase}
 .gb-ill{color:var(--ink-3);font-weight:500}
@@ -19,18 +19,13 @@
 .gb-stmt .gb-give{margin-inline:-12px;padding-inline:12px;border-radius:10px;border-bottom-color:transparent;background:var(--mint-soft)}
 .gb-stmt .gb-give dt{color:var(--mint-ink);font-weight:600}
 .gb-stmt .gb-give dd{color:var(--mint-ink)}
-.gb-stmt .gb-net{border-bottom:0}
-.gb-stmt .gb-net dt{color:var(--ink);font-weight:600}
-.gb-stmt .gb-net dd{font-size:1.25em;font-weight:800;letter-spacing:-.02em}
-.gb-stmt-f{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;font-size:var(--fs-sm);color:var(--ink-3)}
-.gb-dot{flex:none;width:8px;height:8px;margin-top:.45em;border-radius:50%;background:var(--mint-d)}
 
-/* steps, brand benefits, c-lab benefits */
-.gb-steps,.gb-clab{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:clamp(12px,1.2vw,20px);margin-top:clamp(28px,3.4vw,56px)}
-.gb-steps li,.gb-clab li{display:flex;flex-direction:column;gap:10px;padding:clamp(22px,2vw,32px);border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
-.gb-steps .n,.gb-clab .n{font:600 var(--fs-xs)/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mint-ink)}
-.gb-steps b,.gb-clab b{font:700 var(--fs-h3)/1.2 var(--sans);letter-spacing:-.02em;margin-top:clamp(10px,1.4vw,24px)}
-.gb-steps li>span:last-child,.gb-clab li>span:last-child{color:var(--ink-2)}
+/* steps, three sides */
+.gb-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:clamp(12px,1.2vw,20px);margin-top:clamp(28px,3.4vw,56px)}
+.gb-steps li{display:flex;flex-direction:column;gap:10px;padding:clamp(22px,2vw,32px);border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+.gb-steps .n{font:600 var(--fs-xs)/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mint-ink)}
+.gb-steps b{font:700 var(--fs-h3)/1.2 var(--sans);letter-spacing:-.02em;margin-top:clamp(10px,1.4vw,24px)}
+.gb-steps li>span:last-child{color:var(--ink-2)}
 .gb-get{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1px;margin-top:clamp(28px,3.4vw,56px);background:var(--line-2);border:1px solid var(--line-2);border-radius:var(--r);overflow:hidden}
 .gb-get li{display:flex;flex-direction:column;gap:12px;padding:clamp(22px,2vw,32px);background:var(--paper)}
 .gb-get b{font:700 var(--fs-h3)/1.2 var(--sans);letter-spacing:-.02em}
@@ -52,14 +47,11 @@
 .gb-pair.give i:nth-child(3){background:var(--mint)}
 .gb-eq{font:800 clamp(2rem,1.4rem + 2vw,3.2rem)/1 var(--sans);color:var(--mint-ink)}
 
-.gb-final{min-height:clamp(380px,34vw,620px)}
-.gb-final .links{display:flex;flex-wrap:wrap;gap:10px}
 .gnav .gb-top{display:inline-flex}
 @media (max-width:1080px){.gnav .gb-top{display:inline-flex}}
 @media (max-width:520px){.gnav .gb-top{padding-inline:.9em}}
 
 /* brands section: Karma sits under the section heading */
-.gb-karma .gb-karma-panel{margin-top:clamp(28px,3.4vw,56px)}
 .gb-karma-h{margin:0;font:700 clamp(1.8rem,1.2rem + 2vw,3.2rem)/1.06 var(--sans);letter-spacing:-.035em}
 .gb-karma-h em{font-style:normal;font-weight:300;color:var(--ink-3)}
 .gb-get{margin-top:clamp(20px,2vw,32px)}
@@ -97,7 +89,7 @@
 .final-panel.gb-join{min-height:0;justify-content:start;align-content:start}
 @media (max-width:640px){.final-panel.gb-join{padding-top:clamp(28px,7vw,48px)}}
 
-/* hero: one sale, two outcomes (the order and the donation) */
+/* hero: brand, Vybd, nonprofit, and the confirmation that comes back */
 .gb-fork{margin:0;padding:clamp(20px,2.2vw,32px);box-shadow:0 40px 80px -48px rgba(11,26,51,.45)}
 .gb-fork-k{margin:0 0 8px;font:600 var(--fs-xs)/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
 .gb-fork svg{display:block;width:100%;height:auto;overflow:visible}
@@ -110,12 +102,56 @@
 .gb-node.give circle{fill:var(--mint-soft);stroke:var(--mint-d)}
 .gb-ico{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .gb-node.give .gb-ico{fill:var(--mint-d);stroke:var(--mint-d)}
-.gb-big{font:800 34px/1 var(--sans);fill:var(--on-navy,#EEF2F8)}
-.gb-sm{font:500 14px/1 var(--sans);fill:var(--on-navy-2,#AEBBD0);letter-spacing:.06em}
-.gb-lab{font:700 24px/1 var(--sans);fill:var(--ink);letter-spacing:-.01em}
+.gb-lab{font:700 20px/1 var(--sans);fill:var(--ink);letter-spacing:-.01em}
 .gb-lab.give{fill:var(--mint-ink)}
-.gb-sub{font:400 16px/1 var(--sans);fill:var(--ink-3)}
-.gb-fork-f{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;font-size:var(--fs-sm);color:var(--ink-3)}
+.gb-sub{font:400 15px/1 var(--sans);fill:var(--ink-3)}
 @media (prefers-reduced-motion:reduce){.gb-pulse{display:none}}
 .gb-get{margin-top:clamp(28px,3.4vw,56px)}
-#brands .gb-karma-panel{margin-top:clamp(16px,1.6vw,24px)}
+#give .gb-karma-panel{margin-top:clamp(16px,1.6vw,24px)}
+
+/* two ways to give */
+.gb-ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(12px,1.2vw,20px);margin-top:clamp(28px,3.4vw,56px)}
+.gb-ways li{display:flex;flex-direction:column;gap:12px;padding:clamp(22px,2.4vw,40px);border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+.gb-ways b{font:700 var(--fs-h3)/1.2 var(--sans);letter-spacing:-.02em}
+.gb-ways span{max-width:52ch;color:var(--ink-2)}
+
+/* the record and what it is for */
+.gb-record{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vw,72px);align-items:start;margin-top:clamp(28px,3.4vw,56px)}
+@media (min-width:1024px){.gb-record{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.gb-trail{display:grid;margin:22px 0 0;padding:0;list-style:none}
+.gb-trail li{position:relative;display:flex;flex-wrap:wrap;gap:2px 12px;padding:0 0 18px 26px}
+.gb-trail li:last-child{padding-bottom:0}
+.gb-trail li::before{content:"";position:absolute;left:0;top:.4em;width:11px;height:11px;border-radius:50%;background:var(--mint-d)}
+.gb-trail li:not(:last-child)::after{content:"";position:absolute;left:5px;top:calc(.4em + 14px);bottom:-.2em;width:1px;background:var(--line-3)}
+.gb-trail b{min-width:6em;font-weight:600}
+.gb-trail span{color:var(--ink-2)}
+@media (max-width:600px){.gb-trail li{flex-direction:column}}
+.gb-uses{display:grid;margin:0;padding:0;list-style:none}
+.gb-uses li{display:flex;flex-direction:column;gap:10px;padding:clamp(20px,2vw,30px) 0;border-top:1px solid var(--line-2)}
+.gb-uses li:last-child{border-bottom:1px solid var(--line-2)}
+.gb-uses b{font:700 var(--fs-h3)/1.2 var(--sans);letter-spacing:-.02em}
+.gb-uses span{max-width:58ch;color:var(--ink-2)}
+.gb-uses small{font-size:var(--fs-sm);color:var(--ink-3)}
+
+/* organizations: what we ask for */
+.gb-where-copy .btn{margin-top:8px}
+.gb-reqs{padding:clamp(22px,2.4vw,40px)}
+.gb-reqs h3{margin:0 0 8px;font:700 var(--fs-h3)/1.2 var(--sans);letter-spacing:-.02em}
+.gb-reqs ul{margin:0;padding:0;list-style:none}
+.gb-reqs li{display:flex;flex-direction:column;gap:4px;padding:16px 0;border-top:1px solid var(--line-2)}
+.gb-reqs li:first-child{border-top:0}
+.gb-reqs li:last-child{padding-bottom:0}
+.gb-reqs b{font-weight:600}
+.gb-reqs span{color:var(--ink-2)}
+.gb-orgs{margin-top:clamp(28px,3.4vw,56px)}
+.gb-orgs ul{display:flex;flex-wrap:wrap;gap:10px 28px;margin:16px 0 0;padding:0;list-style:none;font-weight:600}
+
+/* form: the brand / nonprofit switch */
+.gb-form [hidden]{display:none}
+.gb-kind{display:flex;flex-wrap:wrap;gap:10px;min-width:0;margin:0;padding:0;border:0}
+.gb-kind legend{padding:0;margin-bottom:10px;font:500 var(--fs-sm)/1.2 var(--sans);color:var(--on-navy)}
+.gb-form .gb-kind label{position:relative;flex:1 1 120px}
+.gb-form .gb-kind input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
+.gb-form .gb-kind label>span{display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px 16px;border:1px solid var(--line-n2);border-radius:999px;font-weight:600;text-align:center}
+.gb-kind input:checked+span{border-color:var(--mint);background:rgba(27,181,155,.16)}
+.gb-kind input:focus-visible+span{outline:2px solid var(--mint);outline-offset:2px}
