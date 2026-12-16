@@ -30,6 +30,15 @@ export const PAGES: Record<string, PageMeta & { name: string }> = {
         image: "/og-us-v2.png",
         imageAlt: "Vybd. The US is ready for your brand.",
     },
+    "/vybd": {
+        name: "vybd",
+        title: "Vybd | Your day-to-day operations, run for you",
+        description:
+            "Stock, suppliers, orders, shipping, systems and accounts. One senior operator, your systems run for you, a company brain and AI teammates. Vybd runs it and owns the outcome.",
+        ogTitle: "Your day-to-day operations, run for you.",
+        image: "/og-us-v2.png",
+        imageAlt: "Vybd. Your day-to-day operations, run for you.",
+    },
     "/enterprise": {
         name: "enterprise",
         title: "AI operations for $50M+ CPG brands | Vybd",
@@ -82,9 +91,9 @@ export const PAGES: Record<string, PageMeta & { name: string }> = {
     },
     "/ecosystem": {
         name: "ecosystem",
-        title: "Join the Vybd Ecosystem | US market-entry partners",
-        description: "Customs brokers, freight and 3PLs, agencies, distributors and other US market-entry partners: join the Vybd ecosystem and get found by brands coming to the US.",
-        ogTitle: "Grow with the brands coming to America.",
+        title: "Vybd Ecosystem | Refer brands, get referred, 2% both ways",
+        description: "3PLs, packaging suppliers, market-entry consultants and other partners: refer brands to Vybd and earn 2%, and get brands referred to you on the same terms. Join in 2 minutes.",
+        ogTitle: "Send us brands. We'll send you ours.",
         image: "/og-us-v2.png",
         imageAlt: "Vybd. The US is ready for your brand.",
     },

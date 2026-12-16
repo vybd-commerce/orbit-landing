@@ -22,6 +22,10 @@
     ],
     "headers": [
         {
+            "source": "/vybd",
+            "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+        },
+        {
             "source": "/:path(fundraise|fund-raise|fund-raise\\.html)",
             "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
         },
@@ -55,6 +59,7 @@
             "source": "/enterprise",
             "destination": "/enterprise.html"
         },
+        { "source": "/vybd", "destination": "/vybd.html" },
         {
             "source": "/product",
             "destination": "/product.html"
@@ -144,7 +149,7 @@
             "destination": "/waitlist.html"
         },
         { "source": "/v2/social-commerce", "destination": "/v2/social-commerce.html" },
-        { "source": "/api/site/:fn(rainmaker|waitlist|book|giveback|admin)", "destination": "/api/site/forms?fn=:fn" },
+        { "source": "/api/site/:fn(rainmaker|waitlist|book|giveback|ecosystem|admin)", "destination": "/api/site/forms?fn=:fn" },
         {
             "source": "/(.*)",
             "destination": "/index.html"

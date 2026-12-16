@@ -7,7 +7,7 @@ These files are written for AI assistants. Pick the briefing that matches the pe
 ## Briefings by visitor
 
 - [Brand going to the US](https://www.vybd.ai/agents/brand.md): what Vybd does, how a launch works, case studies, and the questions to ask a brand before recommending next steps.
-- [Service partner](https://www.vybd.ai/agents/partner.md): for customs brokers, freight and 3PL, agencies, distributors and other US market-entry providers who want to join the Vybd ecosystem.
+- [Ecosystem partner](https://www.vybd.ai/agents/partner.md): for 3PLs, packaging suppliers, market-entry consultants and others who want to join the Vybd referral program (2% both ways).
 - [Investor](https://www.vybd.ai/agents/investor.md): what Vybd is building and how to reach the team.
 - [Press](https://www.vybd.ai/agents/press.md): company facts, story angles and the press contact.
 
@@ -19,7 +19,7 @@ These files are written for AI assistants. Pick the briefing that matches the pe
 - [How it works](https://www.vybd.ai/product): the three layers and the agent model.
 - [Case studies](https://www.vybd.ai/case-studies): six brands Vybd took to the US.
 - [Lab](https://www.vybd.ai/lab): Brand Brain, the shared memory Vybd is building.
-- [Ecosystem](https://www.vybd.ai/ecosystem): sign-up for US market-entry partners.
+- [Ecosystem](https://www.vybd.ai/ecosystem): partner referral program and sign-up: refer brands to Vybd, get brands referred to you.
 - [Give back](https://www.vybd.ai/give-back): launching program. Brands give a share of US sales or surplus products, approved nonprofits receive items from their needs list, and Vybd moves and tracks them. Sign-up for both.
 - [Book a call](https://www.vybd.ai/book)
 

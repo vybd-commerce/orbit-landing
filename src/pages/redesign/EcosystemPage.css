@@ -145,3 +145,31 @@
     font-weight: 500;
     color: #b3390a;
 }
+
+/* logo wall section (wall styles live in EcoWall.css) */
+.rd-eco .eco-wallsec .ew-wall{margin-top:24px}
+
+/* two ways in */
+.rd-eco .eco-ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:48px}
+@media (max-width:860px){.rd-eco .eco-ways{grid-template-columns:minmax(0,1fr)}}
+.rd-eco .eco-ways .eco-chips{margin-top:20px}
+.rd-eco .eco-ways .eco-chips li{padding:8px 14px;font-size:14px}
+
+/* referral terms */
+.rd-eco .eco-terms{display:grid;gap:8px;max-width:720px;margin:24px 0 0;padding:0 0 0 20px;font-size:15px;line-height:1.5;color:var(--ink-3)}
+
+/* logo picker in the form */
+.rd-eco .eco-logo{display:flex;gap:18px;align-items:center;padding:16px;border-radius:18px;background:var(--paper)}
+.rd-eco .eco-logo-box{flex:0 0 88px;height:88px;display:grid;place-items:center;border-radius:24px;background:#FFFFFF;box-shadow:0 0 0 1px var(--line);overflow:hidden;color:var(--ink-3);font-size:13px}
+.rd-eco .eco-logo-box img{width:72%;height:72%;object-fit:contain}
+.rd-eco .eco-logo-label{margin:0 0 4px;font-size:14px;font-weight:500}
+.rd-eco .eco-upload{position:relative;display:inline-flex!important;min-height:40px;margin-top:10px;padding:0 18px;font-size:15px;cursor:pointer;background:#FFFFFF}
+.rd-eco .eco-upload input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.rd-eco .eco-upload:focus-within{outline:3px solid var(--mint);outline-offset:2px}
+.rd-eco .eco-linkbtn{margin:10px 0 0 12px;padding:0;border:0;background:none;font:inherit;font-size:14px;color:var(--ink-3);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.rd-eco .eco-check{display:flex!important;align-items:center;gap:10px!important;font-size:15px}
+.rd-eco .eco-check input{width:18px;height:18px;min-height:0!important;accent-color:var(--mint);margin:0}
+.rd-eco .eco-check span{font-weight:400!important}
+.rd-eco .eco-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.rd-eco .eco-form .btn[disabled]{opacity:.6;cursor:wait}
+.rd-eco .eco-sent p{margin:0}.rd-eco .eco-sent p+p{margin-top:12px}
