@@ -16,6 +16,7 @@ import HelloPage from "./pages/HelloPage";
 import BookPage from "./pages/BookPage";
 import BookThanksPage from "./pages/BookThanksPage";
 import RobotsPage from "./pages/RobotsPage";
+import RobotsCesPage from "./pages/RobotsCesPage";
 import LocaleScope from "./i18n/LocaleScope";
 import { LOCALES, localePath, type Locale } from "./i18n/locales";
 
@@ -79,6 +80,7 @@ function App() {
         <Route path="/enterprise" element={<Rd locale="en"><RdEnterprisePage /></Rd>} />
         {/* Foreign Robot Clearinghouse: FCC Covered List and Section 232 guide. English only for now. */}
         <Route path="/robots" element={<RobotsPage />} />
+        <Route path="/robots/ces" element={<RobotsCesPage />} />
         {/* Vybd Plan sign-up, until the product's own is live. English only for now. */}
         <Route path="/signup" element={<Rd locale="en"><RdSignupPage /></Rd>} />
         {/* The root before the redesign, kept reachable while it settles */}

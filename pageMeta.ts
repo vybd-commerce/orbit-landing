@@ -80,6 +80,15 @@ export const PAGES: Record<string, PageMeta & { name: string }> = {
         image: "/og-robots.jpg",
         imageAlt: "A white quadruped robot beside an open wooden shipping crate in a warehouse",
     },
+    "/robots/ces": {
+        name: "robots-ces",
+        title: "US Robot Readiness Check by Vybd | CES 2027",
+        description:
+            "A free report on one robot: whether FCC rules block it from the US, why, and what to do next. Every finding cites its source, and a person reviews every report.",
+        ogTitle: "Can your robot sell in the US?",
+        image: "/og-robots.jpg",
+        imageAlt: "A white quadruped robot beside an open wooden shipping crate in a warehouse",
+    },
     "/ecosystem": {
         name: "ecosystem",
         title: "Join the Vybd Ecosystem | US market-entry partners",
