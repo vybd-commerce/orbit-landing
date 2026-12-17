@@ -89,6 +89,10 @@
             "destination": "/robots.html"
         },
         {
+            "source": "/robots/ces",
+            "destination": "/robots-ces.html"
+        },
+        {
             "source": "/ecosystem",
             "destination": "/ecosystem.html"
         },
