@@ -287,3 +287,16 @@
         flex-direction: column;
     }
 }
+
+/* Robots as a service */
+.ces-page .ces-raas {
+    list-style: none;
+    padding: 0;
+    margin: 24px 0 28px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+}
+.ces-page .ces-raas li {
+    font-weight: 500;
+}

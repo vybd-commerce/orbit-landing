@@ -10,6 +10,9 @@ import "./RobotsCesPage.css";
    data-products/us-fcc-wireless/records/rules.yaml. Update both together. */
 
 const BOOK_URL = "https://www.vybd.ai/book";
+const RAAS_URL = "/ecosystem#robots";
+
+const RAAS_PARTNERS = ["Integrators who install", "Technicians who service", "Financiers who lease", "Sites that run pilots"];
 const DISCLAIMER = "Preliminary assessment for planning purposes only. Not legal advice.";
 
 const STEPS = [
@@ -116,6 +119,7 @@ export default function RobotsCesPage() {
         { href: "#how", label: "How it works" },
         { href: "#checks", label: "What we check" },
         { href: "#sample", label: "Sample report" },
+        { href: "#raas", label: "Robots as a service" },
         { href: "/robots", label: "The rules" },
     ];
 
@@ -157,6 +161,7 @@ export default function RobotsCesPage() {
                 </header>
                 <div className="rb-announce">
                     CES 2027, Las Vegas: get a free readiness report for one robot. <a href="#sample">See a sample</a>
+                    {" · "}Join robots as a service for a free US market report. <a href="#raas">How</a>
                 </div>
             </div>
 
@@ -315,6 +320,32 @@ export default function RobotsCesPage() {
                             <span>Rules current as of the report date. Every finding links to its source.</span>
                         </footer>
                     </article>
+                </section>
+
+                {/* ── Robots as a service ── */}
+                <section id="raas" className="rb-section">
+                    <p className="rb-eyebrow">Robots as a service</p>
+                    <h2 className="rb-h2">
+                        Sign up for robots as a service.<br />
+                        <span className="rb-muted">Get a free US market report.</span>
+                    </h2>
+                    <p className="ces-hero-zh" lang="zh">加入机器人即服务网络，免费获得一份美国市场报告。</p>
+                    <p className="rb-lead">
+                        US customers want robots without a big upfront bill. We're building the network that gets them
+                        there, starting at CES 2027: robot makers, plus the US partners who put robots to work. Sign up and
+                        we'll send you a free report on the US market for your robot.
+                    </p>
+                    <ul className="ces-raas">
+                        {RAAS_PARTNERS.map((p) => (
+                            <li key={p} className="rb-card">{p}</li>
+                        ))}
+                    </ul>
+                    <div className="rb-hero-cta">
+                        <a className="lp-btn lp-btn-accent" href={RAAS_URL}>
+                            Sign up for robots as a service <ArrowRight size={16} />
+                        </a>
+                    </div>
+                    <p className="ces-cite">Leasing covers only models cleared for US sale.</p>
                 </section>
 
                 {/* ── CTA ── */}
