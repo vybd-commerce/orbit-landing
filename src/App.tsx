@@ -32,6 +32,7 @@ const RdLabPage = lazy(() => import("./pages/redesign/LabPage"));
 const RdCaseStudiesPage = lazy(() => import("./pages/redesign/CaseStudiesPage"));
 const RdCaseStudyPage = lazy(() => import("./pages/redesign/CaseStudyPage"));
 const RdEcosystemPage = lazy(() => import("./pages/redesign/EcosystemPage"));
+const RdOperationsPage = lazy(() => import("./pages/redesign/OperationsPage"));
 const RdEnterprisePage = lazy(() => import("./pages/redesign/EnterprisePage"));
 const RdSignupPage = lazy(() => import("./pages/redesign/SignupPage"));
 
@@ -77,6 +78,9 @@ function App() {
         <Route path="/ecosystem" element={<Rd locale="en"><RdEcosystemPage /></Rd>} />
         {/* For established US brands: operations, data and agents. English only for now. */}
         <Route path="/enterprise" element={<Rd locale="en"><RdEnterprisePage /></Rd>} />
+        {/* "Your day-to-day operations, run for you": new landing page, working URL. English only. */}
+        {/* The same offer told as the owner's questions, with the fee. Not linked from the menu yet; noindex. English only. */}
+        <Route path="/operations" element={<Rd locale="en"><RdOperationsPage /></Rd>} />
         {/* Foreign Robot Clearinghouse: FCC Covered List and Section 232 guide. English only for now. */}
         <Route path="/robots" element={<RobotsPage />} />
         {/* Vybd Plan sign-up, until the product's own is live. English only for now. */}
