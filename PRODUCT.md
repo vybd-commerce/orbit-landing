@@ -31,6 +31,7 @@ Visitors evaluate Vybd before a sales call. They read pricing, use the profit ca
   | Maker abroad, wants to test | /test-drop | Test Drop: $3,000 + 15% of US sales, up to 500 units | Book a Test Drop intro (/book?for=drop) |
   | Maker abroad or new brand, ready | /us | US Launch: $20,000 once | Plan my launch (/book?for=launch) |
   | Already selling in the US, under $50M | /us#pricing | US Scale: from $3,000/mo + 12% of US sales | Talk to us about US Scale (/book?for=scale) |
+  | Product company with proven demand, any market | /operations (unlisted, noindex) | Day-to-day operations run by Vybd: 23% of net sales at $500K a year, 18% at $1M, 6–8% at $10M, indicative. **Differs from US Scale; settle before linking it publicly** | Book a call (/book) |
   | $50M+ operator | /enterprise | Vybd Enterprise: custom | Talk to an operator (/book?for=enterprise) |
   | Service partner (broker, 3PL, agency) | /ecosystem | Network listing | Join the network |
   | Local rep outside the US | /rainmaker | Commission / share | Apply |

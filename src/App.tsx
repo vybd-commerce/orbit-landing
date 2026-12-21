@@ -35,6 +35,7 @@ const RdCaseStudyPage = lazy(() => import("./pages/redesign/CaseStudyPage"));
 const RdEcosystemPage = lazy(() => import("./pages/redesign/EcosystemPage"));
 const EcoWallPage = lazy(() => import("./pages/redesign/EcoWall"));
 const RdVybdPage = lazy(() => import("./pages/redesign/VybdPage"));
+const RdOperationsPage = lazy(() => import("./pages/redesign/OperationsPage"));
 const RdEnterprisePage = lazy(() => import("./pages/redesign/EnterprisePage"));
 const RdSignupPage = lazy(() => import("./pages/redesign/SignupPage"));
 
@@ -84,6 +85,8 @@ function App() {
         <Route path="/enterprise" element={<Rd locale="en"><RdEnterprisePage /></Rd>} />
         {/* "Your day-to-day operations, run for you": new landing page, working URL. English only. */}
         <Route path="/vybd" element={<Rd locale="en"><RdVybdPage /></Rd>} />
+        {/* The same offer told as the owner's questions, with the fee. For comparison with /vybd; noindex. English only. */}
+        <Route path="/operations" element={<Rd locale="en"><RdOperationsPage /></Rd>} />
         {/* Foreign Robot Clearinghouse: FCC Covered List and Section 232 guide. English only for now. */}
         <Route path="/robots" element={<RobotsPage />} />
         <Route path="/robots/ces" element={<RobotsCesPage />} />

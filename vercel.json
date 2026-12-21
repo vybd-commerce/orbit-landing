@@ -16,11 +16,15 @@
             "permanent": true
         },
         { "source": "/v2", "destination": "/", "permanent": false },
-        { "source": "/:locale(zh|ko|ja|fr|es)/:page(enterprise|ecosystem|signup|robots|test-drop|essay|waitlist|borderless)", "destination": "/:locale", "permanent": false },
+        { "source": "/:locale(zh|ko|ja|fr|es)/:page(enterprise|operations|ecosystem|signup|robots|test-drop|essay|waitlist|borderless)", "destination": "/:locale", "permanent": false },
         { "source": "/fund-raise", "destination": "/fundraise", "permanent": true },
         { "source": "/ask-in-kind", "destination": "/askinkind", "permanent": false }
     ],
     "headers": [
+        {
+            "source": "/operations",
+            "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+        },
         {
             "source": "/vybd",
             "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
@@ -60,6 +64,7 @@
             "destination": "/enterprise.html"
         },
         { "source": "/vybd", "destination": "/vybd.html" },
+        { "source": "/operations", "destination": "/operations.html" },
         {
             "source": "/product",
             "destination": "/product.html"
