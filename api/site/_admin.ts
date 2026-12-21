@@ -111,6 +111,27 @@ async function bookRequests(days: number) {
     }
 }
 
+/* Ecosystem partners and their invites (migrations 008 and 009); null until those are applied. */
+async function ecosystem() {
+    try {
+        const [partners, invites] = (await Promise.all([
+            sql`select p.id, p.company, p.email, p.phone, p.country, p.status, p.agreement_signed_at, p.created_at, r.company as referrer,
+                       (select count(*) from vybd_ecosystem_invites i where i.partner_id = p.id)::int as invited,
+                       (select count(*) from vybd_ecosystem_partners x where x.referred_by = p.id)::int as brought
+                from vybd_ecosystem_partners p left join vybd_ecosystem_partners r on r.id = p.referred_by
+                order by p.created_at desc limit 300`,
+            sql`select i.email, i.company, i.created_at, p.company as inviter, j.company as joined, j.status as joined_status
+                from vybd_ecosystem_invites i join vybd_ecosystem_partners p on p.id = i.partner_id
+                left join vybd_ecosystem_partners j on j.id = i.joined_id order by i.created_at desc limit 300`,
+        ])) as Row[][];
+        return { partners, invites };
+    } catch {
+        return null;
+    }
+}
+
+const ecoStage = (s: unknown) => (s === "approved" ? "Joined" : s === "hidden" ? "Declined" : s ? "Pending review" : "Invited");
+
 export async function GET(request: Request) {
     const expected = secret();
     if (!(await hasSession(request, COOKIE, expected, LABEL))) return loginPage();
@@ -118,7 +139,7 @@ export async function GET(request: Request) {
     const url = new URL(request.url);
     const asked = Number(url.searchParams.get("days"));
     const days = (RANGES as readonly number[]).includes(asked) ? asked : 30;
-    const requests = await bookRequests(days);
+    const [requests, eco] = await Promise.all([bookRequests(days), ecosystem()]);
 
     if (url.searchParams.get("format") === "csv") {
         const cols = ["email", "site", "revenue", "message", "route", "lang", "created_at"];
@@ -205,6 +226,23 @@ ${requests.map((r) => `<tr><td><a href="mailto:${esc(r.email)}">${esc(r.email)}<
 <td class="nowrap">${esc(REVENUE_LABEL[r.revenue as keyof typeof REVENUE_LABEL] ?? r.revenue)}</td><td style="min-width:240px">${esc(r.message ?? "")}</td><td>${esc(r.route ?? "")}</td>
 <td>${esc(r.lang ?? "")}</td><td class="nowrap muted">${esc(stamp(r.created_at))}</td></tr>`).join("") ||
         `<tr><td colspan="7" class="muted">No requests in this range.</td></tr>`}
+</tbody></table></div>`}
+
+<h2>Ecosystem partners</h2>
+${eco === null
+    ? `<p class="muted">The ecosystem tables aren't there yet: apply db/migrations/008 and 009.</p>`
+    : `<p class="muted">Review and approve from the link in each Discord message. A logo goes on the wall once the partner is approved and the agreement is signed.</p>
+<div class="wrap"><table><thead><tr><th>Company</th><th>Contact</th><th>Based in</th><th>Status</th><th>Referred by</th><th class="num">Invited</th><th class="num">Brought in</th><th>Joined (ET)</th></tr></thead><tbody>
+${eco.partners.map((r) => `<tr><td>${esc(r.company)}</td><td><a href="mailto:${esc(r.email)}">${esc(r.email)}</a><br><span class="muted">${esc(r.phone ?? "")}</span></td>
+<td>${esc(r.country ?? "")}</td><td class="nowrap">${esc(r.status === "approved" ? (r.agreement_signed_at ? "On the wall" : "Approved, no agreement yet") : r.status === "hidden" ? "Hidden" : "Pending review")}</td>
+<td>${esc(r.referrer ?? "")}</td><td class="num">${fmt(r.invited)}</td><td class="num">${fmt(r.brought)}</td><td class="nowrap muted">${esc(stamp(r.created_at))}</td></tr>`).join("") ||
+        `<tr><td colspan="8" class="muted">No partners yet.</td></tr>`}
+</tbody></table></div>
+<h2>Ecosystem invites</h2>
+<div class="wrap"><table><thead><tr><th>Invited by</th><th>Invitee</th><th>Stage</th><th>When (ET)</th></tr></thead><tbody>
+${eco.invites.map((r) => `<tr><td>${esc(r.inviter)}</td><td>${esc(r.joined ?? r.company ?? "")} <span class="muted">${esc(r.email)}</span></td>
+<td class="nowrap">${esc(ecoStage(r.joined_status))}</td><td class="nowrap muted">${esc(stamp(r.created_at))}</td></tr>`).join("") ||
+        `<tr><td colspan="4" class="muted">No invites yet.</td></tr>`}
 </tbody></table></div>`}`;
 
     return page("vybd.ai analytics", html);

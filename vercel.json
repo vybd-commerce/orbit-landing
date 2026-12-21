@@ -30,6 +30,10 @@
             "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
         },
         {
+            "source": "/ecosystem/partner",
+            "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }, { "key": "Referrer-Policy", "value": "no-referrer" }]
+        },
+        {
             "source": "/v2/:path*",
             "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
         }
@@ -92,10 +96,8 @@
             "source": "/robots/ces",
             "destination": "/robots-ces.html"
         },
-        {
-            "source": "/ecosystem",
-            "destination": "/ecosystem.html"
-        },
+        { "source": "/ecosystem/partner", "destination": "/v2/ecosystem-partner.html" },
+        { "source": "/ecosystem", "destination": "/v2/ecosystem.html" },
         {
             "source": "/rainmaker",
             "destination": "/rainmaker.html"

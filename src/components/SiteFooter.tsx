@@ -90,7 +90,7 @@ export function SiteFooter({ locale }: { locale?: string }) {
                     </div>
                     <div>
                         <p className="vf-h">{t("Partners")}</p>
-                        <a href="/ecosystem">{t("Join the network")}</a>
+                        <a href="/ecosystem">{t("Vybd Ecosystem")}</a>
                         <a href="/ecosystem#who">{t("Customs, 3PLs & agencies")}</a>
                         <a href="/rainmaker">{t("Rainmaker program")}</a>
                     </div>
