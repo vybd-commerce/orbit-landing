@@ -1,0 +1,18 @@
+/* ===== NONPROFIT SIGN-UP (/give-back/join): builds on giveback.css ===== */
+.ngo-now{margin:0;padding:clamp(20px,2.2vw,32px);box-shadow:0 40px 80px -48px rgba(11,26,51,.45)}
+.ngo-now ul{margin:0;padding:0;list-style:none}
+.ngo-now li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:16px 0;border-top:1px solid var(--line-2)}
+.ngo-now li:first-child{border-top:0}
+.ngo-now li:last-child{padding-bottom:0}
+.ngo-now b{font:700 var(--fs-h3)/1.2 var(--sans);letter-spacing:-.02em}
+.ngo-now small{align-self:center;font:600 var(--fs-xs)/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mint-ink)}
+.ngo-now span{grid-column:1/-1;color:var(--ink-2)}
+.ngo-cost{margin-top:clamp(12px,1.6vw,24px);padding:clamp(18px,2vw,28px);border-radius:var(--r);background:var(--mint-soft);border:1px solid var(--mint-soft-2)}
+.ngo-cost h3{margin:0 0 8px;font:700 var(--fs-h3)/1.2 var(--sans);letter-spacing:-.02em}
+.ngo-cost .body{margin:0}
+.ngo-tax{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;min-width:0;margin:0;padding:0;border:0}
+.ngo-tax legend{flex-basis:100%;padding:0;margin-bottom:8px;font:500 var(--fs-sm)/1.2 var(--sans);color:var(--on-navy)}
+.gb-form .ngo-tax label{flex-direction:row;align-items:center;gap:10px}
+.gb-form .ngo-tax input{width:22px;height:22px;min-height:0;padding:0;accent-color:var(--mint)}
+.gb-form .ngo-tax label>span{font-size:var(--fs-base,1rem)}
+.gb-form [hidden]{display:none}
