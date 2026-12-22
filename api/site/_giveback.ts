@@ -1,6 +1,6 @@
 /* POST /api/site/giveback
    Body: { kind?, name, email, brand, site, lang?, website? } plus, for a brand, { give?, share?, today? }
-   or, for a nonprofit, { country, city, about, needs, site?, phone?, people?, charity_id?, can_receive?, fcra?, tax?, source? }.
+   or, for a nonprofit, { country, city, about, selection, needs, site?, phone?, people?, charity_id?, can_receive?, fcra?, tax?, source? }.
    No `kind` means a brand. `brand` is the organization's name when kind is "nonprofit".
    Brands sign up on /give-back; nonprofits apply on /give-back/join (source "join"). A nonprofit's website is
    optional; in India, FCRA status is required.
@@ -32,13 +32,15 @@ export async function POST(request: Request) {
     if (!email || !EMAIL.test(email)) return json({ ok: false, field: "email", error: "Enter a valid email address." }, 400);
     const kind = oneOf(body.kind, KINDS) ?? "brand";
     const nonprofit = kind === "nonprofit";
+    const source = oneOf(body.source, SOURCES) ?? "give-back";
     const country = nonprofit ? clean(body.country, 80) : null;
     const needs = nonprofit ? clean(body.needs, 1500) : null;
     const city = nonprofit ? clean(body.city, 80) : null;
     const about = nonprofit ? clean(body.about, 1500) : null;
+    const selection = nonprofit ? clean(body.selection, 1500) : null;
     const india = nonprofit && !!country && INDIA.test(country);
     const fcra = india ? oneOf(body.fcra, FCRA) : null;
-    if (!name || !brand || (!nonprofit && !rawSite) || (nonprofit && (!country || !city || !about || !needs)) || (india && !fcra))
+    if (!name || !brand || (!nonprofit && !rawSite) || (nonprofit && (!country || !city || !about || !needs || (source === "join" && !selection))) || (india && !fcra))
         return json({ ok: false, error: "Please fill in every required field." }, 400);
     // A brand must give a website; a nonprofit may leave it empty.
     const site = rawSite ? normalizeWebsite(rawSite) : null;
@@ -46,7 +48,6 @@ export async function POST(request: Request) {
     const phone = nonprofit ? clean(body.phone, 40) : null;
     const people = nonprofit ? clean(body.people, 40) : null;
     const tax = india && Array.isArray(body.tax) ? TAX.filter((t) => (body.tax as unknown[]).includes(t)).join(",") || null : null;
-    const source = oneOf(body.source, SOURCES) ?? "give-back";
     const give = nonprofit ? null : oneOf(body.give, GIVES);
     const share = nonprofit ? null : oneOf(body.share, SHARES);
     const today = nonprofit ? null : clean(body.today, 1500);
@@ -57,9 +58,9 @@ export async function POST(request: Request) {
     try {
         await sql`
             insert into vybd_giveback_signups (kind, name, email, brand, site, give, share, today, country, charity_id, needs, can_receive, lang,
-                phone, city, about, people, fcra, tax_status, source)
+                phone, city, about, people, fcra, tax_status, source, selection)
             values (${kind}, ${name}, ${email}, ${brand}, ${site}, ${give}, ${share}, ${today}, ${country}, ${charityId}, ${needs}, ${canReceive}, ${lang},
-                ${phone}, ${city}, ${about}, ${people}, ${fcra}, ${tax}, ${source})`;
+                ${phone}, ${city}, ${about}, ${people}, ${fcra}, ${tax}, ${source}, ${selection})`;
     } catch (err) {
         console.error("give-back sign-up failed", err);
         return json({ ok: false, error: "Something broke on our side. Please try again in a minute." }, 500);
@@ -70,6 +71,7 @@ export async function POST(request: Request) {
               `Country: ${country}, ${city}`,
               `Phone: ${phone ?? "-"}`,
               `What they do: ${about}`,
+              `How they choose recipients: ${selection ?? "-"}`,
               `People served a month: ${people ?? "-"}`,
               `Registration number: ${charityId ?? "-"}`,
               ...(india ? [`FCRA: ${fcra}`, `12A / 80G: ${tax ?? "neither"}`] : []),

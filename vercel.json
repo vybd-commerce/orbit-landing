@@ -139,7 +139,8 @@
         { "source": "/v2/social-commerce", "destination": "/v2/social-commerce.html" },
         { "source": "/give-back", "destination": "/v2/give-back.html" },
         { "source": "/give-back/join", "destination": "/v2/give-back-join.html" },
-        { "source": "/api/site/:fn(rainmaker|waitlist|book|giveback|admin)", "destination": "/api/site/forms?fn=:fn" },
+        { "source": "/give-back/mou", "destination": "/v2/give-back-mou.html" },
+        { "source": "/api/site/:fn(rainmaker|waitlist|book|giveback|mou|admin)", "destination": "/api/site/forms?fn=:fn" },
         {
             "source": "/(.*)",
             "destination": "/index.html"

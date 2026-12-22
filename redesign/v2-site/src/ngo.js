@@ -24,7 +24,7 @@
   function say(msg,cls){st.textContent=t(msg);st.className='gb-status'+(cls?' '+cls:'')}
   f.addEventListener('submit',function(e){
     e.preventDefault();
-    var need=['name','email','brand','country','city','about','needs'].concat(india()?['fcra']:[]),miss=need.filter(function(k){return !E[k].value.trim()});
+    var need=['name','email','brand','country','city','about','selection','needs'].concat(india()?['fcra']:[]),miss=need.filter(function(k){return !E[k].value.trim()});
     need.forEach(function(n){E[n].setAttribute('aria-invalid',miss.indexOf(n)>-1?'true':'false')});
     if(miss.length){say('Please fill in every required field.','bad');E[miss[0]].focus();return}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(E.email.value.trim())){E.email.setAttribute('aria-invalid','true');say('Enter a valid email address.','bad');E.email.focus();return}
@@ -32,7 +32,7 @@
     var v=function(n){return E[n].value.trim()};
     var tax=[].slice.call(f.querySelectorAll('input[name="tax"]:checked')).map(function(i){return i.value});
     var data={kind:'nonprofit',source:'join',name:v('name'),email:v('email'),phone:v('phone'),brand:v('brand'),site:site(v('site'))||'',
-      country:v('country'),city:v('city'),people:v('people'),about:v('about'),charity_id:v('charity_id'),needs:v('needs'),can_receive:E.can_receive.value,
+      country:v('country'),city:v('city'),people:v('people'),about:v('about'),selection:v('selection'),charity_id:v('charity_id'),needs:v('needs'),can_receive:E.can_receive.value,
       lang:V.lang||'en',website:E.website.value};
     if(india()){data.fcra=E.fcra.value;data.tax=tax}
     say('Sending…');

@@ -16,3 +16,7 @@
 .gb-form .ngo-tax input{width:22px;height:22px;min-height:0;padding:0;accent-color:var(--mint)}
 .gb-form .ngo-tax label>span{font-size:var(--fs-base,1rem)}
 .gb-form [hidden]{display:none}
+.ngo-mou{margin:16px 0 0}
+.gb-join-copy .lead a{color:var(--mint)}
+.gb-steps a{color:var(--mint-ink)}
+#how .gb-steps{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
