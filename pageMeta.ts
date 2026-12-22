@@ -30,6 +30,15 @@ export const PAGES: Record<string, PageMeta & { name: string }> = {
         image: "/og-us-v2.png",
         imageAlt: "Vybd. The US is ready for your brand.",
     },
+    "/operations": {
+        name: "operations",
+        title: "Your day-to-day operations, run for you | Vybd",
+        description:
+            "One senior operator runs your stock, suppliers, orders, shipping, systems and accounts, and owns the outcome. See who does it, what it costs and what you keep.",
+        ogTitle: "Your day-to-day operations, run for you.",
+        image: "/og-us-v2.png",
+        imageAlt: "Vybd. The US is ready for your brand.",
+    },
     "/enterprise": {
         name: "enterprise",
         title: "AI operations for $50M+ CPG brands | Vybd",
