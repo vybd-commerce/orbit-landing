@@ -1,0 +1,14 @@
+/* ===== /founders: the self-use version for brands under $10M ===== */
+.fo-hero{padding-block:clamp(12px,1.2vw,20px) 0}
+.fo-grid{display:grid;border-radius:clamp(22px,2.2vw,40px);overflow:hidden}
+.fo-t{font:800 clamp(2.7rem,1.2rem + 4.6vw,6rem)/.98 var(--sans);letter-spacing:-.045em;text-wrap:balance}
+.fo-you,.fo-we{display:flex;flex-direction:column;justify-content:space-between;gap:clamp(28px,4vw,64px);padding:clamp(26px,3.6vw,64px)}
+.fo-you{background:var(--mint-soft-2);scroll-margin-top:calc(var(--nav-h) + 12px)}
+.fo-b{display:grid;gap:clamp(20px,2vw,32px)}.fo-b .lead{max-width:34ch}
+.fo-b .op-status{color:var(--ink-2)}.fo-b .op-status.ok{color:var(--mint-ink)}.fo-b .op-status.bad{color:#A93A25}
+.fo-w li{display:flex;justify-content:space-between;gap:20px;padding-block:16px;border-top:1px solid var(--line-n2);font-size:var(--fs-lead)}
+.fo-w b{font-weight:600}.fo-w span{text-align:right;color:var(--on-navy-2)}
+.fo-ex{padding-top:12px;font-size:var(--fs-sm);color:var(--on-navy-2)}
+.fo-how-grid{display:grid;gap:clamp(32px,5vw,96px)}
+.fo-how .body{margin-top:clamp(16px,1.6vw,24px);max-width:48ch}
+@media (min-width:1024px){.fo-grid{grid-template-columns:1fr 1fr;min-height:min(calc(100svh - 96px),860px)}.fo-how-grid{grid-template-columns:1fr 1fr;align-items:center}}

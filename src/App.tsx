@@ -46,7 +46,8 @@ function Rd({ locale, children }: { locale: Locale; children: ReactNode }) {
 
 /* In production "/" is home-v2.html (redesign/v2-site, see middleware.ts), a separate page.
    Client-side links to "/" land here, so reload to pick it up, keeping any
-   #anchor (/#start, /#compare). Other locales and dev keep the SPA home. */
+   #anchor. /us and /<locale> are us-v2.html in production; the routes below for
+   them only show in dev. */
 function EnRoot({ children }: { children: ReactNode }) {
   if (import.meta.env.PROD) {
     window.location.replace("/" + window.location.hash);

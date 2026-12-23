@@ -52,7 +52,7 @@ export default function HomePage() {
                     }
                     text={null}
                     button="Find your route"
-                    href="/us#start"
+                    href="/us#who"
                 />
             </div>
 

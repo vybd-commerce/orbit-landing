@@ -32,7 +32,13 @@ Nav/footer are repeated on every page — listed once under **Global**.
 
 ---
 
-## `/` — Landing Page (Mock)
+## `/` — Home (since December 2026)
+
+Copy lives in `redesign/v2-site/src/ops.html`. Headline: **Keep more of what you sell.** The self-use page for smaller brands is at `/founders` (`founders.html` in the same folder). The US-entry page is at `/us` (`redesign/v2-site/src/home.html`).
+
+---
+
+## Earlier landing page (Mock), no longer at `/`
 *(src/pages/MockLandingPage.tsx — live at `/`. Old landing page moved to `/mock`, not `/` — route note below.)*
 
 > Route swap: `/` now renders `MockLandingPage`. The previous landing page (documented in prior version of this file — US-market-entry positioning) moved to `/mock`, kept for reference. Positioning has changed from "US market entry" to "AI agents for e-commerce operations."

@@ -138,10 +138,10 @@ export function NextSteps() {
                     </ul>
                 </article>
                 <aside className="of-alt">
-                    <small className="ent-k">Under $50M, running on 3PLs?</small>
-                    <p>US Scale starts at $3K a month plus 12% of US sales, with the same agents and an operator on your account.</p>
-                    <RdLink className="btn btn-text" href="/us#pricing">
-                        See US Scale
+                    <small className="ent-k">$10M to $50M, running on 3PLs?</small>
+                    <p>A senior operator joins your team with the same agents, and brings your supply chain costs down.</p>
+                    <RdLink className="btn btn-text" href="/?lang=en">
+                        See Vybd Operations
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                             <path d="M5 12h14M13 6l6 6-6 6" />
                         </svg>
@@ -183,7 +183,7 @@ const FAQ: [string, string][] = [
     ],
     [
         "How is pricing set?",
-        "Enterprise pricing is custom, based on the systems, sites and workflows in scope. The audit gives you a costed plan with expected payback before you sign. Brands under $50M running on 3PLs can start on US Scale from $3K a month plus 12% of US sales.",
+        "Enterprise pricing is custom, based on the systems, sites and workflows in scope. The audit gives you a costed plan with expected payback before you sign. For brands from $10M to $50M running on 3PLs, a senior operator joins your team for a share of net sales: see the home page.",
     ],
 ];
 

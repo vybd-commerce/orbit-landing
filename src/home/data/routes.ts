@@ -16,7 +16,7 @@ export const ROUTES: Route[] = [
     title: 'Sell in the US without moving there.',
     body: 'We handle research, compliance, freight, customs, the US warehouse and your listings.',
     offer: 'Test Drop from $3,000 · US Launch $20,000',
-    cta: { href: '/#who', label: 'Plan my US launch' },
+    cta: { href: '/us#who', label: 'Plan my US launch' },
     aside: { href: '/test-drop', label: 'Not sure yet? Test with one drop' },
   },
   {
@@ -24,7 +24,7 @@ export const ROUTES: Route[] = [
     title: 'Make it cost less to run.',
     body: 'Our agents and an operator run inventory, purchase orders, deductions and reporting with you.',
     offer: 'US Scale from $3K/mo + 12% of US sales',
-    cta: { href: '/#pricing', label: 'See US Scale' },
+    cta: { href: '/us#pricing', label: 'See US Scale' },
     aside: { href: '/book?for=scale', label: 'Or talk to an operator' },
   },
   {

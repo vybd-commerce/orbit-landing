@@ -29,7 +29,7 @@ export const PLANS: Plan[] = [
     aside: { href: '/test-drop', label: 'Not ready? Start with a $3,000 Test Drop' },
   },
   {
-    name: 'US Scale', price: 'From $3K/mo + 12%', desc: 'For brands already selling in the US who want it to cost less.',
+    name: 'US Scale', price: 'From $3K/mo + 12%', desc: 'For brands under $10M already selling in the US who want it to cost less.',
     icon: 'chain', iconBg: '#E8F7F3', iconFg: '#17A088',
     features: [{ text: 'Inventory & purchasing' }, { text: 'Landed cost per SKU' }, { text: 'Deductions & invoice reconciliation' }, { text: 'Partner scoring' }, { text: 'A senior operator' }],
     cta: { href: '/us#pricing', label: 'See US Scale', style: 'fill' },

@@ -7,11 +7,12 @@ import { clean, json, notifyDiscord, oneOf, readJson, sql } from "../oc/_lib.js"
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 /* Keys of book.bands in src/i18n/messages/en.ts. */
-export const REVENUE = ["pre", "lt100k", "to1m", "to10m", "over10m"] as const;
-export const REVENUE_LABEL: Record<(typeof REVENUE)[number], string> = {
-    pre: "Not selling yet", lt100k: "Under $100k", to1m: "$100k to $1M", to10m: "$1M to $10M", over10m: "Over $10M",
+export const REVENUE = ["pre", "lt100k", "to1m", "to10m", "to50m", "over50m"] as const;
+/* over10m: requests from before the $10M to $50M split. */
+export const REVENUE_LABEL: Record<(typeof REVENUE)[number] | "over10m", string> = {
+    pre: "Not selling yet", lt100k: "Under $100k", to1m: "$100k to $1M", to10m: "$1M to $10M", to50m: "$10M to $50M", over50m: "Over $50M", over10m: "Over $10M",
 };
-const ROUTES = ["launch", "drop", "scale", "enterprise", "partner"] as const;
+const ROUTES = ["launch", "drop", "scale", "operations", "enterprise", "partner"] as const;
 const LANGS = ["en", "zh", "ko", "ja", "fr", "es"] as const;
 
 export async function POST(request: Request) {

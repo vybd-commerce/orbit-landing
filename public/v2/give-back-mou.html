@@ -652,10 +652,10 @@ body .ft-word{font-weight:900}
 <footer class="ft navy" data-loc="footer">
   <div class="frame">
     <nav class="ft-cols" aria-label="Footer">
-      <div><p class="fh">Products</p><a href="/#tier-plan">Vybd Plan (early access)</a><a href="/#tier-drop">Test Drop</a><a href="/#tier-launch">US Launch</a><a href="/#tier-scale">US Scale</a><a href="/#enterprise">Vybd Enterprise</a><a href="/#pricing">Pricing</a></div>
+      <div><p class="fh">Products</p><a href="/">Vybd Operations</a><a href="/us#tier-plan">Vybd Plan (early access)</a><a href="/us#tier-drop">Test Drop</a><a href="/us#tier-launch">US Launch</a><a href="/us#tier-scale">US Scale</a><a href="/us#enterprise">Vybd Enterprise</a><a href="/us#pricing">Pricing</a></div>
       <div><p class="fh">Partnership &amp; press</p><button type="button" class="copy-mail" data-copy="hello@vybd.ai"><span>hello@vybd.ai</span><em aria-live="polite">Copy</em></button></div>
-      <div><p class="fh">Customers</p><a href="/#stories">Case studies</a><a href="/v2/social-commerce">Social-first brands</a><a href="/#calc">Profit calculator</a><a href="/product">How the system works</a></div>
-      <div><p class="fh">Partners</p><a href="/ecosystem">Join the network</a><a href="/ecosystem#who">Customs, 3PLs &amp; agencies</a><a href="/rainmaker">Rainmaker program</a></div>
+      <div><p class="fh">Customers</p><a href="/us#stories">Case studies</a><a href="/v2/social-commerce">Social-first brands</a><a href="/us#calc">Profit calculator</a><a href="/product">How the system works</a></div>
+      <div><p class="fh">Partners</p><a href="/ecosystem">Vybd Ecosystem</a><a href="/ecosystem#who">Customs, 3PLs &amp; agencies</a><a href="/rainmaker">Rainmaker program</a></div>
       <div><p class="fh">Company</p><a href="/essay">About</a><a href="/lab">Lab</a><a href="/askinkind">Ask In Kind</a><a href="/give-back">Give back</a><a href="/book">Contact</a></div>
       <div><p class="fh">Follow us</p><a href="https://www.linkedin.com/company/vybdcommerce" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://www.instagram.com/vybd.ai/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://x.com/vybdai" target="_blank" rel="noopener noreferrer">X</a></div>
     </nav>
@@ -813,7 +813,7 @@ window.VYBD_I18N={};
   function cookie(n){var m=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'));return m&&m[1]}
   var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
   /* language: ?lang=xx (previews), then the URL (/fr is the French home), then the site's vybd_lang cookie */
-  var path=(location.pathname.match(/^\/(zh|ko|ja|fr|es)\/?$/)||[])[1];
+  var path=(location.pathname.match(/^\/(zh|ko|ja|fr|es)(?:\/us)?\/?$/)||[])[1];
   var loc=[q,path,cookie('vybd_lang')].filter(function(x){return LOCALES.indexOf(x)>-1})[0]||'en';
   var dict=(window.VYBD_I18N||{})[loc]||null;
   if(loc!=='en'&&!dict)loc='en';
@@ -844,10 +844,11 @@ window.VYBD_I18N={};
     var c=s.value;if(c===loc)return;
     try{document.cookie='vybd_lang='+c+'; path=/; max-age=31536000; samesite=lax'}catch(err){}
     if(V.track)V.track('Language Change',{from:loc,to:c});
-    /* on the site the home has one URL per language (/, /fr, ...); other pages and previews use ?lang= */
+    /* the US-entry page has one URL per language (/us in English, then /fr, ...). The home page is English
+       only, so another language opens the US-entry page. Other pages and previews use ?lang= */
     var site=/(^|\.)vybd\.ai$|vercel\.app$/.test(location.hostname);
-    var home=document.body.getAttribute('data-page')==='home';
-    location.assign(site&&home?(c==='en'?'/':'/'+c)+location.hash:location.pathname+(c==='en'?'':'?lang='+c)+location.hash);
+    var pg=document.body.getAttribute('data-page'),en=pg==='home'?'/':pg==='us'?'/us':null;
+    location.assign(site&&en?(c==='en'?en:'/'+c)+(pg==='us'?location.hash:''):location.pathname+(c==='en'?'':'?lang='+c)+location.hash);
   });
 })();
 
