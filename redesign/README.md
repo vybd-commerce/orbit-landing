@@ -18,7 +18,7 @@ The new vybd.ai landing site, designed and prototyped in a Claude design canvas.
 - **Main**: home page. It includes the parcel tape-peel loader, the hero, the ticker strip, the scroll-pinned "boxes to tick" moment, What we do, How it works, Who we help, the CTA and the footer.
 - **Product**: How it works.
 - **Lab**
-- **CaseStudies** and **Case-\***: the case study index and six detail pages (The Indian Tapas, Emsworth, Flavor Atlas, Karma, Kashida Layone, TanRom Lifesciences).
+- **CaseStudies** and **Case-\***: the case study index and six detail pages (The Indian Tapas, Emsworth, Flavor Atlas, Karama, Kashida Layone, TanRom Lifesciences).
 - **Proof\***: alternative designs for the proof section. These were not used on the home page.
 
 ## Design language

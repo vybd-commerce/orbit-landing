@@ -134,7 +134,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Scaling U.S. Growth for a Fashion-Forward Apparel Brand",
     category: "Fashion / Apparel",
     summary:
-      "Helped Karma strengthen its U.S. digital presence through sharper positioning, SEO-led discoverability, and a scalable acquisition strategy.",
+      "Helped Karama strengthen its U.S. digital presence through sharper positioning, SEO-led discoverability, and a scalable acquisition strategy.",
     image: "https://images.unsplash.com/photo-1445205170230-053b83016050",
     metrics: [
       { value: "$12K", label: "Increase in Revenue" },
@@ -143,9 +143,9 @@ export const caseStudies: CaseStudy[] = [
     ],
     details: {
       overview:
-        "Karma is a fashion-forward apparel brand manufacturing in Bangladesh and distributing primarily in the United States. With a strong foundation in cost-efficient production and an emerging brand identity, Karma aimed to scale in the highly competitive U.S. fashion market while maintaining quality and margin efficiency.",
+        "Karama is a fashion-forward apparel brand manufacturing in Bangladesh and distributing primarily in the United States. With a strong foundation in cost-efficient production and an emerging brand identity, Karama aimed to scale in the highly competitive U.S. fashion market while maintaining quality and margin efficiency.",
       role:
-        "We partnered as strategic growth advisors to strengthen Karma's digital presence, improve discoverability beyond branded searches, and build a scalable acquisition engine that could drive both online revenue and long-term brand equity.",
+        "We partnered as strategic growth advisors to strengthen Karama's digital presence, improve discoverability beyond branded searches, and build a scalable acquisition engine that could drive both online revenue and long-term brand equity.",
       challenges: [
         "Lacked clear U.S. market-specific positioning in a competitive fashion landscape",
         "A large share of traffic came from branded or low-intent channels",
@@ -162,7 +162,7 @@ export const caseStudies: CaseStudy[] = [
         "Implemented localized SEO strategies aligned with U.S. search behavior and regional demand",
       ],
       impact:
-        "Karma built a stronger foundation for scalable U.S. growth by improving discoverability, reducing dependence on paid acquisition, and translating supply-side strengths into clearer market-facing value.",
+        "Karama built a stronger foundation for scalable U.S. growth by improving discoverability, reducing dependence on paid acquisition, and translating supply-side strengths into clearer market-facing value.",
       ctaTitle: "Let's build your next growth chapter.",
       ctaText:
         "Book a consultation to explore how data-driven expansion strategies can unlock new markets for your brand.",

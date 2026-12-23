@@ -72,8 +72,8 @@ export const CASE_DETAILS: Record<string, CaseDetail> = {
     },
     "karma": {
         sector: "Fashion and apparel",
-        overview: "Karma is a fashion-forward clothing brand that manufactures in Bangladesh and sells mainly in the US. It already produced efficiently and had an emerging brand. The goal was to grow in a very competitive US fashion market without giving up quality or margin.",
-        role: "We were Karma's growth advisor: helping more people find the brand beyond those already searching for it, and building a way to win customers that keeps working as it scales.",
+        overview: "Karama is a fashion-forward clothing brand that manufactures in Bangladesh and sells mainly in the US. It already produced efficiently and had an emerging brand. The goal was to grow in a very competitive US fashion market without giving up quality or margin.",
+        role: "We were Karama's growth advisor: helping more people find the brand beyond those already searching for it, and building a way to win customers that keeps working as it scales.",
         challenges: [
             "No clear positioning for the competitive US fashion market",
             "Most visitors already knew the brand or came from low-intent channels",
@@ -89,7 +89,7 @@ export const CASE_DETAILS: Record<string, CaseDetail> = {
             "Used customer and social insights to create content that earns more clicks and sales",
             "Tailored search work to how and where US shoppers buy",
         ],
-        impact: "Karma now has a stronger base for US growth: more people find it, it relies less on paid ads, and its production strengths now show up as clear value for customers.",
+        impact: "Karama now has a stronger base for US growth: more people find it, it relies less on paid ads, and its production strengths now show up as clear value for customers.",
     },
     "kashida-layone": {
         sector: "Art and e-commerce",

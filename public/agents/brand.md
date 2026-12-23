@@ -40,7 +40,7 @@ Behind the scenes, AI agents (market intelligence, compliance, logistics, wareho
 
 | Brand | Category | What changed |
 | --- | --- | --- |
-| [Karma](https://www.vybd.ai/case-studies/karma) | Fashion / Apparel | $12K more revenue, 24% more growth, 100+ buying searches ranked |
+| [Karama](https://www.vybd.ai/case-studies/karma) | Fashion / Apparel | $12K more revenue, 24% more growth, 100+ buying searches ranked |
 | [Kashida Layone](https://www.vybd.ai/case-studies/kashida-layone) | Art / E-commerce | $10K+ revenue, 30% more site visitors, 100+ searches in the top 5 |
 | [TanRom Lifesciences](https://www.vybd.ai/case-studies/tanrom-lifesciences) | Health / Nutraceuticals | Store that meets US rules, 3 best-fit products, 2 sales channels |
 | [Flavor Atlas](https://www.vybd.ai/case-studies/flavor-atlas) | Premium produce | 4 in-demand categories found, 3 sales channels, 2-phase launch plan |
