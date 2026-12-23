@@ -161,6 +161,11 @@
   });
   unlogo.addEventListener('click',function(){upload=null;iconHost=null;showLogo(null);siteIcon();logoNote()});
 
+  /* our side is down: open an email with what they typed, so the sign-up still reaches us */
+  function mail(d){
+    var rows=['company','site','name','title','email','phone','country','us_regions','role','services','about','ref'].map(function(k){return k+': '+(d[k]==null?'':d[k])});
+    location.href='mailto:hello@vybd.ai?subject='+encodeURIComponent('Vybd Ecosystem: '+d.company)+'&body='+encodeURIComponent(rows.join('\n'));
+  }
   var sending=false;
   f.addEventListener('submit',function(e){
     e.preventDefault();if(sending)return;
@@ -178,12 +183,14 @@
       role:E.role.value,services:[].slice.call(f.querySelectorAll('input[name=services]:checked')).map(function(c){return c.value}),
       about:v('about'),logo:upload,show_logo:E.show_logo.checked,consent:true,ref:ref,lang:V.lang||'en',website:E.website.value};
     var btn=f.querySelector('button[type=submit]');sending=true;btn.disabled=true;say('Sending…');
+    var down=false;
     fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
-      .then(function(r){return r.json().catch(function(){return {ok:false}})})
+      .then(function(r){down=r.status>=500;return r.json().catch(function(){return {ok:false}})})
       .then(function(j){
         sending=false;btn.disabled=false;
         if(!(j&&j.ok)){
           say((j&&j.error)||'That did not go through. Please try again, or email hello@vybd.ai.','bad');
+          if(down)mail(data);
           if(j&&j.field&&E[j.field]){E[j.field].setAttribute('aria-invalid','true');E[j.field].focus()}
           return;
         }
