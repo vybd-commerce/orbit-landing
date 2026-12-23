@@ -15,9 +15,8 @@ import './styles/us.css'
    three steps, who we help (each kind of business routed to its own next
    step), pricing (Plan, Test Drop, US Launch, US Scale), a calculator next
    to Enterprise, closing call. Copy in data/us.ts; styles in styles/us.css
-   under .usx. The main English landing page: served at / (middleware.ts) and
-   /us (vercel.json) from us-en.html. /zh/us and the other locales stay on the
-   SPA (src/pages/redesign/UsPage.tsx); the old home is at /borderless. */
+   under .usx. No longer served: / is home-v2.html and /us is us-v2.html, both
+   from redesign/v2-site. An older home is at /borderless. */
 
 /* Enterprise tile: the systems Vybd connects to (as on /enterprise) and the
    kind of work its agents bring back for approval. */

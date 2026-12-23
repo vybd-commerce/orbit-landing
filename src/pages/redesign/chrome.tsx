@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { Link, useLocation } from "react-router-dom";
 import LanguageSwitcher from "../../components/LanguageSwitcher";
 import TrustpilotWidget from "../../components/TrustpilotWidget";
-import { useLocale, useLocalePath } from "../../i18n/context";
+import { useLocalePath } from "../../i18n/context";
 import { LOCALES, NATIVE_NAMES, isLocalizedPath, type Locale } from "../../i18n/locales";
 import { useChangeLocale } from "../../i18n/useChangeLocale";
 import { prefersReducedMotion } from "./motion";
@@ -21,11 +21,10 @@ export type NavLink = { label: string; href: string; current?: boolean };
 /* Pages built as their own HTML entries (vite.config.ts, vercel.json), not
    SPA routes: a client-side <Link> would land on an empty SPA route, so they
    get a plain <a>. */
-const STANDALONE = ["/test-drop", "/essay", "/askinkind", "/waitlist", "/fundraise", "/outside-context"];
+const STANDALONE = ["/us", "/founders", "/ecosystem", "/give-back", "/test-drop", "/essay", "/askinkind", "/waitlist", "/fundraise", "/outside-context"];
 const isStandalone = (path: string) => STANDALONE.some((p) => path === p || path.startsWith(p + "/") || path.startsWith(p + "?") || path.startsWith(p + "#"));
-/* English /us is its own entry too (us-en.html, src/home/UsApp.tsx); the
-   other locales' /xx/us stay on the SPA. */
-const isEnglishUs = (href: string, locale: Locale) => locale === "en" && /^\/us($|[#?])/.test(href);
+/* /us has one static page per language (/us, /fr/us, ...; public/us-v2.html). */
+const isUs = (href: string) => /^\/us($|[#?])/.test(href);
 
 export function RdLink({
     href,
@@ -47,11 +46,11 @@ export function RdLink({
     current?: boolean;
 }) {
     const lp = useLocalePath();
-    const locale = useLocale();
     const aria = current ? ("page" as const) : undefined;
     /* Home, in every language, is the static v2 page (middleware.ts): a full page load, not an in-app route. */
     if (/^\/($|[#?])/.test(href)) href = lp("/") + href.slice(1);
-    else if (href.startsWith("/") && !isStandalone(href) && !(import.meta.env.PROD && isEnglishUs(href, locale))) {
+    else if (isUs(href)) href = lp("/us") + href.slice(3);
+    else if (href.startsWith("/") && !isStandalone(href)) {
         const [pathAndQuery, hash] = href.split("#");
         const [path, query] = pathAndQuery.split("?");
         const to = (isLocalizedPath(path) ? lp(path) : path) + (query ? `?${query}` : "");
@@ -248,26 +247,21 @@ function HeaderLanguage() {
    longer pick their own top links; the in-page anchors a page passes in
    (#services, #faq...) show as a slim "On this page" row under it. */
 const GLOBAL_NAV: NavLink[] = [
-    { label: "Who we help", href: "/#who" },
-    { label: "How it works", href: "/#how" },
-    { label: "Pricing", href: "/#pricing" },
+    { label: "Who we help", href: "/us#who" },
+    { label: "How it works", href: "/us#how" },
+    { label: "Pricing", href: "/us#pricing" },
     { label: "Enterprise", href: "/enterprise" },
     { label: "Case studies", href: "/case-studies" },
     { label: "Partners", href: "/ecosystem" },
 ];
-/* Other locales' homes don't have #how or #pricing yet (the English landing,
-   src/home/UsApp.tsx, isn't translated); their /us page does. */
-const LOCALE_NAV_HREF: Record<string, string> = { "/#who": "/#start", "/#how": "/us#how", "/#pricing": "/us#pricing" };
 const BOOK_HREF = "/book";
 const BOOK_LABEL = "Book a call";
 
 function useGlobalNav(): NavLink[] {
     const { pathname } = useLocation();
     const bare = pathname.replace(/^\/(zh|ko|ja|fr|es)(?=\/|$)/, "") || "/";
-    const english = bare === pathname;
     return GLOBAL_NAV.map((l) => ({
         ...l,
-        href: english ? l.href : LOCALE_NAV_HREF[l.href] ?? l.href,
         current: !l.href.includes("#") && (bare === l.href || bare.startsWith(l.href + "/")),
     }));
 }

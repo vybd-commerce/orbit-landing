@@ -76,16 +76,19 @@ function cookie(header: string | null, name: string) {
         .find(([k]) => k === name)?.[1];
 }
 
-/* The home page, in every language, is one standalone static page
-   (public/home-v2.html, built from redesign/v2-site) that translates itself
-   from the URL (/fr, /zh, ...). The previous landing page is at /us.
+/* Both landing pages are standalone static pages built from redesign/v2-site.
+   "/" is the operations page (public/home-v2.html), English only for now.
+   /fr, /zh, ... are the US-entry page (public/us-v2.html), which translates
+   itself from the URL; in English it is at /us (vercel.json).
    A vercel.json rewrite can't do this: dist/index.html exists, and Vercel
    serves files before rewrites. Same mechanism as rewrite() in @vercel/functions. */
 const HOME = /^\/(zh|ko|ja|fr|es)?\/?$/;
 function serveAsIs(request: Request) {
-    if (!HOME.test(new URL(request.url).pathname)) return;
+    const { pathname } = new URL(request.url);
+    if (!HOME.test(pathname)) return;
+    const page = pathname === "/" ? "/home-v2.html" : "/us-v2.html";
     return new Response(null, {
-        headers: { "x-middleware-rewrite": new URL("/home-v2.html", request.url).toString() },
+        headers: { "x-middleware-rewrite": new URL(page, request.url).toString() },
     });
 }
 
@@ -105,6 +108,9 @@ export default function middleware(request: Request) {
     const url = new URL(request.url);
     /* A language URL is always served as asked. */
     if (url.pathname !== "/" && HOME.test(url.pathname)) return serveAsIs(request);
+
+    /* The operations page is English only. /?lang=en opens it for someone browsing in another language. */
+    if (url.pathname === "/" && url.searchParams.get("lang") === "en") return serveAsIs(request);
 
     const chosen = cookie(headers.get("cookie"), LANG_COOKIE);
     if (chosen) {

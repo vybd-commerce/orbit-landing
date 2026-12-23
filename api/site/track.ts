@@ -22,8 +22,11 @@ const EVENTS = [
     "Capabilities End",
     "Who Tab",
     "Language Change",
+    "Hero Question",
+    "Margin Toggle",
+    "Self-use Waitlist",
 ] as const;
-const PAGES = ["home", "social"] as const;
+const PAGES = ["home", "founders", "us", "social", "ecosystem"] as const;
 
 /* Labels, sections, plan names and bands only: up to 8 short string or number values. */
 function cleanProps(v: unknown): Record<string, string | number> {

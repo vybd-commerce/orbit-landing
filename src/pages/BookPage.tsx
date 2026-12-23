@@ -15,17 +15,17 @@ const POINT_ICONS = [Video, UserRound, CircleCheck];
 
 const FLAGS = ["in", "kr", "cn"] as const;
 
-/* Which CTA sent them: /book?for=drop|launch|scale|enterprise|partner.
+/* Which CTA sent them: /book?for=drop|launch|scale|operations|enterprise|partner.
    Picks the copy variant and is stored with the request. */
 type Route = keyof ReturnType<typeof useT>["book"]["variants"];
-const ROUTES = ["launch", "drop", "scale", "enterprise", "partner"] as const satisfies readonly Route[];
+const ROUTES = ["launch", "drop", "scale", "operations", "enterprise", "partner"] as const satisfies readonly Route[];
 function routeFromQuery(): Route | null {
     const v = new URLSearchParams(window.location.search).get("for");
     return (ROUTES as readonly string[]).includes(v ?? "") ? (v as Route) : null;
 }
 
 type Band = keyof ReturnType<typeof useT>["book"]["bands"];
-const BANDS = ["pre", "lt100k", "to1m", "to10m", "over10m"] as const satisfies readonly Band[];
+const BANDS = ["pre", "lt100k", "to1m", "to10m", "to50m", "over50m"] as const satisfies readonly Band[];
 
 /* /book: details on the left, a short form on the right (email,
    brand website, current revenue, an optional message). It posts to /api/site/book, fires

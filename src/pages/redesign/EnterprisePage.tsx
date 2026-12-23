@@ -13,7 +13,7 @@ import "./EnterprisePage.css";
 
 /* /enterprise: for $50M+ brands, grocers, retailers and distributors with
    their own warehouses, DCs and stores. Brands doing $10M to $50M on 3PLs
-   (Scale) go to /us instead. Order: hero (with the systems we work with),
+   go to the home page instead. Order: hero (with the systems we work with),
    proof, the data layer, where margin leaks, agents at work, the
    executive cockpit, the offer and how we start, FAQ, closing call.
    Borrows HomePage.css (tokens, buttons, closing call, header, footer)

@@ -198,6 +198,16 @@ Round and soft: pills for every button and chip, 28px corners for large cards, 1
 - The folded V mark plus "ybd" in Instrument Serif; under it, "Borderless" in DM Sans, letterspaced, in mint (Ledger Mint on light).
 - In the header on every page: the same lockup at 28px ("ybd") with "Borderless" at 11px under it (`.gnav .lockup` on standalone pages, `.rd .nav-lockup` on the SPA).
 
+## v2 pages (/, /us, /give-back, /ecosystem, /v2/social-commerce)
+
+These pages are built from `redesign/v2-site` and use their own system, not the Instrument Serif and DM Sans one above. Tokens are in `redesign/v2-site/src/common.css`.
+
+- **Type:** Satoshi only. Weight carries hierarchy: 800 for h1 and large figures, 700 for h2, 600 for h3 and buttons, 300 for lead text and the second phrase of a heading.
+- **Color:** paper `#F3F5F1`, ink and navy `#0B1A33`, mint `#1BB59B` (fills, and text on navy), mint ink `#0B6A59` (mint text on light).
+- **Cost colors (home page):** amber `#E8BE73` (`#F0C36D` on navy) marks a cost, mint marks profit. Do not swap them.
+- **Fields:** whole panels in navy, mint-soft or white with 22 to 40px corners. Lists and figures sit in ruled ledger rows (2px ink rule on top, hairlines between).
+- **Home page:** no small label above headings. One filled button per view.
+
 ## Do's and Don'ts
 
 ### Do:

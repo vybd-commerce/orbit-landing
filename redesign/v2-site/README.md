@@ -1,13 +1,16 @@
 # Vybd site v2
 
-Static rebuild of the home page and the social-commerce page. Satoshi only, light sections, Motion and anime.js for animation.
+Static pages: the home page, the US-entry page, social commerce, give back and the ecosystem. Satoshi only, light sections, Motion and anime.js for animation.
 
-- The home page is served at `/` (`middleware.ts` opens `public/home-v2.html`). `/v2` redirects there.
+- The home page (`src/ops.*`, English only) is served at `/` (`middleware.ts` opens `public/home-v2.html`). `/v2` redirects there.
+- The US-entry page (`src/home.*`) is `public/us-v2.html`: `/us` in English, and `/zh`, `/ko`, `/ja`, `/fr`, `/es`.
+- `/?lang=en` opens the home page for someone browsing in another language, who would otherwise be sent to theirs.
+- `/ecosystem` and `/ecosystem/partner` need `db/migrations/008` and `011`; the home page waitlist needs `012`.
 - The social-commerce page is at `/v2/social-commerce` and is `noindex`.
 
 ## Edit and rebuild
 
-Edit `src/`, then run `python3 redesign/v2-site/build.py --publish`. It writes both pages into `public/` with site paths. Images live in `public/v2/img/`.
+Edit `src/`, then run `python3 redesign/v2-site/build.py --publish`. It writes the pages into `public/` with site paths. Images live in `public/v2/img/`.
 
 ## Notes
 

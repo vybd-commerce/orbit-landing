@@ -56,7 +56,7 @@ const TIERS: Tier[] = [
     {
         id: "scale",
         name: "US Scale",
-        who: "For brands already selling in the US, up to $50M, running on 3PLs.",
+        who: "For brands already selling in the US, under $10M, running on 3PLs.",
         price: "Starts at $3K",
         priceNote: "per month, plus 12% of US sales",
         includes: [

@@ -409,7 +409,7 @@ export default function EcosystemPage() {
             <RdHeader
                 logoHref="/"
                 links={[
-                    { label: "What we do", href: "/us#services" },
+                    { label: "What we do", href: "/us#solutions" },
                     { label: "Case studies", href: "/case-studies" },
                     { label: "Ecosystem", href: "#top", current: true },
                 ]}

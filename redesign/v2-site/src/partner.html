@@ -1,0 +1,74 @@
+<a class="skip" href="#main">Skip to content</a>
+<div class="sprog" aria-hidden="true"><i></i></div>
+<header class="gnav" data-loc="nav">
+  <div class="frame">
+    <a class="lg" href="./" aria-label="Vybd home">{{LOGO}}Vybd</a>
+    <a class="lk" href="ecosystem.html">The Vybd Ecosystem</a>
+    <a class="lk" href="ecosystem.html#how">How referrals work</a>
+    {{LANG}}
+    <a class="btn fill eco-top" href="#invite">Invite a partner</a>
+  </div>
+</header>
+<main id="main" class="pp">
+
+<section class="pp-top" data-loc="partner">
+  <div class="frame">
+    <span class="tag">Vybd Ecosystem · Partner page</span>
+    <h1 class="h2 pp-h" id="pp-h">Your partner page</h1>
+    <p class="pp-load" id="pp-load" role="status">Loading your partner page…</p>
+    <div class="pp-err card" id="pp-err" hidden role="alert"><b>We couldn't open this page.</b><p id="pp-err-t"></p><p><a class="more" href="ecosystem.html#join">Join the ecosystem</a></p></div>
+  </div>
+</section>
+
+<div id="pp-body" hidden>
+<section class="sec pp-sec" data-loc="status">
+  <div class="frame pp-grid">
+    <div class="pp-status card">
+      <p class="pp-k">Your status</p>
+      <p class="pp-stage"><i class="st" id="pp-chip"></i></p>
+      <ol class="pp-steps" id="pp-steps">
+        <li data-s="pending"><b>Review</b><span>We review every sign-up within 3 working days.</span></li>
+        <li data-s="approved"><b>Agreement</b><span>Once you're approved, we send the one-page referral agreement.</span></li>
+        <li data-s="wall"><b>On the wall</b><span>Your logo goes up when the agreement is signed.</span></li>
+      </ol>
+    </div>
+    <div class="pp-link card">
+      <p class="pp-k">Your referral link</p>
+      <div class="eco-linkrow light"><code id="pp-mylink"></code><button type="button" class="btn fill" id="pp-copy"><span>Copy link</span></button></div>
+      <p class="body">Send it to partners and brands. Anyone who joins through it is credited to you and shows on your list below.</p>
+      <div class="links pp-share"><a class="btn out" id="pp-mail" href="#">Share by email</a><a class="btn out" id="pp-li" href="#" target="_blank" rel="noopener">Share on LinkedIn</a><a class="btn out" id="pp-wa" href="#" target="_blank" rel="noopener">Share on WhatsApp</a></div>
+      <p class="eco-fine">Keep this page's address private. It opens without a password.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec pp-sec" id="people" data-loc="people">
+  <div class="frame">
+    <div class="sec-head"><i class="x"></i><span class="tag">Your referrals</span><span class="rule"></span><i class="x"></i></div>
+    <ul class="pp-n" id="pp-n">
+      <li><b data-n="invited">0</b><span>Invited</span></li>
+      <li class="wait"><b data-n="pending">0</b><span>Pending review</span></li>
+      <li class="ok"><b data-n="joined">0</b><span>Joined</span></li>
+    </ul>
+
+    <form class="pp-invite card" id="invite" novalidate>
+      <div class="pp-invite-h"><h2 class="h3">Invite a partner</h2><p class="eco-fine" id="pp-inv-note"></p></div>
+      <label><span>Their work email<span class="req" aria-hidden="true">*</span></span><input name="email" type="email" required autocomplete="off" maxlength="254"></label>
+      <label><span>Their company</span><input name="company" autocomplete="off" maxlength="120"></label>
+      <div class="pp-inv-b"><button class="btn fill" type="submit">Add to my list {{ARR}}</button><p class="pp-msg" role="status" aria-live="polite"></p></div>
+    </form>
+
+    <div class="pp-table card">
+      <table>
+        <caption class="vh">Partners you invited or brought in</caption>
+        <thead><tr><th scope="col">Partner</th><th scope="col">Status</th><th scope="col">Added</th></tr></thead>
+        <tbody id="pp-rows"></tbody>
+      </table>
+      <p class="pp-empty" id="pp-empty" hidden>Nobody yet. Share your link, or add someone above.</p>
+    </div>
+    <p class="eco-fine pp-legend"><b>Invited:</b> on your list, not signed up yet. <b>Pending review:</b> signed up, we're reviewing. <b>Joined:</b> approved. <b>Declined:</b> not accepted into the ecosystem.</p>
+  </div>
+</section>
+</div>
+</main>
+{{FOOTER}}

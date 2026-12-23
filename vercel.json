@@ -26,6 +26,10 @@
             "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
         },
         {
+            "source": "/ecosystem/partner",
+            "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }, { "key": "Referrer-Policy", "value": "no-referrer" }]
+        },
+        {
             "source": "/:path(fundraise|fund-raise|fund-raise\\.html)",
             "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
         },
@@ -37,7 +41,7 @@
     "rewrites": [
         {
             "source": "/us",
-            "destination": "/us-en.html"
+            "destination": "/us-v2.html"
         },
         {
             "source": "/borderless",
@@ -45,7 +49,7 @@
         },
         {
             "source": "/:locale(zh|ko|ja|fr|es)/us",
-            "destination": "/us.html"
+            "destination": "/us-v2.html"
         },
         {
             "source": "/enterprise",
@@ -80,10 +84,9 @@
             "source": "/robots",
             "destination": "/robots.html"
         },
-        {
-            "source": "/ecosystem",
-            "destination": "/ecosystem.html"
-        },
+        { "source": "/ecosystem/partner", "destination": "/v2/ecosystem-partner.html" },
+        { "source": "/ecosystem", "destination": "/v2/ecosystem.html" },
+        { "source": "/founders", "destination": "/v2/founders.html" },
         {
             "source": "/rainmaker",
             "destination": "/rainmaker.html"
@@ -140,7 +143,7 @@
         { "source": "/give-back", "destination": "/v2/give-back.html" },
         { "source": "/give-back/join", "destination": "/v2/give-back-join.html" },
         { "source": "/give-back/mou", "destination": "/v2/give-back-mou.html" },
-        { "source": "/api/site/:fn(rainmaker|waitlist|book|giveback|mou|admin)", "destination": "/api/site/forms?fn=:fn" },
+        { "source": "/api/site/:fn(rainmaker|waitlist|book|giveback|mou|ecosystem|admin)", "destination": "/api/site/forms?fn=:fn" },
         {
             "source": "/(.*)",
             "destination": "/index.html"

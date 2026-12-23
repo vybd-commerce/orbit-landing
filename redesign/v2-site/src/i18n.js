@@ -8,7 +8,7 @@
   function cookie(n){var m=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'));return m&&m[1]}
   var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
   /* language: ?lang=xx (previews), then the URL (/fr is the French home), then the site's vybd_lang cookie */
-  var path=(location.pathname.match(/^\/(zh|ko|ja|fr|es)\/?$/)||[])[1];
+  var path=(location.pathname.match(/^\/(zh|ko|ja|fr|es)(?:\/us)?\/?$/)||[])[1];
   var loc=[q,path,cookie('vybd_lang')].filter(function(x){return LOCALES.indexOf(x)>-1})[0]||'en';
   var dict=(window.VYBD_I18N||{})[loc]||null;
   if(loc!=='en'&&!dict)loc='en';
@@ -39,9 +39,10 @@
     var c=s.value;if(c===loc)return;
     try{document.cookie='vybd_lang='+c+'; path=/; max-age=31536000; samesite=lax'}catch(err){}
     if(V.track)V.track('Language Change',{from:loc,to:c});
-    /* on the site the home has one URL per language (/, /fr, ...); other pages and previews use ?lang= */
+    /* the US-entry page has one URL per language (/us in English, then /fr, ...). The home page is English
+       only, so another language opens the US-entry page. Other pages and previews use ?lang= */
     var site=/(^|\.)vybd\.ai$|vercel\.app$/.test(location.hostname);
-    var home=document.body.getAttribute('data-page')==='home';
-    location.assign(site&&home?(c==='en'?'/':'/'+c)+location.hash:location.pathname+(c==='en'?'':'?lang='+c)+location.hash);
+    var pg=document.body.getAttribute('data-page'),en=pg==='home'?'/':pg==='us'?'/us':null;
+    location.assign(site&&en?(c==='en'?en:'/'+c)+(pg==='us'?location.hash:''):location.pathname+(c==='en'?'':'?lang='+c)+location.hash);
   });
 })();

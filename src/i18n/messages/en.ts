@@ -293,6 +293,7 @@ export const en = {
             launch: { title: "Book a US entry call", operator: "With an operator who has brought products into the US", flags: true },
             drop: { title: "Book a Test Drop intro", operator: "With an operator who has brought products into the US", flags: true },
             scale: { title: "Book a US Scale call", operator: "With an operator who runs US operations for brands", flags: false },
+            operations: { title: "Book an operations call", operator: "With a senior operator, about what your supply chain costs today", flags: false },
             enterprise: { title: "Talk to a senior operator", operator: "With a senior Vybd operator, about your systems and lanes", flags: false },
             partner: { title: "Book a partner call", operator: "With the team that builds the Vybd network", flags: false },
         },
@@ -303,7 +304,7 @@ export const en = {
         revenue: "Current annual revenue (USD)",
         choose: "Choose one",
         /* Keys are what /api/site/book stores; keep them in step with REVENUE there. */
-        bands: { pre: "Not selling yet", lt100k: "Under $100k", to1m: "$100k to $1M", to10m: "$1M to $10M", over10m: "Over $10M" },
+        bands: { pre: "Not selling yet", lt100k: "Under $100k", to1m: "$100k to $1M", to10m: "$1M to $10M", to50m: "$10M to $50M", over50m: "Over $50M" },
         message: "Anything we should know?",
         optional: "(optional)",
         messagePlaceholder: "What you sell, where you sell today, what you need help with",
