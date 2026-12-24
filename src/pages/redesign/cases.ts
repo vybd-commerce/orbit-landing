@@ -64,13 +64,13 @@ export const CASES: CaseSummary[] = [
     },
     {
         slug: "karma",
-        brand: "Karma",
+        brand: "Karama",
         short: "Apparel",
         group: "fashion",
         category: "Fashion / Apparel",
         icon: "M8 3L3 6l2 4 3-1v12h8V9l3 1 2-4-5-3a4 4 0 0 1-8 0z",
         title: "Growing US sales for a fashion-forward clothing brand",
-        desc: "We helped Karma grow online in the US with clearer positioning, better Google rankings and a repeatable way to win new customers.",
+        desc: "We helped Karama grow online in the US with clearer positioning, better Google rankings and a repeatable way to win new customers.",
         metrics: [
             ["$12K", "More revenue"],
             ["24%", "More growth"],

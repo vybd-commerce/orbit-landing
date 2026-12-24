@@ -51,7 +51,7 @@ Visitors evaluate Vybd before a sales call. They read pricing, use the profit ca
 - Visual identity is fixed: keep the current design system (colors, fonts, components). Redesign work is refinement, improving UX and adjusting UI, not a replacement world (confirmed 2026-11-11).
 
 ## Evidence on Hand
-- Six case studies with real outcomes (`src/pages/redesign/cases.ts`, `caseDetails.ts`): Karma, Kashida Layone, TanRom Lifesciences, Flavor Atlas, Emsworth, The Indian Tapas.
+- Six case studies with real outcomes (`src/pages/redesign/cases.ts`, `caseDetails.ts`): Karama, Kashida Layone, TanRom Lifesciences, Flavor Atlas, Emsworth, The Indian Tapas.
 - Founder essays (`src/home/essays/`).
 - Bayangrom: −22% shipping cost, −28% excess inventory, about $180K recovered (India and US, October 2025 to October 2026). The brand is under $1M in revenue; say so next to the figures.
 - The home page margin table is a worked example with our own assumptions, not client data. Keep the label.

@@ -341,16 +341,15 @@ Node graph labels *(src/components/ArchitectureNodeGraph.tsx)*:
 - **Solutions:** Defined a premium, health-led positioning strategy · Prioritized high-demand categories like avocados, berries, and specialty greens · Built a multi-channel distribution model across retail, online grocery, and DTC · Mapped high-intent consumer demand around health, organic consumption, and nutrition · Designed a phased market entry plan from pilot launch to scalable expansion
 - **Impact:** Flavor Atlas transitioned from a global sourcing brand into a U.S.-ready premium produce player with a structured entry strategy and scalable growth model.
 
-### 4. Karma — `karma` — Fashion / Apparel
-> Naming inconsistency: logo row and testimonial say **Karama**; this case study says **Karma**.
+### 4. Karama — `karma` — Fashion / Apparel
 - **Title:** Scaling U.S. Growth for a Fashion-Forward Apparel Brand
-- **Summary:** Helped Karma strengthen its U.S. digital presence through sharper positioning, SEO-led discoverability, and a scalable acquisition strategy.
+- **Summary:** Helped Karama strengthen its U.S. digital presence through sharper positioning, SEO-led discoverability, and a scalable acquisition strategy.
 - **Metrics:** $12K — Increase in Revenue · 24% — Increase in Growth · 100+ — High-Intent Keywords Ranked
-- **Overview:** Karma is a fashion-forward apparel brand manufacturing in Bangladesh and distributing primarily in the United States. With a strong foundation in cost-efficient production and an emerging brand identity, Karma aimed to scale in the highly competitive U.S. fashion market while maintaining quality and margin efficiency.
-- **Role:** We partnered as strategic growth advisors to strengthen Karma's digital presence, improve discoverability beyond branded searches, and build a scalable acquisition engine that could drive both online revenue and long-term brand equity.
+- **Overview:** Karama is a fashion-forward apparel brand manufacturing in Bangladesh and distributing primarily in the United States. With a strong foundation in cost-efficient production and an emerging brand identity, Karama aimed to scale in the highly competitive U.S. fashion market while maintaining quality and margin efficiency.
+- **Role:** We partnered as strategic growth advisors to strengthen Karama's digital presence, improve discoverability beyond branded searches, and build a scalable acquisition engine that could drive both online revenue and long-term brand equity.
 - **Challenges:** Lacked clear U.S. market-specific positioning in a competitive fashion landscape · A large share of traffic came from branded or low-intent channels · High dependency on paid acquisition increased CAC and hurt profitability · Low visibility for non-branded, high-intent keywords · Product value was not being translated into compelling U.S.-focused messaging
 - **Solutions:** Conducted market and competitor analysis to identify whitespace opportunities in pricing, positioning, and category gaps · Refined brand positioning and messaging around quality, affordability, and style relevance · Developed a data-backed SEO strategy focused on high-intent, non-branded keywords · Optimized product and collection pages and launched new search-optimized landing pages · Used customer and social insights to create content that improved engagement and conversion · Implemented localized SEO strategies aligned with U.S. search behavior and regional demand
-- **Impact:** Karma built a stronger foundation for scalable U.S. growth by improving discoverability, reducing dependence on paid acquisition, and translating supply-side strengths into clearer market-facing value.
+- **Impact:** Karama built a stronger foundation for scalable U.S. growth by improving discoverability, reducing dependence on paid acquisition, and translating supply-side strengths into clearer market-facing value.
 - **CTA:** Let's build your next growth chapter. / Book a consultation to explore how data-driven expansion strategies can unlock new markets for your brand.
 
 ### 5. Kashida Layone — `kashida-layone` — Art / E-commerce
@@ -446,7 +445,7 @@ Not a consultant. Not a tool. A full-stack operating partner.
 ---
 
 ## Copy issues worth fixing
-1. **Karama vs Karma** and **Keshida vs Kashida Layone** — fixed on `/` (mock landing) but still inconsistent on `/mock` (old landing), `/case-studies`, and `caseStudies.ts` (slug still `karma`).
+1. **Keshida vs Kashida Layone** — fixed on `/` (mock landing) but still inconsistent on `/mock` (old landing), `/case-studies`, and `caseStudies.ts` (slug still `karma`).
 2. **"Pricing" nav link is dead** on `/mock` and every other non-mock page — points to `#pricing`, no such section exists. `/` (mock) sidesteps this by not having a Pricing nav item at all.
 3. **Two competing case-study systems** — `/case-studies` (6 strategy write-ups, old data) and `/work` (1 Bayangrom deep-dive). Neither `/` nor `/mock` links to `/work`.
 4. **Privacy/Terms are empty placeholders** but linked in every footer.

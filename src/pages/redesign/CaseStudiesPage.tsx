@@ -19,13 +19,13 @@ const FILTERS: [CaseGroup | "all", string][] = [
 ];
 
 const TICKS = [
-    ["$12K", "more revenue", "Karma"],
+    ["$12K", "more revenue", "Karama"],
     ["$10K+", "revenue generated", "Kashida Layone"],
-    ["24%", "more growth", "Karma"],
+    ["24%", "more growth", "Karama"],
     ["30%", "more site visitors", "Kashida Layone"],
     ["100%", "meets US rules", "TanRom Lifesciences"],
     ["3", "sales channels opened", "Flavor Atlas"],
-    ["100+", "buying searches ranked", "Karma"],
+    ["100+", "buying searches ranked", "Karama"],
 ];
 
 const TAG_ROT = [-4, 3, -2, 5, -3, 2];
