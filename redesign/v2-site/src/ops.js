@@ -4,6 +4,17 @@
   if(/^#(who|how|pricing|calc|enterprise|stories|solutions|tower|problem|partner|contact|tier-[a-z]+)$/.test(location.hash)){location.replace('/us'+location.hash);return}
   V.start();
 
+  /* the outcome under the headline changes every 2.5 seconds. With reduced motion it stays on the first. */
+  var tw=document.querySelector('.op-turn-w');
+  if(tw&&!V.reduce){
+    var words=tw.getAttribute('data-words').split('|'),wi=0;
+    setInterval(function(){
+      if(document.hidden)return;
+      tw.classList.add('out');
+      setTimeout(function(){wi=(wi+1)%words.length;tw.textContent=words[wi];tw.classList.remove('out')},350);
+    },2500);
+  }
+
   /* before and after. Shares of net sales, from the table under the bar: same, supply chain, team, Vybd, profit.
      Two moves: the operator replaces most of the team cost, then supply chain costs come down and profit grows. */
   var A=[61,26,8,0,5],B=[61,26,2,6,5],C=[61,21.7,2,7,8.3];

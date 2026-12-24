@@ -66,7 +66,7 @@ def page(title,desc,body,css,js,out):
     os.makedirs(os.path.join(D,'dist'),exist_ok=True)
     h=h.replace('<!--head-->','')
     open(os.path.join(D,'dist',out),'w').write(h);print(out,len(h))
-page('Vybd | Big-company operations for $10M+ brands','A senior operator joins your team with the systems of a much bigger company, and brings your costs down. You focus on marketing. We run the rest.','ops.html','ops.css','ops.js','index.html')
+page('Vybd | Your operations, run for you','We run $15M a year in operations for product brands. Lower costs, better margins and fewer stockouts. You focus on marketing.','ops.html','ops.css','ops.js','index.html')
 page('Vybd for founders | You focus on marketing, we run the rest','AI teammates for founders who run a brand on their own: stock, suppliers, shipping and cash. You approve every payment and order. Join the waitlist.','founders.html','ops.css+founders.css','founders.js','founders.html')
 page('Vybd | Build your business in America','Vybd is your US operating partner: the team, technology and infrastructure to enter the US, run your operations and grow.','home.html','home.css','home.js','us.html')
 page('Vybd Social-First Ops','Vybd runs inventory, fulfillment, listings and data for brands selling on TikTok Shop, Amazon and DTC. AI agents plus senior operators.','social.html','social.css','social.js','social-commerce.html')

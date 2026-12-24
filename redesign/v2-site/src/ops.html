@@ -8,33 +8,53 @@
   <div class="frame">
     <a class="lg" href="#main" aria-label="Vybd home">{{LOGO}}Vybd</a>
     <a class="lk" href="#works">How it works</a>
-    <a class="lk" href="#price">Pricing</a>
     <a class="lk" href="https://www.vybd.ai/case-studies">Case studies</a>
-    <a class="lk" href="ecosystem.html">Ecosystem</a>
-    <a class="lk" href="give-back.html">Give back</a>
-    <a class="lk" href="founders.html">For founders</a>
-    <a class="lk" href="us.html">Enter the US</a>
+    <a class="lk" href="#price">Pricing</a>
+    <a class="lk" href="#results">Results</a>
     {{LANG}}
     <a class="btn fill" href="https://www.vybd.ai/book?for=operations">Book a call</a>
     <button class="menu" type="button" id="mbtn" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
   </div>
 </header>
 <nav class="mnav" id="mnav" aria-label="Mobile" data-loc="mobile-nav">
-  <a href="#works">How it works</a><a href="#price">Pricing</a><a href="https://www.vybd.ai/case-studies">Case studies</a><a href="ecosystem.html">Ecosystem</a><a href="give-back.html">Give back</a><a href="founders.html">For founders</a><a href="us.html">Enter the US</a><a href="https://www.vybd.ai/book?for=operations">Book a call</a>
+  <a href="#works">How it works</a><a href="#results">Results</a><a href="https://www.vybd.ai/case-studies">Case studies</a><a href="#price">Pricing</a><a href="https://www.vybd.ai/book?for=operations">Book a call</a>
 </nav>
 
 <main id="main">
 
-<!-- 1 HERO: before and after, on one bar -->
+<!-- 1 HERO: one offer, what it gets you, who trusts us, then the before and after -->
 <section class="op-hero" id="top" data-loc="hero">
   <div class="frame">
     <div class="op-top">
-      <h1 class="h1" data-split>Keep more of <em>what you sell.</em></h1>
-      <div class="op-top-side">
-        <p class="lead">A senior operator joins your team with the systems of a much bigger company, and brings your costs down. <b>You focus on marketing. We run the rest.</b></p>
-        <div class="links"><a class="btn fill" href="https://www.vybd.ai/book?for=operations">Book a call {{ARR}}</a></div>
-        <p class="op-small">For brands from $10M to $50M a year. Smaller? <a href="founders.html">See Vybd for founders</a></p>
+      <div class="op-title">
+        <h1 class="h1" data-split>Your operations, <em>run for you.</em></h1>
+        <!-- the outcome changes every 2.5 seconds (ops.js). Screen readers get the whole list once. -->
+        <p class="op-turn" id="op-turn"><span class="vh">Lower costs, better margins, fewer stockouts, less cash stuck in stock, no new hires and more profit per sale.</span><span class="op-turn-w" aria-hidden="true" data-words="Lower costs.|Better margins.|Fewer stockouts.|Less cash stuck in stock.|No new hires.|More profit per sale.">Lower costs.</span></p>
       </div>
+      <div class="op-top-side">
+        <p class="lead">We run <b>$15M a year</b> in operations for product brands. Stock, suppliers, orders, shipping and accounts. <b>You focus on marketing. We run the rest.</b></p>
+        <div class="links"><a class="btn fill" href="https://www.vybd.ai/book?for=operations">Book a call {{ARR}}</a></div>
+        <p class="op-small">For brands from $10M to $50M a year.</p>
+      </div>
+    </div>
+    <!-- Customer logos. To add one: put <name>.webp (or .svg) in public/images/proof-logos/,
+         transparent background, 400px+ wide. Then copy one <li> line below.
+         Square or round logos get class="sq" so they show larger. Named customers only. -->
+    <div class="op-logos">
+      <p class="op-small">Brands we run operations for</p>
+      <ul>
+        <li><img src="/images/proof-logos/bayangrom.webp" alt="Bayangrom" loading="lazy" decoding="async"></li>
+        <li><img src="/images/proof-logos/karama.webp" alt="Karama" loading="lazy" decoding="async"></li>
+        <li><img src="/images/proof-logos/ollobot.webp" alt="Ollobot" loading="lazy" decoding="async"></li>
+        <li><img src="/images/proof-logos/mib.webp" alt="MIB Industries" loading="lazy" decoding="async"></li>
+        <li><img src="/images/proof-logos/cellre.webp" alt="Cellre" loading="lazy" decoding="async"></li>
+        <li><img src="/images/proof-logos/ouwr.webp" alt="Ouwr" loading="lazy" decoding="async"></li>
+        <li><img src="/images/proof-logos/emsworth.webp" alt="Emsworth" loading="lazy" decoding="async"></li>
+        <li><img src="/images/proof-logos/kashida-layone.webp" alt="Kashida Layone" loading="lazy" decoding="async"></li>
+        <li class="sq"><img src="/images/proof-logos/the-indian-tapas.webp" alt="The Indian Tapas" loading="lazy" decoding="async"></li>
+        <li class="sq"><img src="/images/proof-logos/masala-cafe.webp" alt="Masala Cafe" loading="lazy" decoding="async"></li>
+        <li class="sq"><img src="/images/proof-logos/sugat-green.webp" alt="Sugat" loading="lazy" decoding="async"></li>
+      </ul>
     </div>
     <div class="op-calc" id="margin">
       <div class="op-calc-top">
@@ -70,7 +90,7 @@
         </tbody>
         <tfoot><tr><th scope="row"><i class="k-keep"></i>Operating profit</th><td>5%</td><td>8.3%</td></tr></tfoot>
       </table>
-        <p class="op-read">Our fee costs one point more than the team and systems it replaces. The gain comes from the supply chain, which costs 4.3 points less.</p>
+        <p class="op-read">Our fee costs one point more than your team and systems. The gain comes from the supply chain, which costs 4.3 points less.</p>
       </details>
     </div>
   </div>
@@ -128,70 +148,21 @@
   </div>
 </section>
 
-<!-- 5 ECOSYSTEM -->
-<section class="sec op-eco" id="network">
-  <div class="frame">
-    <div class="op-eco-grid">
-      <div class="op-eco-copy">
-        <h2 class="h2">You also get <em>our network.</em></h2>
-        <p class="body">Your operator introduces partners from the Vybd Ecosystem. You choose. If a partner pays us a referral fee, we tell you.</p>
-        <div class="links"><a class="more" href="ecosystem.html">See the Vybd Ecosystem</a></div>
-        <p class="op-small">Are you a partner? <a href="ecosystem.html#join">Join here</a></p>
-      </div>
-      <ul class="op-partners"><li><b>Warehousing and fulfillment</b></li><li><b>Customs and freight</b></li><li><b>Packaging and labeling</b></li><li><b>Compliance</b></li><li><b>Accounting and tax</b></li></ul>
-    </div>
-  </div>
-</section>
-
-<!-- 6 GIVE BACK -->
-<section class="op-give" id="giving">
-  <div class="frame">
-    <div class="op-give-panel">
-      <div class="op-give-copy">
-        <h2 class="h2">Stock you cannot sell can still <em>do some good.</em></h2>
-        <p class="body">We send it to a nonprofit that asked for it, and give you the records for your accountant.</p>
-        <div class="links"><a class="btn out" href="give-back.html">See the give-back program</a></div>
-        <p class="op-small">Run a nonprofit? <a href="give-back-join.html">Apply here</a></p>
-      </div>
-      <ul class="op-gifts">
-        <li><b>100 pairs</b><span>of underwear given by Karama to nonprofits that asked for them</span></li>
-        <li><b>About $30,000</b><span>to UgandaWish in money and donations, from Emsworth and Bayangrom</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- 7 PRICE -->
+<!-- 5 PRICE -->
 <section class="sec op-price" id="price">
   <div class="frame">
     <div class="op-head">
       <h2 class="h2">One fee: 6–8% of net sales at $10 million a year. <em>The rate falls as you grow.</em></h2>
-      <p class="body">It covers your operator, our operations, sales channel and finance teams, the systems and the AI teammates.</p>
+      <p class="body">It covers your operator and our operations, sales and finance teams. It also covers the systems and the AI teammates.</p>
     </div>
     <details class="op-more">
       <summary><span>Indicative pricing. Final terms are agreed in writing.</span> <b>What costs extra</b></summary>
-      <p class="op-read">You pay these directly: warehousing, fulfillment, delivery and returns; freight, customs and duties; Shopify and other software; marketplace and payment fees; advertising. The fee is a fixed monthly amount, a share of net sales and AI usage. AI usage is capped, and the cap only rises if you approve it. Net sales are after returns, refunds, discounts and tax.</p>
+      <p class="op-read">You pay these directly: warehousing, fulfillment, delivery and returns; freight, customs and duties; Shopify and other software; marketplace and payment fees; advertising. The fee has three parts. A fixed monthly amount, a share of net sales and AI usage. AI usage has a cap. The cap rises only with your approval. Net sales are after returns, refunds, discounts and tax.</p>
     </details>
   </div>
 </section>
 
-<!-- 8 FOUNDERS -->
-<section class="op-split" id="self-use">
-  <div class="frame">
-    <div class="op-split-grid">
-      <div class="op-keep">
-        <h2 class="h2">Under $10 million a year?</h2>
-        <p class="body">We are building a version you run yourself, with AI teammates and no operator.</p>
-      </div>
-      <div class="op-take navy">
-        <h2 class="h2">Vybd for founders is coming.</h2>
-        <div class="links"><a class="btn mint" href="founders.html">Join the waitlist {{ARR}}</a></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 9 CLOSE -->
+<!-- 6 CLOSE -->
 <section class="final" id="begin" data-loc="final">
   <div class="frame">
     <div class="panel navy final-panel op-final">
@@ -201,7 +172,6 @@
       </div>
       <ul class="op-routes">
         <li><a href="https://www.vybd.ai/enterprise"><b>Over $50 million?</b><span>See Vybd Enterprise</span></a></li>
-        <li><a href="us.html"><b>Entering the US?</b><span>See how we launch brands there</span></a></li>
       </ul>
     </div>
   </div>

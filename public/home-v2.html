@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Vybd | Big-company operations for $10M+ brands</title>
-<meta name="description" content="A senior operator joins your team with the systems of a much bigger company, and brings your costs down. You focus on marketing. We run the rest.">
+<title>Vybd | Your operations, run for you</title>
+<meta name="description" content="We run $15M a year in operations for product brands. Lower costs, better margins and fewer stockouts. You focus on marketing.">
 <meta name="theme-color" content="#F3F5F1">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="canonical" href="https://www.vybd.ai/">
 <link rel="alternate" type="text/markdown" href="/llms.txt" title="Vybd for AI assistants">
-<meta property="og:title" content="Vybd | Big-company operations for $10M+ brands">
-<meta property="og:description" content="A senior operator joins your team with the systems of a much bigger company, and brings your costs down. You focus on marketing. We run the rest.">
+<meta property="og:title" content="Vybd | Your operations, run for you">
+<meta property="og:description" content="We run $15M a year in operations for product brands. Lower costs, better margins and fewer stockouts. You focus on marketing.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.vybd.ai/">
 <meta property="og:site_name" content="Vybd">
@@ -20,8 +20,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Vybd. Keep more of what you sell.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Vybd | Big-company operations for $10M+ brands">
-<meta name="twitter:description" content="A senior operator joins your team with the systems of a much bigger company, and brings your costs down. You focus on marketing. We run the rest.">
+<meta name="twitter:title" content="Vybd | Your operations, run for you">
+<meta name="twitter:description" content="We run $15M a year in operations for product brands. Lower costs, better margins and fewer stockouts. You focus on marketing.">
 <meta name="twitter:image" content="https://www.vybd.ai/og-ops.png">
 <script defer data-domain="vybd.ai" src="https://plausible.io/js/script.js"></script>
 <style>
@@ -283,6 +283,19 @@ body .ft-word{font-weight:900}
 .op-top-side{display:flex;flex-direction:column;gap:clamp(18px,1.6vw,26px)}
 .op-top-side .lead{max-width:44ch}
 @media (min-width:1024px){.op-top{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:end;column-gap:clamp(32px,5vw,96px)}}
+/* the outcome under the headline: one phrase at a time */
+.op-title{display:grid;gap:clamp(12px,1.2vw,20px)}
+.op-turn{margin:0;min-height:1.2em;font:600 clamp(1.6rem,1rem + 2.4vw,3.2rem)/1.15 var(--sans);letter-spacing:-.035em;color:var(--mint-ink)}
+.op-turn-w{display:inline-block;transition:opacity .35s ease,transform .35s ease}
+.op-turn-w.out{opacity:0;transform:translateY(.25em)}
+/* customer logos: grey until hovered */
+.op-logos{display:grid;gap:14px;margin-bottom:clamp(32px,3.6vw,60px);padding-top:clamp(20px,2vw,32px);border-top:1px solid var(--line-2)}
+.op-logos ul{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(20px,3vw,48px)}
+.op-logos img{display:block;height:clamp(26px,2.4vw,38px);width:auto;max-width:150px;object-fit:contain;filter:grayscale(1);opacity:.7;transition:filter .25s ease,opacity .25s ease}
+.op-logos li:hover img{filter:none;opacity:1}
+.op-logos li.sq img{height:clamp(44px,4vw,64px)}
+.op-logos img{mix-blend-mode:multiply} /* drops white backgrounds on JPEG and PNG logos */
+@media (prefers-reduced-motion:reduce){.op-turn-w,.op-logos img{transition:none}}
 /* the costs, one line each */
 .op-list{margin:0;border-top:2px solid var(--ink)}
 .op-list div{display:grid;gap:2px 32px;padding-block:clamp(14px,1.4vw,22px);border-bottom:1px solid var(--line-2)}
@@ -444,33 +457,53 @@ body .ft-word{font-weight:900}
   <div class="frame">
     <a class="lg" href="#main" aria-label="Vybd home"><svg viewBox="4 4 92 84" aria-hidden="true"><path d="M4 4 L36 4 L50 46 Z" fill="#5FD6BF"/><path d="M4 4 L50 46 L38 88 Z" fill="#1BB59B"/><path d="M96 4 L64 4 L50 46 Z" fill="#7E8AA3"/><path d="M96 4 L50 46 L62 88 Z" fill="#B9C2D3"/><path d="M38 88 L50 46 L62 88 Z" fill="#13987F"/></svg>Vybd</a>
     <a class="lk" href="#works">How it works</a>
-    <a class="lk" href="#price">Pricing</a>
     <a class="lk" href="/case-studies">Case studies</a>
-    <a class="lk" href="/ecosystem">Ecosystem</a>
-    <a class="lk" href="/give-back">Give back</a>
-    <a class="lk" href="/founders">For founders</a>
-    <a class="lk" href="/us">Enter the US</a>
+    <a class="lk" href="#price">Pricing</a>
+    <a class="lk" href="#results">Results</a>
     <label class="lang" title="Language"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2c2 2 2 10 0 12M8 2c-2 2-2 10 0 12"/></svg><span>EN</span><select aria-label="Language" data-lang><option value="en" lang="en" selected>English</option><option value="zh" lang="zh">中文</option><option value="ko" lang="ko">한국어</option><option value="ja" lang="ja">日本語</option><option value="fr" lang="fr">Français</option><option value="es" lang="es">Español</option></select></label>
     <a class="btn fill" href="/book?for=operations">Book a call</a>
     <button class="menu" type="button" id="mbtn" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
   </div>
 </header>
 <nav class="mnav" id="mnav" aria-label="Mobile" data-loc="mobile-nav">
-  <a href="#works">How it works</a><a href="#price">Pricing</a><a href="/case-studies">Case studies</a><a href="/ecosystem">Ecosystem</a><a href="/give-back">Give back</a><a href="/founders">For founders</a><a href="/us">Enter the US</a><a href="/book?for=operations">Book a call</a>
+  <a href="#works">How it works</a><a href="#results">Results</a><a href="/case-studies">Case studies</a><a href="#price">Pricing</a><a href="/book?for=operations">Book a call</a>
 </nav>
 
 <main id="main">
 
-<!-- 1 HERO: before and after, on one bar -->
+<!-- 1 HERO: one offer, what it gets you, who trusts us, then the before and after -->
 <section class="op-hero" id="top" data-loc="hero">
   <div class="frame">
     <div class="op-top">
-      <h1 class="h1" data-split>Keep more of <em>what you sell.</em></h1>
-      <div class="op-top-side">
-        <p class="lead">A senior operator joins your team with the systems of a much bigger company, and brings your costs down. <b>You focus on marketing. We run the rest.</b></p>
-        <div class="links"><a class="btn fill" href="/book?for=operations">Book a call <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
-        <p class="op-small">For brands from $10M to $50M a year. Smaller? <a href="/founders">See Vybd for founders</a></p>
+      <div class="op-title">
+        <h1 class="h1" data-split>Your operations, <em>run for you.</em></h1>
+        <!-- the outcome changes every 2.5 seconds (ops.js). Screen readers get the whole list once. -->
+        <p class="op-turn" id="op-turn"><span class="vh">Lower costs, better margins, fewer stockouts, less cash stuck in stock, no new hires and more profit per sale.</span><span class="op-turn-w" aria-hidden="true" data-words="Lower costs.|Better margins.|Fewer stockouts.|Less cash stuck in stock.|No new hires.|More profit per sale.">Lower costs.</span></p>
       </div>
+      <div class="op-top-side">
+        <p class="lead">We run <b>$15M a year</b> in operations for product brands. Stock, suppliers, orders, shipping and accounts. <b>You focus on marketing. We run the rest.</b></p>
+        <div class="links"><a class="btn fill" href="/book?for=operations">Book a call <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+        <p class="op-small">For brands from $10M to $50M a year.</p>
+      </div>
+    </div>
+    <!-- Customer logos. To add one: put <name>.webp (or .svg) in public/images/proof-logos/,
+         transparent background, 400px+ wide. Then copy one <li> line below.
+         Square or round logos get class="sq" so they show larger. Named customers only. -->
+    <div class="op-logos">
+      <p class="op-small">Brands we run operations for</p>
+      <ul>
+        <li><img src="/images/proof-logos/bayangrom.webp" alt="Bayangrom" loading="lazy" decoding="async"></li>
+        <li><img src="/images/proof-logos/karama.webp" alt="Karama" loading="lazy" decoding="async"></li>
+        <li><img src="/images/proof-logos/ollobot.webp" alt="Ollobot" loading="lazy" decoding="async"></li>
+        <li><img src="/images/proof-logos/mib.webp" alt="MIB Industries" loading="lazy" decoding="async"></li>
+        <li><img src="/images/proof-logos/cellre.webp" alt="Cellre" loading="lazy" decoding="async"></li>
+        <li><img src="/images/proof-logos/ouwr.webp" alt="Ouwr" loading="lazy" decoding="async"></li>
+        <li><img src="/images/proof-logos/emsworth.webp" alt="Emsworth" loading="lazy" decoding="async"></li>
+        <li><img src="/images/proof-logos/kashida-layone.webp" alt="Kashida Layone" loading="lazy" decoding="async"></li>
+        <li class="sq"><img src="/images/proof-logos/the-indian-tapas.webp" alt="The Indian Tapas" loading="lazy" decoding="async"></li>
+        <li class="sq"><img src="/images/proof-logos/masala-cafe.webp" alt="Masala Cafe" loading="lazy" decoding="async"></li>
+        <li class="sq"><img src="/images/proof-logos/sugat-green.webp" alt="Sugat" loading="lazy" decoding="async"></li>
+      </ul>
     </div>
     <div class="op-calc" id="margin">
       <div class="op-calc-top">
@@ -506,7 +539,7 @@ body .ft-word{font-weight:900}
         </tbody>
         <tfoot><tr><th scope="row"><i class="k-keep"></i>Operating profit</th><td>5%</td><td>8.3%</td></tr></tfoot>
       </table>
-        <p class="op-read">Our fee costs one point more than the team and systems it replaces. The gain comes from the supply chain, which costs 4.3 points less.</p>
+        <p class="op-read">Our fee costs one point more than your team and systems. The gain comes from the supply chain, which costs 4.3 points less.</p>
       </details>
     </div>
   </div>
@@ -564,70 +597,21 @@ body .ft-word{font-weight:900}
   </div>
 </section>
 
-<!-- 5 ECOSYSTEM -->
-<section class="sec op-eco" id="network">
-  <div class="frame">
-    <div class="op-eco-grid">
-      <div class="op-eco-copy">
-        <h2 class="h2">You also get <em>our network.</em></h2>
-        <p class="body">Your operator introduces partners from the Vybd Ecosystem. You choose. If a partner pays us a referral fee, we tell you.</p>
-        <div class="links"><a class="more" href="/ecosystem">See the Vybd Ecosystem</a></div>
-        <p class="op-small">Are you a partner? <a href="/ecosystem#join">Join here</a></p>
-      </div>
-      <ul class="op-partners"><li><b>Warehousing and fulfillment</b></li><li><b>Customs and freight</b></li><li><b>Packaging and labeling</b></li><li><b>Compliance</b></li><li><b>Accounting and tax</b></li></ul>
-    </div>
-  </div>
-</section>
-
-<!-- 6 GIVE BACK -->
-<section class="op-give" id="giving">
-  <div class="frame">
-    <div class="op-give-panel">
-      <div class="op-give-copy">
-        <h2 class="h2">Stock you cannot sell can still <em>do some good.</em></h2>
-        <p class="body">We send it to a nonprofit that asked for it, and give you the records for your accountant.</p>
-        <div class="links"><a class="btn out" href="/give-back">See the give-back program</a></div>
-        <p class="op-small">Run a nonprofit? <a href="/give-back/join">Apply here</a></p>
-      </div>
-      <ul class="op-gifts">
-        <li><b>100 pairs</b><span>of underwear given by Karama to nonprofits that asked for them</span></li>
-        <li><b>About $30,000</b><span>to UgandaWish in money and donations, from Emsworth and Bayangrom</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- 7 PRICE -->
+<!-- 5 PRICE -->
 <section class="sec op-price" id="price">
   <div class="frame">
     <div class="op-head">
       <h2 class="h2">One fee: 6–8% of net sales at $10 million a year. <em>The rate falls as you grow.</em></h2>
-      <p class="body">It covers your operator, our operations, sales channel and finance teams, the systems and the AI teammates.</p>
+      <p class="body">It covers your operator and our operations, sales and finance teams. It also covers the systems and the AI teammates.</p>
     </div>
     <details class="op-more">
       <summary><span>Indicative pricing. Final terms are agreed in writing.</span> <b>What costs extra</b></summary>
-      <p class="op-read">You pay these directly: warehousing, fulfillment, delivery and returns; freight, customs and duties; Shopify and other software; marketplace and payment fees; advertising. The fee is a fixed monthly amount, a share of net sales and AI usage. AI usage is capped, and the cap only rises if you approve it. Net sales are after returns, refunds, discounts and tax.</p>
+      <p class="op-read">You pay these directly: warehousing, fulfillment, delivery and returns; freight, customs and duties; Shopify and other software; marketplace and payment fees; advertising. The fee has three parts. A fixed monthly amount, a share of net sales and AI usage. AI usage has a cap. The cap rises only with your approval. Net sales are after returns, refunds, discounts and tax.</p>
     </details>
   </div>
 </section>
 
-<!-- 8 FOUNDERS -->
-<section class="op-split" id="self-use">
-  <div class="frame">
-    <div class="op-split-grid">
-      <div class="op-keep">
-        <h2 class="h2">Under $10 million a year?</h2>
-        <p class="body">We are building a version you run yourself, with AI teammates and no operator.</p>
-      </div>
-      <div class="op-take navy">
-        <h2 class="h2">Vybd for founders is coming.</h2>
-        <div class="links"><a class="btn mint" href="/founders">Join the waitlist <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 9 CLOSE -->
+<!-- 6 CLOSE -->
 <section class="final" id="begin" data-loc="final">
   <div class="frame">
     <div class="panel navy final-panel op-final">
@@ -637,7 +621,6 @@ body .ft-word{font-weight:900}
       </div>
       <ul class="op-routes">
         <li><a href="/enterprise"><b>Over $50 million?</b><span>See Vybd Enterprise</span></a></li>
-        <li><a href="/us"><b>Entering the US?</b><span>See how we launch brands there</span></a></li>
       </ul>
     </div>
   </div>
@@ -1000,6 +983,17 @@ window.VYBD_I18N={};
   /* links from before this page was the home: those sections now live on /us */
   if(/^#(who|how|pricing|calc|enterprise|stories|solutions|tower|problem|partner|contact|tier-[a-z]+)$/.test(location.hash)){location.replace('/us'+location.hash);return}
   V.start();
+
+  /* the outcome under the headline changes every 2.5 seconds. With reduced motion it stays on the first. */
+  var tw=document.querySelector('.op-turn-w');
+  if(tw&&!V.reduce){
+    var words=tw.getAttribute('data-words').split('|'),wi=0;
+    setInterval(function(){
+      if(document.hidden)return;
+      tw.classList.add('out');
+      setTimeout(function(){wi=(wi+1)%words.length;tw.textContent=words[wi];tw.classList.remove('out')},350);
+    },2500);
+  }
 
   /* before and after. Shares of net sales, from the table under the bar: same, supply chain, team, Vybd, profit.
      Two moves: the operator replaces most of the team cost, then supply chain costs come down and profit grows. */
