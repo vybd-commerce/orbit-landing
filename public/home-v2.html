@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Vybd | Your operations, run for you</title>
-<meta name="description" content="We run $15M a year in operations for product brands. Lower costs, better margins and fewer stockouts. You focus on marketing.">
+<meta name="description" content="We run $3.5M a year in operations for product brands. Lower costs, better margins and fewer stockouts. You focus on marketing.">
 <meta name="theme-color" content="#F3F5F1">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="canonical" href="https://www.vybd.ai/">
 <link rel="alternate" type="text/markdown" href="/llms.txt" title="Vybd for AI assistants">
 <meta property="og:title" content="Vybd | Your operations, run for you">
-<meta property="og:description" content="We run $15M a year in operations for product brands. Lower costs, better margins and fewer stockouts. You focus on marketing.">
+<meta property="og:description" content="We run $3.5M a year in operations for product brands. Lower costs, better margins and fewer stockouts. You focus on marketing.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.vybd.ai/">
 <meta property="og:site_name" content="Vybd">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="Vybd. Keep more of what you sell.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Vybd | Your operations, run for you">
-<meta name="twitter:description" content="We run $15M a year in operations for product brands. Lower costs, better margins and fewer stockouts. You focus on marketing.">
+<meta name="twitter:description" content="We run $3.5M a year in operations for product brands. Lower costs, better margins and fewer stockouts. You focus on marketing.">
 <meta name="twitter:image" content="https://www.vybd.ai/og-ops.png">
 <script defer data-domain="vybd.ai" src="https://plausible.io/js/script.js"></script>
 <style>
@@ -289,15 +289,20 @@ body .ft-word{font-weight:900}
 .op-turn-w{display:inline-block;transition:opacity .35s ease,transform .35s ease}
 .op-turn-w.out{opacity:0;transform:translateY(.25em)}
 /* customer logos: grey until hovered */
-.op-logos{display:grid;justify-items:center;gap:clamp(20px,2vw,32px);margin-bottom:clamp(40px,4.4vw,72px);padding-top:clamp(28px,2.8vw,44px);border-top:1px solid var(--line-2);text-align:center}
-.op-logos-h{margin:0;font-size:var(--fs-lead);line-height:1.35;color:var(--ink-2);max-width:46ch;text-wrap:balance}
-.op-logos-h b{color:var(--ink);font-weight:600}
-.op-logos ul{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:clamp(28px,3vw,44px) clamp(36px,5vw,72px);width:100%;max-width:clamp(560px,57vw,820px)}
-.op-logos img{display:block;height:clamp(26px,2.4vw,38px);width:auto;max-width:150px;object-fit:contain;filter:grayscale(1);opacity:.7;transition:filter .25s ease,opacity .25s ease}
+.op-logos{display:grid;justify-items:center;gap:clamp(14px,1.4vw,22px);margin-bottom:clamp(36px,4vw,64px);padding-top:clamp(24px,2.4vw,36px);border-top:1px solid var(--line-2);text-align:center}
+.op-logos-h{margin:0;font-size:var(--fs-sm);line-height:1.4;color:var(--ink-3)}
+.op-logos-h b{color:var(--ink-2);font-weight:600}
+.op-logos-run{width:100%}
+.op-logos ul{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:24px clamp(32px,4vw,56px);margin-inline:auto;max-width:clamp(560px,57vw,820px)}
+.op-logos img{display:block;height:clamp(22px,1.9vw,30px);width:auto;max-width:130px;object-fit:contain;filter:grayscale(1);opacity:.55;mix-blend-mode:multiply;transition:filter .25s ease,opacity .25s ease} /* multiply drops white backgrounds on JPEG and PNG logos */
 .op-logos li:hover img{filter:none;opacity:1}
-.op-logos li.sq img{height:clamp(44px,4vw,64px)}
-.op-logos li.wide img{max-width:200px} /* thin wordmarks need more width to be read */
-.op-logos img{mix-blend-mode:multiply} /* drops white backgrounds on JPEG and PNG logos */
+.op-logos li.sq img{height:clamp(34px,3vw,46px)}
+.op-logos li.wide img{max-width:170px} /* thin wordmarks need more width to be read */
+/* the carousel: ops.js adds .marq and a copy of the list. Faded at both ends, paused on hover. */
+.op-logos-run.marq{display:flex;width:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.op-logos-run.marq ul{flex:none;flex-wrap:nowrap;max-width:none;margin:0;padding-right:clamp(32px,4vw,56px);animation:op-marq 45s linear infinite}
+.op-logos-run.marq:hover ul{animation-play-state:paused}
+@keyframes op-marq{to{transform:translateX(-100%)}}
 @media (prefers-reduced-motion:reduce){.op-turn-w,.op-logos img{transition:none}}
 /* the costs, one line each */
 .op-list{margin:0;border-top:2px solid var(--ink)}
@@ -493,8 +498,9 @@ body .ft-word{font-weight:900}
          transparent background, 400px+ wide. Then copy one <li> line below.
          Square or round logos get class="sq" so they show larger. Named customers only. -->
     <div class="op-logos">
-      <p class="op-logos-h"><b>$15M a year</b> in operations, run by Vybd for these brands.</p>
-      <ul>
+      <p class="op-logos-h"><b>$3.5M a year</b> in operations, run by Vybd for these brands.</p>
+      <!-- one line that scrolls slowly (ops.js copies the list once so it loops). Still rows with reduced motion. -->
+      <div class="op-logos-run"><ul>
         <li><img src="/images/proof-logos/bayangrom-bm.webp" alt="Bayangrom" loading="lazy" decoding="async"></li>
         <li><img src="/images/proof-logos/karama-box.svg" alt="Karama" loading="lazy" decoding="async"></li>
         <li><img src="/images/proof-logos/ollobot-dark.svg" alt="Ollobot" loading="lazy" decoding="async"></li>
@@ -506,7 +512,7 @@ body .ft-word{font-weight:900}
         <li><img src="/images/proof-logos/cellre.webp" alt="Cellre" loading="lazy" decoding="async"></li>
         <li class="sq"><img src="/images/proof-logos/masala-cafe.webp" alt="Masala Cafe" loading="lazy" decoding="async"></li>
         <li><img src="/images/proof-logos/ouwr.webp" alt="Ouwr" loading="lazy" decoding="async"></li>
-      </ul>
+      </ul></div>
     </div>
     <div class="op-calc" id="margin">
       <div class="op-calc-top">
@@ -986,6 +992,15 @@ window.VYBD_I18N={};
   /* links from before this page was the home: those sections now live on /us */
   if(/^#(who|how|pricing|calc|enterprise|stories|solutions|tower|problem|partner|contact|tier-[a-z]+)$/.test(location.hash)){location.replace('/us'+location.hash);return}
   V.start();
+
+  /* customer logos: one scrolling line. A copy of the list follows the first, so the loop has no gap. */
+  var run=document.querySelector('.op-logos-run');
+  if(run&&!V.reduce){
+    var copy=run.firstElementChild.cloneNode(true);
+    copy.setAttribute('aria-hidden','true');
+    copy.querySelectorAll('img').forEach(function(im){im.alt=''});
+    run.appendChild(copy);run.classList.add('marq');
+  }
 
   /* the outcome under the headline changes every 2.5 seconds. With reduced motion it stays on the first. */
   var tw=document.querySelector('.op-turn-w');
