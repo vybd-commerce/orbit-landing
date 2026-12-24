@@ -289,11 +289,14 @@ body .ft-word{font-weight:900}
 .op-turn-w{display:inline-block;transition:opacity .35s ease,transform .35s ease}
 .op-turn-w.out{opacity:0;transform:translateY(.25em)}
 /* customer logos: grey until hovered */
-.op-logos{display:grid;gap:14px;margin-bottom:clamp(32px,3.6vw,60px);padding-top:clamp(20px,2vw,32px);border-top:1px solid var(--line-2)}
-.op-logos ul{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(20px,3vw,48px)}
+.op-logos{display:grid;justify-items:center;gap:clamp(20px,2vw,32px);margin-bottom:clamp(40px,4.4vw,72px);padding-top:clamp(28px,2.8vw,44px);border-top:1px solid var(--line-2);text-align:center}
+.op-logos-h{margin:0;font-size:var(--fs-lead);line-height:1.35;color:var(--ink-2);max-width:46ch;text-wrap:balance}
+.op-logos-h b{color:var(--ink);font-weight:600}
+.op-logos ul{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:clamp(28px,3vw,44px) clamp(36px,5vw,72px);width:100%;max-width:clamp(560px,57vw,820px)}
 .op-logos img{display:block;height:clamp(26px,2.4vw,38px);width:auto;max-width:150px;object-fit:contain;filter:grayscale(1);opacity:.7;transition:filter .25s ease,opacity .25s ease}
 .op-logos li:hover img{filter:none;opacity:1}
 .op-logos li.sq img{height:clamp(44px,4vw,64px)}
+.op-logos li.wide img{max-width:200px} /* thin wordmarks need more width to be read */
 .op-logos img{mix-blend-mode:multiply} /* drops white backgrounds on JPEG and PNG logos */
 @media (prefers-reduced-motion:reduce){.op-turn-w,.op-logos img{transition:none}}
 /* the costs, one line each */
@@ -481,7 +484,7 @@ body .ft-word{font-weight:900}
         <p class="op-turn" id="op-turn"><span class="vh">Lower costs, better margins, fewer stockouts, less cash stuck in stock, no new hires and more profit per sale.</span><span class="op-turn-w" aria-hidden="true" data-words="Lower costs.|Better margins.|Fewer stockouts.|Less cash stuck in stock.|No new hires.|More profit per sale.">Lower costs.</span></p>
       </div>
       <div class="op-top-side">
-        <p class="lead">We run <b>$15M a year</b> in operations for product brands. Stock, suppliers, orders, shipping and accounts. <b>You focus on marketing. We run the rest.</b></p>
+        <p class="lead">We run stock, suppliers, orders, shipping and accounts for product brands. <b>You focus on marketing. We run the rest.</b></p>
         <div class="links"><a class="btn fill" href="/book?for=operations">Book a call <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
         <p class="op-small">For brands from $10M to $50M a year.</p>
       </div>
@@ -490,19 +493,19 @@ body .ft-word{font-weight:900}
          transparent background, 400px+ wide. Then copy one <li> line below.
          Square or round logos get class="sq" so they show larger. Named customers only. -->
     <div class="op-logos">
-      <p class="op-small">Brands we run operations for</p>
+      <p class="op-logos-h"><b>$15M a year</b> in operations, run by Vybd for these brands.</p>
       <ul>
         <li><img src="/images/proof-logos/bayangrom-bm.webp" alt="Bayangrom" loading="lazy" decoding="async"></li>
         <li><img src="/images/proof-logos/karama-box.svg" alt="Karama" loading="lazy" decoding="async"></li>
-        <li><img src="/images/proof-logos/ollobot.webp" alt="Ollobot" loading="lazy" decoding="async"></li>
-        <li><img src="/images/proof-logos/mib.webp" alt="MIB Industries" loading="lazy" decoding="async"></li>
-        <li><img src="/images/proof-logos/cellre.webp" alt="Cellre" loading="lazy" decoding="async"></li>
-        <li><img src="/images/proof-logos/ouwr.webp" alt="Ouwr" loading="lazy" decoding="async"></li>
-        <li><img src="/images/proof-logos/emsworth.webp" alt="Emsworth" loading="lazy" decoding="async"></li>
-        <li><img src="/images/proof-logos/kashida-layone.webp" alt="Kashida Layone" loading="lazy" decoding="async"></li>
+        <li><img src="/images/proof-logos/ollobot-dark.svg" alt="Ollobot" loading="lazy" decoding="async"></li>
+        <li class="sq"><img src="/images/proof-logos/mib-badge.webp" alt="MIB Industries" loading="lazy" decoding="async"></li>
+        <li class="wide"><img src="/images/proof-logos/emsworth.webp" alt="Emsworth" loading="lazy" decoding="async"></li>
         <li class="sq"><img src="/images/proof-logos/the-indian-tapas.webp" alt="The Indian Tapas" loading="lazy" decoding="async"></li>
-        <li class="sq"><img src="/images/proof-logos/masala-cafe.webp" alt="Masala Cafe" loading="lazy" decoding="async"></li>
+        <li class="wide"><img src="/images/proof-logos/kashida-layone.webp" alt="Kashida Layone" loading="lazy" decoding="async"></li>
         <li class="sq"><img src="/images/proof-logos/sugat-green.webp" alt="Sugat" loading="lazy" decoding="async"></li>
+        <li><img src="/images/proof-logos/cellre.webp" alt="Cellre" loading="lazy" decoding="async"></li>
+        <li class="sq"><img src="/images/proof-logos/masala-cafe.webp" alt="Masala Cafe" loading="lazy" decoding="async"></li>
+        <li><img src="/images/proof-logos/ouwr.webp" alt="Ouwr" loading="lazy" decoding="async"></li>
       </ul>
     </div>
     <div class="op-calc" id="margin">
