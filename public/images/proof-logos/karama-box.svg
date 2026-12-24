@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 508 180" width="508" height="180"><defs>
+<path id="k" d="M.182.667H.08V0H.182V.276L.202.296.44 0H.576L.273.365.574.667H.44L.182.401V.667Z"/>
+<path id="a" d="M.542 0H.652L.336.706.004 0H.114L.187.161H.472L.542 0M.229.257.332.483.431.257H.229Z"/>
+<path id="r" d="M.08.667V0H.182V.273H.2L.391 0H.514L.306.285C.395.305.454.375.454.471.454.5.448.579.375.628.332.657.28.667.199.667H.08M.182.573H.217C.267.573.356.564.356.47.356.364.242.361.214.361H.182V.573Z"/>
+<path id="m" d="M.164 0 .234.403.426-.031.62.402.688 0H.792L.666.717.432.199.2.717.06 0H.164Z"/>
+</defs><rect width="508" height="100%" fill="#020202"/><rect x="504" width="4" height="100%" fill="#0a0a0a"/><rect x="505" width="1" height="100%" fill="#3f3f3f"/><rect x="506" width="1" height="100%" fill="#888"/><g fill="#fff"><use href="#k" transform="matrix(61.58 0 0 -54.81 90.07 110.3)"/><use href="#a" transform="matrix(61.58 0 0 -54.81 140.75 110.3)"/><use href="#r" transform="matrix(61.58 0 0 -54.81 195.07 110.3)"/><use href="#a" transform="matrix(61.58 0 0 -54.81 242.75 110.3)"/><use href="#m" transform="matrix(61.58 0 0 -54.81 297.31 110.3)"/><use href="#a" transform="matrix(61.58 0 0 -54.81 363.75 110.3)"/></g></svg>
