@@ -15,6 +15,7 @@ HEADS={
     'founders.html':{'path':'/founders','img':('og-founders.png','Vybd for founders. You focus on marketing, we run the rest.')},
     'us.html':{'path':'/us','img':US_IMG,'langs':True},
     'ecosystem.html':{'path':'/ecosystem','img':US_IMG},
+    'bayangrom.html':{'path':'/work/bayangrom','img':('og-ops.png','Vybd. Keep more of what you sell.')},
 }
 def head(title,desc,out):
     if out not in HEADS: return ''
@@ -41,20 +42,20 @@ def dicts(src):
     return 'window.VYBD_I18N='+json.dumps(out,ensure_ascii=False,separators=(',',':'))+';'
 # English-only pages carry no dictionaries, so a saved language doesn't half-translate them
 EN_ONLY='window.VYBD_I18N={};'
-EN_PAGES=('index.html','founders.html','give-back-join.html','give-back-mou.html')
+EN_PAGES=('index.html','founders.html','bayangrom.html','give-back-join.html','give-back-mou.html')
 # <body data-page>: i18n.js picks the page's language URLs from it, and it is the page name in vybd_site_events
-NAMES={'index.html':'home','founders.html':'founders','us.html':'us','ecosystem.html':'ecosystem'}
+NAMES={'index.html':'home','bayangrom.html':'bayangrom','founders.html':'founders','us.html':'us','ecosystem.html':'ecosystem'}
 # the give-back MOU: raise the version when its text changes; clear MOU_STATUS once a lawyer has reviewed it
 MOU_VERSION='1.0'
 MOU_STATUS='Draft, under legal review'
 def page(title,desc,body,css,js,out):
     foot=open(os.path.join(D,'src','footer.html')).read()
     if out=='us.html': foot=foot.replace('href="us.html#','href="#')
-    if out in ('index.html','founders.html'): foot=foot.replace('We help you build a business in America.','You focus on marketing. We run the rest.').replace('<a href="index.html">Vybd Operations</a>','<a href="index.html">Vybd Operations</a><a href="founders.html">Vybd for founders</a>')
+    if out in ('index.html','founders.html','bayangrom.html'): foot=foot.replace('We help you build a business in America.','You focus on marketing. We run the rest.').replace('<a href="index.html">Vybd Operations</a>','<a href="index.html">Vybd Operations</a><a href="founders.html">Vybd for founders</a>')
     libs=''.join('<script src="%s"></script>'%u for u in LIBS)
-    h='<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n<title>%s</title>\n<meta name="description" content="%s">\n<meta name="theme-color" content="#F3F5F1">\n%s<style>\n%s\n%s\n%s\n</style>\n</head>\n<body data-page="%s">\n%s\n%s\n<script>\n%s\n</script>\n<script>\n%s\n</script>\n<script>\n%s\n</script>\n</body>\n</html>\n'%(title,desc,'<!--head-->',r('font.css'),r('common.css'),''.join(r(c) for c in css.split('+')),NAMES.get(out,'social'),r(body).replace('{{FOOTER}}',foot).replace('{{LOGO}}',LOGO).replace('{{MAP}}',open(os.path.join(D,'src','worldmap.txt')).read()).replace('{{ARR}}',ARR).replace('{{LANG}}',LANG).replace('{{ORBIT}}',ORBIT).replace('{{MOU_VERSION}}',MOU_VERSION).replace('{{MOU_STATUS}}',MOU_STATUS),libs,r('common.js')+'\n'+(EN_ONLY if out in EN_PAGES else dicts(title+' '+desc+' '+r(body).replace('{{FOOTER}}',foot)+r(js)+r('common.js')+r('i18n.js')))+'\n'+r('i18n.js'),r('analytics.js'),r(js))
+    h='<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n<title>%s</title>\n<meta name="description" content="%s">\n<meta name="theme-color" content="#F3F5F1">\n%s<style>\n%s\n%s\n%s\n</style>\n</head>\n<body data-page="%s">\n%s\n%s\n<script>\n%s\n</script>\n<script>\n%s\n</script>\n<script>\n%s\n</script>\n</body>\n</html>\n'%(title,desc,'<!--head-->',r('font.css'),r('common.css'),''.join(r(c) for c in css.split('+')),NAMES.get(out,'social'),r(body).replace('{{FOOTER}}',foot).replace('{{LOGO}}',LOGO).replace('{{MAP}}',open(os.path.join(D,'src','worldmap.txt')).read()).replace('{{USMAP}}',open(os.path.join(D,'src','usmap.txt')).read()).replace('{{ARR}}',ARR).replace('{{LANG}}',LANG).replace('{{ORBIT}}',ORBIT).replace('{{MOU_VERSION}}',MOU_VERSION).replace('{{MOU_STATUS}}',MOU_STATUS),libs,r('common.js')+'\n'+(EN_ONLY if out in EN_PAGES else dicts(title+' '+desc+' '+r(body).replace('{{FOOTER}}',foot)+r(js)+r('common.js')+r('i18n.js')))+'\n'+r('i18n.js'),r('analytics.js'),r(js))
     # askinkind.html and what-is-vybd.html are drafts with no live route, so they stay in dist/
-    PUB={'index.html':'home-v2.html','founders.html':'v2/founders.html','us.html':'us-v2.html','social-commerce.html':'v2/social-commerce.html','give-back.html':'v2/give-back.html','give-back-join.html':'v2/give-back-join.html','give-back-mou.html':'v2/give-back-mou.html','ecosystem.html':'v2/ecosystem.html','ecosystem-partner.html':'v2/ecosystem-partner.html'}
+    PUB={'index.html':'home-v2.html','founders.html':'v2/founders.html','us.html':'us-v2.html','social-commerce.html':'v2/social-commerce.html','give-back.html':'v2/give-back.html','give-back-join.html':'v2/give-back-join.html','give-back-mou.html':'v2/give-back-mou.html','ecosystem.html':'v2/ecosystem.html','ecosystem-partner.html':'v2/ecosystem-partner.html','bayangrom.html':'v2/bayangrom.html'}
     if '--publish' in sys.argv and out in PUB:
         # site paths, so links stay on the host being tested
         p=h.replace('href="https://www.vybd.ai/','href="/')
@@ -66,7 +67,8 @@ def page(title,desc,body,css,js,out):
     os.makedirs(os.path.join(D,'dist'),exist_ok=True)
     h=h.replace('<!--head-->','')
     open(os.path.join(D,'dist',out),'w').write(h);print(out,len(h))
-page('Vybd | Your operations, run for you','We run $3.5M a year in operations for product brands. Lower costs, better margins and fewer stockouts. You focus on marketing.','ops.html','ops.css','ops.js','index.html')
+page('Vybd | Your operations, run for you','We run operations and supply chain for product brands from $1M in sales. Costs typically fall about 10% in the first year, with one fee. You focus on marketing.','ops.html','ops.css','ops.js','index.html')
+page('Bayangrom: from zero to a US business in 60 days | Vybd','How Vybd took Bayangrom, an Indian art and apparel brand, to its first US orders in 60 days: customs, three warehouses, 3-day shipping to over 95% of the US, and 22% lower shipping cost per order.','bayangrom.html','ops.css+bayangrom.css','bayangrom.js','bayangrom.html')
 page('Vybd for founders | You focus on marketing, we run the rest','AI teammates for founders who run a brand on their own: stock, suppliers, shipping and cash. You approve every payment and order. Join the waitlist.','founders.html','ops.css+founders.css','founders.js','founders.html')
 page('Vybd | Build your business in America','Vybd is your US operating partner: the team, technology and infrastructure to enter the US, run your operations and grow.','home.html','home.css','home.js','us.html')
 page('Vybd Social-First Ops','Vybd runs inventory, fulfillment, listings and data for brands selling on TikTok Shop, Amazon and DTC. AI agents plus senior operators.','social.html','social.css','social.js','social-commerce.html')

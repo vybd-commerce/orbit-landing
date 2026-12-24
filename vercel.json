@@ -87,6 +87,7 @@
         { "source": "/ecosystem/partner", "destination": "/v2/ecosystem-partner.html" },
         { "source": "/ecosystem", "destination": "/v2/ecosystem.html" },
         { "source": "/founders", "destination": "/v2/founders.html" },
+        { "source": "/work/bayangrom", "destination": "/v2/bayangrom.html" },
         {
             "source": "/rainmaker",
             "destination": "/rainmaker.html"
