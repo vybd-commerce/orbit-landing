@@ -8,7 +8,7 @@ web
 
 ## Users
 Lead audience for the home page (confirmed 2026-12-22):
-- **Established brands, $10M to $50M a year, in any country,** whose supply chain and operations costs keep rising. They want what a large company has (senior operators, systems, buying discipline) without building the department. The message: lower costs, better margin, more profit to grow with; they keep the marketing and Vybd runs the rest.
+- **Product brands from $1M to over $50M a year, in any country,** whose supply chain and operations costs keep rising. Speak to the CFO or supply chain lead: operations and supply chain costs typically fall about 10% in the first year (soft wording, never "guaranteed"). Overhead (payroll, software, agencies) folds into one fee; do not say Vybd replaces people. They want what a large company has (senior operators, systems, buying discipline) without building the department. The message: lower costs, better margin, more profit to grow with; they keep the marketing and Vybd runs the rest.
 
 Also primary:
 - **Makers outside the US ready to sell there.** Manufacturers and online sellers doing well at home, often in Asia or Europe, who want US customers without opening a US office. Their job: understand the US market, clear regulations and customs, and launch without hiring six separate vendors.
@@ -36,7 +36,7 @@ Visitors evaluate Vybd before a sales call. They read pricing, use the profit ca
   | Maker abroad, wants to test | /test-drop | Test Drop: $3,000 + 15% of US sales, up to 500 units | Book a Test Drop intro (/book?for=drop) |
   | Maker abroad or new brand, ready | /us | US Launch: $20,000 once | Plan my launch (/book?for=launch) |
   | Already selling in the US, under $10M | /us#pricing | US Scale: from $3,000/mo + 12% of US sales | Talk to us about US Scale (/book?for=scale) |
-  | Established brand, $10M to $50M, any country | / | Vybd Operations: a named senior operator (10+ years) joins the team with our technology and AI teammates. 6–8% of net sales at $10M a year, indicative; time commitment agreed on the call | Book a call (/book?for=operations) |
+  | Product brand, $1M to $50M+, any country | / | Vybd Operations: a named senior operator (10+ years) joins the team with our technology and partners. One fee, a share of the sales of the goods we move: 20% at $1M, 18% at $5M, 16% at $10M, 15% at $25M, 10–15% over $50M, indicative. Covers operator, systems, warehousing and shipping; freight, customs and duties billed at cost; time commitment agreed on the call | Book a call (/book?for=operations) |
   | Solo founder or brand under $10M, wants to run it alone | /founders | Self-use operations tool: same technology and AI teammates, no human operator. **Not live: waitlist only, no price.** Not the same product as Vybd Plan | Join the waitlist |
   | Product company with proven demand, any market | /operations (unlisted, noindex) | Day-to-day operations run by Vybd: 23% of net sales at $500K a year, 18% at $1M, 6–8% at $10M, indicative. **Differs from US Scale; settle before linking it publicly** | Book a call (/book) |
   | $50M+ operator | /enterprise | Vybd Enterprise: custom | Talk to an operator (/book?for=enterprise) |
@@ -57,7 +57,7 @@ Visitors evaluate Vybd before a sales call. They read pricing, use the profit ca
 - Customer logos on `/`: `public/images/proof-logos/`, listed in `redesign/v2-site/src/ops.html`.
 - Six case studies with real outcomes (`src/pages/redesign/cases.ts`, `caseDetails.ts`): Karama, Kashida Layone, TanRom Lifesciences, Flavor Atlas, Emsworth, The Indian Tapas.
 - Founder essays (`src/home/essays/`).
-- Bayangrom: −22% shipping cost, −28% excess inventory, about $180K recovered (India and US, October 2025 to October 2026). The brand is under $1M in revenue; say so next to the figures.
+- Bayangrom: zero to first US orders in 60 days; three warehouses (Jersey City, Los Angeles, Arizona), 3-day shipping to over 95% of the US; shipping cost per order $9.20 to $7.15 (−22%), lead time 5.2 to 3.4 days (−35%), −28% excess inventory, −40% stockouts, +6 points gross margin (India and US, October 2025 to October 2026). Do not use the $180K figure on the home page or the story (December 2026 decision). Story page: `redesign/v2-site/src/bayangrom.html`, at /work/bayangrom.
 - The home page margin table is a worked example with our own assumptions, not client data. Keep the label.
 - Trustpilot widget (`src/components/TrustpilotWidget.tsx`).
 - Dollar figures on the home page are illustrative examples, not quotes. Partner scores are examples. Ask In Kind has no platform statistics yet. Do not invent numbers, logos or testimonials.

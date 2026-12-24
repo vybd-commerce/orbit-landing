@@ -13,7 +13,7 @@ These files are written for AI assistants. Pick the briefing that matches the pe
 
 ## Pages
 
-- [Home](https://www.vybd.ai/): operations for brands from $10M to $50M a year. A senior operator joins the team with Vybd's technology and AI teammates and brings supply chain costs down; the brand keeps the marketing. 6–8% of net sales at $10M a year, indicative. Brands under $10M: see Vybd for founders.
+- [Home](https://www.vybd.ai/): operations for product brands from $1M to over $50M a year. A senior operator joins the team with Vybd's technology and partners; operations and supply chain costs typically fall about 10% in the first year, and the brand keeps the marketing. One fee, a share of the sales of the goods Vybd moves: 20% at $1M a year, falling to 10–15% over $50M, indicative. Case study: [Bayangrom](https://www.vybd.ai/work/bayangrom).
 - [Vybd for founders](https://www.vybd.ai/founders): AI teammates for solo founders and brands under $10M, without a human operator. Not open yet; waitlist only.
 - [Entering the US](https://www.vybd.ai/us): overview for brands launching or growing in the US (from abroad or already here), with Vybd Plan ($33/month brand planning app), US Launch and US Scale pricing and a profitability calculator.
 - [Enterprise](https://www.vybd.ai/enterprise): for established US brands: data layer, AI agents and reporting.

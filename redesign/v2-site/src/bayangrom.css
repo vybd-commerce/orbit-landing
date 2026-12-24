@@ -1,0 +1,72 @@
+/* ===== /work/bayangrom: the Bayangrom case study. Shares charts and the map with ops.css ===== */
+.bg-hero{padding-block:clamp(28px,3vw,56px) clamp(40px,5vw,88px)}
+.bg-back{display:inline-flex;align-items:center;gap:.5em;margin-bottom:clamp(24px,3vw,48px);font-size:var(--fs-sm);color:var(--ink-3);text-decoration:none}
+.bg-back::before{content:"";width:.5em;height:.5em;border:solid currentColor;border-width:0 0 1.5px 1.5px;transform:rotate(45deg)}
+.bg-back:hover{color:var(--ink)}
+.bg-eyebrow{margin:0 0 16px;font:500 var(--fs-sm)/1.2 var(--sans);color:var(--mint-ink)}
+.bg-top{display:grid;gap:clamp(20px,3vw,48px);margin-bottom:clamp(32px,4vw,64px)}
+.bg-top .h1{font-size:clamp(2.4rem,1.3rem + 3.8vw,5rem);letter-spacing:-.04em;max-width:16ch}
+.bg-top .lead{max-width:44ch}
+@media (min-width:1024px){.bg-top{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:end;column-gap:clamp(32px,5vw,96px)}}
+.bg-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;border-top:2px solid var(--ink)}
+.bg-strip div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:8px;padding:clamp(16px,1.8vw,28px) clamp(12px,1.4vw,24px) 0 0}
+.bg-strip dt{font-size:var(--fs-sm);color:var(--ink-3);line-height:1.3}
+.bg-strip dd{margin:0;font:800 clamp(2.4rem,1.6rem + 3vw,4.6rem)/.95 var(--sans);letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.bg-strip div:nth-child(2) dd,.bg-strip div:nth-child(3) dd{color:var(--mint-ink)}
+@media (min-width:900px){.bg-strip{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.bg-ch{background:var(--paper-2)}
+.bg-ch-grid{display:grid;gap:clamp(32px,4vw,72px);align-items:center}
+.bg-ch-copy{display:grid;gap:clamp(16px,1.6vw,24px)}
+.bg-ch-copy .body{color:var(--ink-2);max-width:52ch}
+.bg-photos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1vw,16px);align-items:end}
+.bg-photos .photo:first-child{aspect-ratio:3/4}.bg-photos .photo:last-child{aspect-ratio:1;background:#0b0b0b}
+@media (min-width:1024px){.bg-ch-grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+
+/* five steps on one track: the line fills as the section comes into view */
+.bg-track{position:relative;display:grid;gap:clamp(20px,2vw,28px);counter-reset:none}
+.bg-track::before,.bg-track::after{content:"";position:absolute;left:19px;top:20px;bottom:20px;width:2px;background:var(--line-2)}
+.bg-track::after{background:var(--mint);transform-origin:top;transition:transform 2s var(--ease)}
+.m .bg-track:not(.in)::after{transform:scaleY(0)}
+.bg-track li{position:relative;display:grid;gap:6px;padding-left:64px}
+.bg-track p{margin:0;color:var(--ink-2);max-width:34ch}
+.bg-n{position:absolute;left:0;top:0;z-index:1;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;font:700 15px/1 var(--sans)}
+.bg-track-end{margin:clamp(24px,3vw,40px) 0 0;font-size:var(--fs-lead);color:var(--ink-2)}.bg-track-end b{color:var(--mint-ink);font-weight:700}
+@media (min-width:1024px){
+  .bg-track{grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(16px,2vw,32px)}
+  .bg-track::before,.bg-track::after{left:20px;right:20px;top:19px;bottom:auto;width:auto;height:2px}
+  .bg-track::after{transform-origin:left}
+  .m .bg-track:not(.in)::after{transform:scaleX(0)}
+  .bg-track li{padding:60px 0 0}
+}
+
+.bg-reach{background:var(--card)}
+.bg-reach-grid{display:grid;gap:clamp(32px,4vw,72px);align-items:center}
+.bg-map{margin:0}
+.bg-map .us-sites text{stroke:var(--card)}
+.bg-reach-copy{display:grid;gap:clamp(16px,1.6vw,24px)}
+.bg-reach-copy .body{color:var(--ink-2);max-width:48ch}
+@media (min-width:1024px){.bg-reach-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+
+.bg-charts{display:grid;gap:clamp(24px,3vw,48px) clamp(32px,4vw,72px)}
+.bg-chart{border-bottom:1px solid var(--line-2)}
+.bg-chart .op-k small{font-weight:400;color:var(--ink-3);font-size:var(--fs-sm)}
+.bg-chart .op-ship-bars p{grid-template-columns:4em minmax(0,1fr) 4.6em}
+.bg-chart .op-big b{font-size:clamp(2rem,1.5rem + 2vw,3.4rem)}
+.bg-margin{margin:clamp(24px,3vw,40px) 0 0;font-size:var(--fs-lead);color:var(--ink-2)}.bg-margin b{color:var(--mint-ink);font-weight:700}
+@media (min-width:900px){.bg-charts{grid-template-columns:1fr 1fr}}
+
+.bg-cmp{border-top:2px solid var(--ink)}
+.bg-cmp>div{display:grid;gap:4px 32px;padding-block:clamp(14px,1.4vw,20px);border-bottom:1px solid var(--line-2)}
+.bg-cmp b{font-weight:600}
+.bg-cmp span{color:var(--ink-3)}
+.bg-cmp span:last-child{color:var(--ink)}
+.bg-cmp-h span{font-size:var(--fs-sm);color:var(--ink-3)!important}
+@media (max-width:759px){.bg-cmp-h{display:none!important}.bg-cmp span:last-child::before{content:"Vybd: ";color:var(--mint-ink);font-weight:600}}
+@media (min-width:760px){.bg-cmp>div{grid-template-columns:minmax(0,4fr) minmax(0,4fr) minmax(0,5fr)}}
+
+.bg-quote{padding-top:0}
+.bg-quote blockquote{margin:0;padding-top:clamp(40px,5vw,80px);border-top:1px solid var(--line-2)}
+.bg-quote blockquote p{max-width:30ch;margin:0;font:400 clamp(1.5rem,1.1rem + 1.6vw,2.6rem)/1.25 var(--sans);letter-spacing:-.025em}
+.bg-quote footer{margin-top:20px;color:var(--ink-3)}
+@media (prefers-reduced-motion:reduce){.bg-track::after{transition:none}}

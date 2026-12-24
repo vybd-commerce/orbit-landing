@@ -34,7 +34,7 @@ Nav/footer are repeated on every page — listed once under **Global**.
 
 ## `/` — Home (since December 2026)
 
-Copy lives in `redesign/v2-site/src/ops.html`. Headline: **Keep more of what you sell.** The self-use page for smaller brands is at `/founders` (`founders.html` in the same folder). The US-entry page is at `/us` (`redesign/v2-site/src/home.html`).
+Copy lives in `redesign/v2-site/src/ops.html`. Headline: **Your operations, run for you.** Promise: operations and supply chain costs typically fall about 10% in the first year ($250K for a $10M brand, worked example in `#costs`). Fee: 20% of the sales of the goods we move at $1M, falling to 10–15% over $50M. Bayangrom story: `bayangrom.html` in the same folder, served at `/work/bayangrom`. The self-use page for smaller brands is at `/founders` (`founders.html` in the same folder). The US-entry page is at `/us` (`redesign/v2-site/src/home.html`).
 
 ---
 
@@ -386,8 +386,8 @@ Node graph labels *(src/components/ArchitectureNodeGraph.tsx)*:
 
 ---
 
-## `/work/bayangrom` — Bayangrom Case Study
-*(src/pages/BayangromCaseStudyPage.tsx)*
+## Old `/work/bayangrom` — Bayangrom Case Study (React, replaced)
+*(src/pages/BayangromCaseStudyPage.tsx. Since December 2026, Vercel serves `/work/bayangrom` from `redesign/v2-site/src/bayangrom.html`; this copy is kept for reference.)*
 
 ### SEO
 - Title: How Bayangrom built a scalable US supply chain with Vybd

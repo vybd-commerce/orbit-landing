@@ -6,35 +6,35 @@
 </div>
 <header class="gnav" data-loc="nav">
   <div class="frame">
-    <a class="lg" href="#main" aria-label="Vybd home">{{LOGO}}Vybd</a>
+    <a class="lg" href="https://www.vybd.ai/" aria-label="Vybd home">{{LOGO}}Vybd</a>
+    <a class="lk" href="#costs">Savings</a>
     <a class="lk" href="#works">How it works</a>
-    <a class="lk" href="https://www.vybd.ai/case-studies">Case studies</a>
-    <a class="lk" href="#price">Pricing</a>
     <a class="lk" href="#results">Results</a>
+    <a class="lk" href="#price">Pricing</a>
     {{LANG}}
     <a class="btn fill" href="https://www.vybd.ai/book?for=operations">Book a call</a>
     <button class="menu" type="button" id="mbtn" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
   </div>
 </header>
 <nav class="mnav" id="mnav" aria-label="Mobile" data-loc="mobile-nav">
-  <a href="#works">How it works</a><a href="#results">Results</a><a href="https://www.vybd.ai/case-studies">Case studies</a><a href="#price">Pricing</a><a href="https://www.vybd.ai/book?for=operations">Book a call</a>
+  <a href="#costs">Savings</a><a href="#works">How it works</a><a href="#results">Results</a><a href="https://www.vybd.ai/work/bayangrom">Bayangrom story</a><a href="#price">Pricing</a><a href="https://www.vybd.ai/book?for=operations">Book a call</a>
 </nav>
 
 <main id="main">
 
-<!-- 1 HERO: one offer, what it gets you, who trusts us, then the before and after -->
+<!-- 1 HERO: the promise, who trusts us, then one picture of the saving -->
 <section class="op-hero" id="top" data-loc="hero">
   <div class="frame">
     <div class="op-top">
       <div class="op-title">
         <h1 class="h1" data-split>Your operations, <em>run for you.</em></h1>
-        <!-- the outcome changes every 2.5 seconds (ops.js). Screen readers get the whole list once. -->
-        <p class="op-turn" id="op-turn"><span class="vh">Lower costs, better margins, fewer stockouts, less cash stuck in stock, no new hires and more profit per sale.</span><span class="op-turn-w" aria-hidden="true" data-words="Lower costs.|Better margins.|Fewer stockouts.|Less cash stuck in stock.|No new hires.|More profit per sale.">Lower costs.</span></p>
+        <!-- the outcome changes every 1.6 seconds (ops.js). Screen readers get the whole list once. -->
+        <p class="op-turn" id="op-turn"><span class="vh">Lower costs, better margins, less cash in stock, one fee.</span><span class="op-turn-w" aria-hidden="true" data-words="Lower costs.|Better margins.|Less cash in stock.|One fee.">Lower costs.</span></p>
       </div>
       <div class="op-top-side">
-        <p class="lead">We run stock, suppliers, orders, shipping and accounts for product brands. <b>You focus on marketing. We run the rest.</b></p>
+        <p class="lead">We run stock, suppliers, freight, warehousing and orders for product brands. Operations and supply chain costs typically fall about 10% in the first year. <b>You focus on marketing. We run the rest.</b></p>
         <div class="links"><a class="btn fill" href="https://www.vybd.ai/book?for=operations">Book a call {{ARR}}</a></div>
-        <p class="op-small">For brands from $10M to $50M a year.</p>
+        <p class="op-small">For brands from $1 million to over $50 million in yearly sales.</p>
       </div>
     </div>
     <!-- Customer logos. To add one: put <name>.webp (or .svg) in public/images/proof-logos/,
@@ -44,7 +44,7 @@
       <p class="op-logos-h"><b>$3.5M a year</b> in operations, run by Vybd for these brands.</p>
       <!-- one line that scrolls slowly (ops.js copies the list once so it loops). Still rows with reduced motion. -->
       <div class="op-logos-run"><ul>
-        <li><img src="/images/proof-logos/bayangrom-bm.webp" alt="Bayangrom" loading="lazy" decoding="async"></li>
+        <li class="bm"><img src="/images/proof-logos/bayangrom-bm.webp" alt="Bayangrom" loading="lazy" decoding="async"></li>
         <li><img src="/images/proof-logos/karama-box.svg" alt="Karama" loading="lazy" decoding="async"></li>
         <li><img src="/images/proof-logos/ollobot-dark.svg" alt="Ollobot" loading="lazy" decoding="async"></li>
         <li class="sq"><img src="/images/proof-logos/mib-badge.webp" alt="MIB Industries" loading="lazy" decoding="async"></li>
@@ -57,108 +57,147 @@
         <li><img src="/images/proof-logos/ouwr.webp" alt="Ouwr" loading="lazy" decoding="async"></li>
       </ul></div>
     </div>
-    <div class="op-calc" id="margin">
-      <div class="op-calc-top">
-        <fieldset class="op-switch"><legend class="vh">Compare a brand before and after Vybd</legend>
-          <label><input type="radio" name="op-m" value="today" checked><span>Today</span></label>
-          <label><input type="radio" name="op-m" value="vybd"><span>With Vybd</span></label>
-        </fieldset>
-        <p class="op-step" id="op-step" aria-hidden="true">Before Vybd</p>
-        <p class="op-profit"><span><i class="k-keep" aria-hidden="true"></i>Example yearly profit</span> <b id="op-profit">$500,000</b></p>
-        <p class="vh" role="status" id="op-say"></p>
+    <!-- the saving for a $10M brand: two bars, today and with Vybd (ops.js grows them and counts the saving). Numbers match the table in #costs. -->
+    <figure class="op-sum" id="margin">
+      <figcaption class="op-sum-top">
+        <p class="op-sum-h">A brand with <b>$10 million</b> in yearly sales spends about a quarter of it on operations and supply chain.</p>
+        <p class="op-save"><span>Back in your pocket each year</span><b data-count data-to="250000" data-pre="$">$250,000</b></p>
+      </figcaption>
+      <div class="op-rows">
+        <div class="op-row">
+          <p class="op-row-l"><b>Today</b><span>$2.5M, 25% of sales</span></p>
+          <div class="op-track"><div class="op-stack" style="--w:100%">
+            <i class="c1" style="flex-grow:7"><span>Freight and duties</span></i>
+            <i class="c2" style="flex-grow:9"><span>Warehousing and shipping</span></i>
+            <i class="c3" style="flex-grow:5"><span>Payroll and overhead</span></i>
+            <i class="c4" style="flex-grow:1"><span>Software</span></i>
+            <i class="c5" style="flex-grow:3"><span>Excess stock</span></i>
+          </div></div>
+        </div>
+        <div class="op-row">
+          <p class="op-row-l"><b>With Vybd</b><span>$2.25M, 22.5% of sales</span></p>
+          <div class="op-track"><div class="op-stack" style="--w:90%">
+            <i class="cv" style="flex-grow:16"><span>One Vybd fee</span></i>
+            <i class="c1" style="flex-grow:5.5"><span>Freight and duties</span></i>
+            <i class="c5" style="flex-grow:1"><span></span></i>
+          </div><i class="op-gap"><span>−10%</span></i></div>
+        </div>
       </div>
-      <div class="op-bar" id="opbar" aria-hidden="true">
-        <i class="k-same" style="flex-grow:61"><span>Product, marketing, fees</span></i>
-        <i class="k-cost" style="flex-grow:26"><span>Supply chain <b>26%</b></span></i>
-        <i class="k-team" style="flex-grow:8"><span>Team <b>8%</b></span></i>
-        <i class="k-vybd" style="flex-grow:0"><span>Vybd <b>0%</b></span></i>
-        <i class="k-keep" style="flex-grow:5"><span>Profit <b>5%</b></span></i>
-      </div>
-      <details class="op-more">
-        <summary><span>Worked example for a brand with $10 million in net sales. Our assumptions, not a client or a promise.</span> <b>See the numbers</b></summary>
-        <table class="op-pl">
-        <caption class="vh">Worked example: share of net sales, today and with Vybd</caption>
-        <thead><tr><th scope="col">Share of net sales</th><th scope="col">Today</th><th scope="col">With Vybd</th></tr></thead>
-        <tbody>
-          <tr><th scope="row"><i class="k-same"></i>Product</th><td>30%</td><td>30%</td></tr>
-          <tr><th scope="row"><i class="k-same"></i>Marketing</th><td>25%</td><td>25%</td></tr>
-          <tr><th scope="row"><i class="k-same"></i>Payment and marketplace fees</th><td>6%</td><td>6%</td></tr>
-          <tr class="ch"><th scope="row"><i class="k-cost"></i>Freight and duties</th><td>8%</td><td>7.2%</td></tr>
-          <tr class="ch"><th scope="row"><i class="k-cost"></i>Warehousing and shipping</th><td>14%</td><td>11.5%</td></tr>
-          <tr class="ch"><th scope="row"><i class="k-cost"></i>Excess stock and write-offs</th><td>4%</td><td>3%</td></tr>
-          <tr class="ch"><th scope="row"><i class="k-team"></i>In-house operations team and systems</th><td>8%</td><td>2%</td></tr>
-          <tr class="ch"><th scope="row"><i class="k-vybd"></i>Vybd’s fee</th><td>0%</td><td>7%</td></tr>
-        </tbody>
-        <tfoot><tr><th scope="row"><i class="k-keep"></i>Operating profit</th><td>5%</td><td>8.3%</td></tr></tfoot>
-      </table>
-        <p class="op-read">Our fee costs one point more than your team and systems. The gain comes from the supply chain, which costs 4.3 points less.</p>
-      </details>
-    </div>
+      <p class="op-small op-sum-note">Worked example with our assumptions, not a client result or a promise. <a href="#costs">See where the saving comes from</a></p>
+    </figure>
   </div>
 </section>
 
-<!-- 2 HOW IT WORKS -->
+<!-- 2 WHERE THE 10% COMES FROM: one line per cost, today against with Vybd -->
+<section class="sec op-costs" id="costs">
+  <div class="frame">
+    <div class="op-head"><h2 class="h2">Where the 10% <em>comes from.</em></h2><p class="body">The same $10 million brand, line by line. Most of the saving comes from freight and stock. The overhead of running operations in house folds into one fee.</p></div>
+    <div class="op-lines" id="op-lines">
+      <div class="op-line">
+        <div class="op-line-t"><h3 class="h3">Freight and duties</h3><p>Your operator orders earlier, so less goes by air, and checks every duty code with your customs broker.</p></div>
+        <div class="op-pair">
+          <p><span>Today</span><i class="t" style="--v:.4375"></i><b>$700K</b></p>
+          <p><span>With Vybd</span><i class="v" style="--v:.34375"></i><b>$550K</b></p>
+        </div>
+        <p class="op-delta"><b>−$150K</b></p>
+      </div>
+      <div class="op-line">
+        <div class="op-line-t"><h3 class="h3">Excess stock and write-offs</h3><p>Purchases follow your sales plan, and stock that does not sell is cleared early.</p></div>
+        <div class="op-pair">
+          <p><span>Today</span><i class="t" style="--v:.1875"></i><b>$300K</b></p>
+          <p><span>With Vybd</span><i class="v" style="--v:.0625"></i><b>$100K</b></p>
+        </div>
+        <p class="op-delta"><b>−$200K</b></p>
+      </div>
+      <div class="op-line">
+        <div class="op-line-t"><h3 class="h3">Warehousing, shipping and overhead</h3><p>Warehouses, carriers, payroll, software and agencies become one Vybd fee: the people, systems, warehousing and shipping.</p></div>
+        <div class="op-pair">
+          <p><span>Today</span><i class="t" style="--v:.9375"></i><b>$1.5M</b></p>
+          <p><span>With Vybd</span><i class="v" style="--v:1"></i><b>$1.6M</b></p>
+        </div>
+        <p class="op-delta up"><b>+$100K</b></p>
+      </div>
+      <div class="op-line op-total">
+        <div class="op-line-t"><h3 class="h3">Operations and supply chain</h3><p>A yearly saving of 10%, and one invoice instead of many.</p></div>
+        <div class="op-pair">
+          <p><span>Today</span><b>$2.5M</b></p>
+          <p><span>With Vybd</span><b>$2.25M</b></p>
+        </div>
+        <p class="op-delta"><b>−$250K</b></p>
+      </div>
+    </div>
+    <p class="op-small op-lines-note">Worked example for a brand with $10 million in yearly sales. Our assumptions, not a client result or a promise. Results vary by business.</p>
+  </div>
+</section>
+
+<!-- 3 HOW IT WORKS -->
 <section class="sec op-works" id="works">
   <div class="frame">
     <div class="op-head"><h2 class="h2">First a person joins. <em>Then the costs come down.</em></h2></div>
     <div class="op-works-grid">
-      <figure class="photo op-photo"><img src="img/warehouse-team-1600.webp" srcset="img/warehouse-team-800.webp 800w, img/warehouse-team-1600.webp 1600w" sizes="(min-width:1024px) 42vw, 100vw" alt="Two colleagues talking as they walk through a warehouse aisle" width="1172" height="780" loading="lazy" decoding="async"></figure>
+      <figure class="photo op-photo"><img src="img/warehouse-team-1600.webp" srcset="img/warehouse-team-800.webp 800w, img/warehouse-team-1600.webp 1172w" sizes="(min-width:1024px) 36vw, 100vw" alt="Two colleagues talking as they walk through a warehouse aisle" width="1172" height="780" loading="lazy" decoding="async"></figure>
       <ol class="op-steps">
         <li><h3 class="h3">A senior operator joins your team</h3><p>One named person with at least 10 years in operations.</p></li>
-        <li><h3 class="h3">They bring the systems</h3><p>Our technology watches your stock, suppliers, freight and cash. AI teammates answer your team in Slack, WhatsApp or Teams.</p></li>
+        <li><h3 class="h3">They bring the systems and partners</h3><p>Our technology watches your stock, suppliers, freight and cash. Customs brokers, forwarders and warehouses already work with us.</p></li>
         <li><h3 class="h3">They fix one cost at a time</h3><p>Every week you see what changed and what needs your decision. People approve every payment and order.</p></li>
       </ol>
     </div>
   </div>
 </section>
 
-<!-- 3 WHERE COSTS RISE -->
-<section class="sec op-costs" id="costs">
-  <div class="frame">
-    <div class="op-head"><h2 class="h2">The costs that creep up, <em>and what your operator does.</em></h2></div>
-    <dl class="op-list">
-      <div><dt>Freight</dt><dd>Orders earlier, so less goes by air</dd></div>
-      <div><dt>Duties</dt><dd>Reviews every code with your customs broker</dd></div>
-      <div><dt>Storage</dt><dd>Clears the stock that does not sell</dd></div>
-      <div><dt>Shipping</dt><dd>Checks every invoice and renegotiates rates</dd></div>
-      <div><dt>Returns</dt><dd>Finds the cause and fixes it</dd></div>
-      <div><dt>Excess stock</dt><dd>Plans purchases around your marketing</dd></div>
-    </dl>
-  </div>
-</section>
-
-<!-- 4 PROOF -->
+<!-- 4 PROOF: Bayangrom, drawn -->
 <section class="sec op-proof" id="results">
   <div class="frame">
-    <div class="op-proof-grid">
-      <div class="op-bay">
-        <h2 class="h2">Bayangrom cut its shipping cost by 22%.</h2>
-        <dl class="op-facts">
-          <div><dt>Excess inventory</dt><dd>−28%</dd></div>
-          <div><dt>Recovered over the year</dt><dd>About $180,000</dd></div>
+    <div class="op-head"><h2 class="h2">Bayangrom: from zero to a US business <em>in 60 days.</em></h2><p class="body">An Indian art and apparel brand run by two founders. Vybd set up and ran its US operations: customs, three warehouses, delivery and online sales.</p></div>
+    <div class="op-bay-grid">
+      <figure class="op-map">
+        {{USMAP}}
+        <figcaption><b>3-day shipping</b> to over 95% of the US from Jersey City, Los Angeles and Arizona.</figcaption>
+      </figure>
+      <div class="op-bay-stats">
+        <div class="op-ship">
+          <p class="op-k">Shipping cost per order</p>
+          <div class="op-ship-bars">
+            <p><span>Before</span><i class="t" style="--v:1"></i><b>$9.20</b></p>
+            <p><span>After</span><i class="v" style="--v:.777"></i><b>$7.15</b></p>
+          </div>
+          <p class="op-big"><b data-count data-to="22" data-pre="−" data-suf="%">−22%</b></p>
+        </div>
+        <dl class="op-tiles">
+          <div><dt>Excess inventory</dt><dd data-count data-to="28" data-pre="−" data-suf="%">−28%</dd></div>
+          <div><dt>Stockouts</dt><dd data-count data-to="40" data-pre="−" data-suf="%">−40%</dd></div>
+          <div><dt>Lead time, 5.2 to 3.4 days</dt><dd data-count data-to="35" data-pre="−" data-suf="%">−35%</dd></div>
+          <div><dt>Days to first US order</dt><dd data-count data-to="60">60</dd></div>
         </dl>
-        <p class="op-small">A brand under $1 million in revenue. India and US operations, October 2025 to October 2026.</p>
-        <a class="more" href="https://www.vybd.ai/work/bayangrom">Read the story</a>
+        <p class="op-small">October 2025 to October 2026, India and US operations.</p>
+        <a class="more" href="https://www.vybd.ai/work/bayangrom">Read the Bayangrom story</a>
       </div>
-      <div class="op-from">
-        <h3 class="h3">Our operators have worked at</h3>
-        <ul><li>L’Oréal</li><li>The Body Shop</li><li>Amazon</li><li>Apple</li></ul>
-        <p class="op-small">These companies are not affiliated with Vybd.</p>
-      </div>
+    </div>
+    <div class="op-from">
+      <p>Our operators have worked at</p>
+      <ul><li>L’Oréal</li><li>The Body Shop</li><li>Amazon</li><li>Apple</li></ul>
+      <p class="op-small">These companies are not affiliated with Vybd.</p>
     </div>
   </div>
 </section>
 
-<!-- 5 PRICE -->
+<!-- 5 PRICE: one fee, a share of the sales of the goods we move -->
 <section class="sec op-price" id="price">
   <div class="frame">
     <div class="op-head">
-      <h2 class="h2">One fee: 6–8% of net sales at $10 million a year. <em>The rate falls as you grow.</em></h2>
-      <p class="body">It covers your operator and our operations, sales and finance teams. It also covers the systems and the AI teammates.</p>
+      <h2 class="h2">One fee, from 20% of the goods we move. <em>The rate falls as you grow.</em></h2>
+      <p class="body">The fee is a share of the sales of every product we move for you. It covers your operator, our operations and finance teams, the systems, warehousing and shipping.</p>
     </div>
+    <ol class="op-rates" aria-label="Fee by yearly sales">
+      <li style="--v:1"><b>20%</b><i></i><span>$1M</span></li>
+      <li style="--v:.9"><b>18%</b><i></i><span>$5M</span></li>
+      <li style="--v:.8"><b>16%</b><i></i><span>$10M</span></li>
+      <li style="--v:.75"><b>15%</b><i></i><span>$25M</span></li>
+      <li style="--v:.625" class="lo"><b>10–15%</b><i></i><span>$50M+</span></li>
+    </ol>
     <details class="op-more">
-      <summary><span>Indicative pricing. Final terms are agreed in writing.</span> <b>What costs extra</b></summary>
-      <p class="op-read">You pay these directly: warehousing, fulfillment, delivery and returns; freight, customs and duties; Shopify and other software; marketplace and payment fees; advertising. The fee has three parts. A fixed monthly amount, a share of net sales and AI usage. AI usage has a cap. The cap rises only with your approval. Net sales are after returns, refunds, discounts and tax.</p>
+      <summary><span>Indicative pricing by yearly sales. Final terms are agreed in writing.</span> <b>What costs extra</b></summary>
+      <p class="op-read">Billed at cost: freight, customs and duties. You pay these directly: marketplace and payment fees, advertising, and Shopify and other sales software. Over $50 million, the rate is set with you. Sales are counted after returns, refunds, discounts and tax.</p>
     </details>
   </div>
 </section>
