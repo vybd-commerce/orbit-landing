@@ -20,7 +20,9 @@ Secondary audiences: US market-entry service partners (customs brokers, freight,
 Vybd brings the cost of getting a product from the person who makes it to the person who uses it as close to zero as possible. Every cost that's left is visible, justified and earned. Success: makers keep more of each sale, and brands can see and approve every cost in their chain.
 
 ## Positioning
-**Borderless / zero rent in the chain** (confirmed lead). The usual chain hands much of the price to importer markup, payment delays, marketplace margin and ad platforms ("rent"). Vybd replaces that with services that are priced openly, plus a disclosed Vybd fee (12% in the illustrative $40 example). Mechanism: AI agents and specialists work through one control tower that shares one view of stock, shipping, compliance and orders. The brand approves every big decision.
+**Home page sells one thing: "Your operations, run for you."** (decided 2026-12-24). Under the headline, one outcome shows at a time: lower costs, better margins, fewer stockouts, less cash stuck in stock, no new hires, more profit per sale. The home page and its header carry no ecosystem, give-back, founders or US-entry content. Those pages stay live and in the footer.
+
+Earlier lead, kept for the other pages: **Borderless / zero rent in the chain** (confirmed lead). The usual chain hands much of the price to importer markup, payment delays, marketplace margin and ad platforms ("rent"). Vybd replaces that with services that are priced openly, plus a disclosed Vybd fee (12% in the illustrative $40 example). Mechanism: AI agents and specialists work through one control tower that shares one view of stock, shipping, compliance and orders. The brand approves every big decision.
 
 ## Operating Context
 Visitors evaluate Vybd before a sales call. They read pricing, use the profit calculator and the Test Drop calculator, check case studies, read the founder essays, then book a call (/book) or start Vybd Plan (/signup). Pages are shared by link in Slack, WhatsApp, LinkedIn and iMessage, so link-preview meta per page matters (`pageMeta.ts`). Many visitors are non-native English speakers. The redesign SPA pages are localized into zh, ko, ja, fr and es.
@@ -51,6 +53,8 @@ Visitors evaluate Vybd before a sales call. They read pricing, use the profit ca
 - Visual identity is fixed: keep the current design system (colors, fonts, components). Redesign work is refinement, improving UX and adjusting UI, not a replacement world (confirmed 2026-11-11).
 
 ## Evidence on Hand
+- "We run $15M a year in operations" (stated by the founder, 2026-12-24). Shown on `/`. What the $15M measures (customer sales or managed spend) is still to be confirmed.
+- Customer logos on `/`: `public/images/proof-logos/`, listed in `redesign/v2-site/src/ops.html`.
 - Six case studies with real outcomes (`src/pages/redesign/cases.ts`, `caseDetails.ts`): Karama, Kashida Layone, TanRom Lifesciences, Flavor Atlas, Emsworth, The Indian Tapas.
 - Founder essays (`src/home/essays/`).
 - Bayangrom: −22% shipping cost, −28% excess inventory, about $180K recovered (India and US, October 2025 to October 2026). The brand is under $1M in revenue; say so next to the figures.
