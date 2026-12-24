@@ -53,7 +53,7 @@ Visitors evaluate Vybd before a sales call. They read pricing, use the profit ca
 - Visual identity is fixed: keep the current design system (colors, fonts, components). Redesign work is refinement, improving UX and adjusting UI, not a replacement world (confirmed 2026-11-11).
 
 ## Evidence on Hand
-- "We run $15M a year in operations" (stated by the founder, 2026-12-24). Shown on `/`. What the $15M measures (customer sales or managed spend) is still to be confirmed.
+- "$3.5M a year in operations, run by Vybd" (stated by the founder, 2026-12-24; first given as $15M, corrected the same day). Shown on `/`. What the figure measures (customer sales or managed spend) is still to be confirmed.
 - Customer logos on `/`: `public/images/proof-logos/`, listed in `redesign/v2-site/src/ops.html`.
 - Six case studies with real outcomes (`src/pages/redesign/cases.ts`, `caseDetails.ts`): Karama, Kashida Layone, TanRom Lifesciences, Flavor Atlas, Emsworth, The Indian Tapas.
 - Founder essays (`src/home/essays/`).

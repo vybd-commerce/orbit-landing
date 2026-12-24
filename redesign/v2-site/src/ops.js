@@ -4,6 +4,15 @@
   if(/^#(who|how|pricing|calc|enterprise|stories|solutions|tower|problem|partner|contact|tier-[a-z]+)$/.test(location.hash)){location.replace('/us'+location.hash);return}
   V.start();
 
+  /* customer logos: one scrolling line. A copy of the list follows the first, so the loop has no gap. */
+  var run=document.querySelector('.op-logos-run');
+  if(run&&!V.reduce){
+    var copy=run.firstElementChild.cloneNode(true);
+    copy.setAttribute('aria-hidden','true');
+    copy.querySelectorAll('img').forEach(function(im){im.alt=''});
+    run.appendChild(copy);run.classList.add('marq');
+  }
+
   /* the outcome under the headline changes every 2.5 seconds. With reduced motion it stays on the first. */
   var tw=document.querySelector('.op-turn-w');
   if(tw&&!V.reduce){
