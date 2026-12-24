@@ -20,11 +20,14 @@
 .op-turn-w{display:inline-block;transition:opacity .35s ease,transform .35s ease}
 .op-turn-w.out{opacity:0;transform:translateY(.25em)}
 /* customer logos: grey until hovered */
-.op-logos{display:grid;gap:14px;margin-bottom:clamp(32px,3.6vw,60px);padding-top:clamp(20px,2vw,32px);border-top:1px solid var(--line-2)}
-.op-logos ul{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(20px,3vw,48px)}
+.op-logos{display:grid;justify-items:center;gap:clamp(20px,2vw,32px);margin-bottom:clamp(40px,4.4vw,72px);padding-top:clamp(28px,2.8vw,44px);border-top:1px solid var(--line-2);text-align:center}
+.op-logos-h{margin:0;font-size:var(--fs-lead);line-height:1.35;color:var(--ink-2);max-width:46ch;text-wrap:balance}
+.op-logos-h b{color:var(--ink);font-weight:600}
+.op-logos ul{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:clamp(28px,3vw,44px) clamp(36px,5vw,72px);width:100%;max-width:clamp(560px,57vw,820px)}
 .op-logos img{display:block;height:clamp(26px,2.4vw,38px);width:auto;max-width:150px;object-fit:contain;filter:grayscale(1);opacity:.7;transition:filter .25s ease,opacity .25s ease}
 .op-logos li:hover img{filter:none;opacity:1}
 .op-logos li.sq img{height:clamp(44px,4vw,64px)}
+.op-logos li.wide img{max-width:200px} /* thin wordmarks need more width to be read */
 .op-logos img{mix-blend-mode:multiply} /* drops white backgrounds on JPEG and PNG logos */
 @media (prefers-reduced-motion:reduce){.op-turn-w,.op-logos img{transition:none}}
 /* the costs, one line each */
